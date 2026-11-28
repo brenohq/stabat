@@ -883,7 +883,9 @@
         </barline>
       <direction placement="above">
         <direction-type>
-          <segno relative-y="10" /></direction-type>
+          <segno default-x="2.5" relative-y="20" />
+          </direction-type>
+        <sound segno="segno" />
         </direction>
       <note default-x="29.78" default-y="-10">
         <pitch>
@@ -1809,7 +1811,7 @@
             <left-margin>69.12</left-margin>
             <right-margin>0</right-margin>
             </system-margins>
-          <top-system-distance>93.35</top-system-distance>
+          <top-system-distance>81.35</top-system-distance>
           </system-layout>
         </print>
       <note default-x="85.57" default-y="-20">
@@ -1917,18 +1919,20 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
+      <direction placement="above">
+        <direction-type>
+          <words default-x="265.44" default-y="27.81" relative-y="20">To Coda</words>
+          </direction-type>
+        <sound tocoda="codab" />
+        </direction>
       <barline location="right">
         <bar-style>light-light</bar-style>
         </barline>
       </measure>
     <measure number="45" width="265.62">
       <barline location="left">
-        <ending number="1" type="start" default-y="69.44">1</ending>
+        <ending number="1" type="start" default-y="42.28">1</ending>
         </barline>
-      <direction placement="above">
-        <direction-type>
-          <coda default-y="12.88" relative-y="10" /></direction-type>
-        </direction>
       <note default-x="12.5" default-y="5">
         <pitch>
           <step>G</step>
@@ -4596,7 +4600,7 @@
             <left-margin>69.12</left-margin>
             <right-margin>0</right-margin>
             </system-margins>
-          <top-system-distance>70</top-system-distance>
+          <top-system-distance>89.36</top-system-distance>
           </system-layout>
         </print>
       <note default-x="85.57" default-y="-55">
@@ -4721,6 +4725,12 @@
         <type>eighth</type>
         <stem>up</stem>
         </note>
+      <direction placement="above">
+        <direction-type>
+          <words default-x="313.3" relative-y="20">D.S. al Coda</words>
+          </direction-type>
+        <sound dalsegno="segno" />
+        </direction>
       <barline location="right">
         <bar-style>light-light</bar-style>
         </barline>
@@ -4728,7 +4738,9 @@
     <measure number="99" width="314.01">
       <direction placement="above">
         <direction-type>
-          <coda default-y="7.82" relative-y="10" /></direction-type>
+          <coda default-x="-3.65" default-y="25.66" relative-y="20" />
+          </direction-type>
+        <sound coda="codab" />
         </direction>
       <note default-x="12.5" default-y="5">
         <pitch>
