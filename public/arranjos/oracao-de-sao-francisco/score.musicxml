@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<?xml version='1.0' encoding='UTF-8'?>
 <score-partwise version="4.0">
   <work>
     <work-title>Oração de São Francisco</work-title>
@@ -9,12 +8,12 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-22</encoding-date>
-      <supports element="accidental" type="yes"/>
-      <supports element="beam" type="yes"/>
-      <supports element="print" attribute="new-page" type="yes" value="yes"/>
-      <supports element="print" attribute="new-system" type="yes" value="yes"/>
-      <supports element="stem" type="yes"/>
+      <encoding-date>2026-11-28</encoding-date>
+      <supports element="accidental" type="yes" />
+      <supports element="beam" type="yes" />
+      <supports element="print" attribute="new-page" type="yes" value="yes" />
+      <supports element="print" attribute="new-system" type="yes" value="yes" />
+      <supports element="stem" type="yes" />
       </encoding>
     <miscellaneous>
       <miscellaneous-field name="creationDate">2016-04-16</miscellaneous-field>
@@ -68,9 +67,9 @@
       <note-size type="grace">70</note-size>
       <note-size type="grace-cue">49</note-size>
       </appearance>
-    <music-font font-family="Leland"/>
-    <word-font font-family="FreeSerif" font-size="10"/>
-    <lyric-font font-family="FreeSerif" font-size="11"/>
+    <music-font font-family="Leland" />
+    <word-font font-family="FreeSerif" font-size="10" />
+    <lyric-font font-family="FreeSerif" font-size="11" />
     </defaults>
   <credit page="1">
     <credit-type>title</credit-type>
@@ -134,7 +133,7 @@
         <instrument-name>Clarinete Sib 1</instrument-name>
         <instrument-sound>wind.reed.clarinet.bflat</instrument-sound>
         </score-instrument>
-      <midi-device id="P1-I1" port="1"></midi-device>
+      <midi-device id="P1-I1" port="1" />
       <midi-instrument id="P1-I1">
         <midi-channel>1</midi-channel>
         <midi-program>72</midi-program>
@@ -149,7 +148,7 @@
         <instrument-name>Clarinete Sib 2</instrument-name>
         <instrument-sound>wind.reed.clarinet.bflat</instrument-sound>
         </score-instrument>
-      <midi-device id="P2-I1" port="1"></midi-device>
+      <midi-device id="P2-I1" port="1" />
       <midi-instrument id="P2-I1">
         <midi-channel>2</midi-channel>
         <midi-program>72</midi-program>
@@ -164,7 +163,7 @@
         <instrument-name>Sax Alto Mib 1</instrument-name>
         <instrument-sound>wind.reed.saxophone.alto</instrument-sound>
         </score-instrument>
-      <midi-device id="P3-I1" port="1"></midi-device>
+      <midi-device id="P3-I1" port="1" />
       <midi-instrument id="P3-I1">
         <midi-channel>3</midi-channel>
         <midi-program>66</midi-program>
@@ -179,7 +178,7 @@
         <instrument-name>Sax Alto Mib 2</instrument-name>
         <instrument-sound>wind.reed.saxophone.alto</instrument-sound>
         </score-instrument>
-      <midi-device id="P4-I1" port="1"></midi-device>
+      <midi-device id="P4-I1" port="1" />
       <midi-instrument id="P4-I1">
         <midi-channel>4</midi-channel>
         <midi-program>66</midi-program>
@@ -194,7 +193,7 @@
         <instrument-name>Sax Tenor Sib 1</instrument-name>
         <instrument-sound>wind.reed.saxophone.tenor</instrument-sound>
         </score-instrument>
-      <midi-device id="P5-I1" port="1"></midi-device>
+      <midi-device id="P5-I1" port="1" />
       <midi-instrument id="P5-I1">
         <midi-channel>5</midi-channel>
         <midi-program>67</midi-program>
@@ -209,7 +208,7 @@
         <instrument-name>Sax Tenor Sib 2</instrument-name>
         <instrument-sound>wind.reed.saxophone.tenor</instrument-sound>
         </score-instrument>
-      <midi-device id="P6-I1" port="1"></midi-device>
+      <midi-device id="P6-I1" port="1" />
       <midi-instrument id="P6-I1">
         <midi-channel>6</midi-channel>
         <midi-program>67</midi-program>
@@ -217,7 +216,7 @@
         <pan>0</pan>
         </midi-instrument>
       </score-part>
-    <part-group type="stop" number="1"/>
+    <part-group type="stop" number="1" />
     <part-group type="start" number="1">
       <group-symbol>bracket</group-symbol>
       <group-barline>yes</group-barline>
@@ -229,7 +228,7 @@
         <instrument-name>Trompete Sib 1</instrument-name>
         <instrument-sound>brass.trumpet.bflat</instrument-sound>
         </score-instrument>
-      <midi-device id="P7-I1" port="1"></midi-device>
+      <midi-device id="P7-I1" port="1" />
       <midi-instrument id="P7-I1">
         <midi-channel>7</midi-channel>
         <midi-program>57</midi-program>
@@ -244,7 +243,7 @@
         <instrument-name>Trompete Sib 2</instrument-name>
         <instrument-sound>brass.trumpet.bflat</instrument-sound>
         </score-instrument>
-      <midi-device id="P8-I1" port="1"></midi-device>
+      <midi-device id="P8-I1" port="1" />
       <midi-instrument id="P8-I1">
         <midi-channel>8</midi-channel>
         <midi-program>57</midi-program>
@@ -259,7 +258,7 @@
         <instrument-name>Saxhorn Mib 1</instrument-name>
         <instrument-sound>brass.alto-horn</instrument-sound>
         </score-instrument>
-      <midi-device id="P9-I1" port="1"></midi-device>
+      <midi-device id="P9-I1" port="1" />
       <midi-instrument id="P9-I1">
         <midi-channel>9</midi-channel>
         <midi-program>61</midi-program>
@@ -274,7 +273,7 @@
         <instrument-name>Saxhorn Mib 2</instrument-name>
         <instrument-sound>brass.alto-horn</instrument-sound>
         </score-instrument>
-      <midi-device id="P10-I1" port="1"></midi-device>
+      <midi-device id="P10-I1" port="1" />
       <midi-instrument id="P10-I1">
         <midi-channel>11</midi-channel>
         <midi-program>61</midi-program>
@@ -289,7 +288,7 @@
         <instrument-name>Trombone Sib 1</instrument-name>
         <instrument-sound>brass.trombone</instrument-sound>
         </score-instrument>
-      <midi-device id="P11-I1" port="1"></midi-device>
+      <midi-device id="P11-I1" port="1" />
       <midi-instrument id="P11-I1">
         <midi-channel>12</midi-channel>
         <midi-program>58</midi-program>
@@ -304,7 +303,7 @@
         <instrument-name>Trombone Sib 2</instrument-name>
         <instrument-sound>brass.trombone</instrument-sound>
         </score-instrument>
-      <midi-device id="P12-I1" port="1"></midi-device>
+      <midi-device id="P12-I1" port="1" />
       <midi-instrument id="P12-I1">
         <midi-channel>13</midi-channel>
         <midi-program>58</midi-program>
@@ -319,7 +318,7 @@
         <instrument-name>Bombardino Sib 1</instrument-name>
         <instrument-sound>brass.euphonium</instrument-sound>
         </score-instrument>
-      <midi-device id="P13-I1" port="1"></midi-device>
+      <midi-device id="P13-I1" port="1" />
       <midi-instrument id="P13-I1">
         <midi-channel>14</midi-channel>
         <midi-program>59</midi-program>
@@ -334,7 +333,7 @@
         <instrument-name>Bombardino Sib 2</instrument-name>
         <instrument-sound>brass.euphonium</instrument-sound>
         </score-instrument>
-      <midi-device id="P14-I1" port="1"></midi-device>
+      <midi-device id="P14-I1" port="1" />
       <midi-instrument id="P14-I1">
         <midi-channel>15</midi-channel>
         <midi-program>59</midi-program>
@@ -349,7 +348,7 @@
         <instrument-name>Tuba Mib 1</instrument-name>
         <instrument-sound>brass.tuba</instrument-sound>
         </score-instrument>
-      <midi-device id="P15-I1" port="1"></midi-device>
+      <midi-device id="P15-I1" port="1" />
       <midi-instrument id="P15-I1">
         <midi-channel>16</midi-channel>
         <midi-program>59</midi-program>
@@ -364,7 +363,7 @@
         <instrument-name>Tuba Mib 2</instrument-name>
         <instrument-sound>brass.tuba</instrument-sound>
         </score-instrument>
-      <midi-device id="P16-I1" port="1"></midi-device>
+      <midi-device id="P16-I1" port="1" />
       <midi-instrument id="P16-I1">
         <midi-program>59</midi-program>
         <volume>78.7402</volume>
@@ -378,7 +377,7 @@
         <instrument-name>Sousafone Sib 1</instrument-name>
         <instrument-sound>brass.sousaphone</instrument-sound>
         </score-instrument>
-      <midi-device id="P17-I1" port="1"></midi-device>
+      <midi-device id="P17-I1" port="1" />
       <midi-instrument id="P17-I1">
         <midi-program>59</midi-program>
         <volume>78.7402</volume>
@@ -392,14 +391,14 @@
         <instrument-name>Sousafone Sib 2</instrument-name>
         <instrument-sound>brass.sousaphone</instrument-sound>
         </score-instrument>
-      <midi-device id="P18-I1" port="1"></midi-device>
+      <midi-device id="P18-I1" port="1" />
       <midi-instrument id="P18-I1">
         <midi-program>59</midi-program>
         <volume>78.7402</volume>
         <pan>0</pan>
         </midi-instrument>
       </score-part>
-    <part-group type="stop" number="1"/>
+    <part-group type="stop" number="1" />
     </part-list>
   <part id="P1">
     <measure number="1" width="212.34">
@@ -437,7 +436,7 @@
             <per-minute>81</per-minute>
             </metronome>
           </direction-type>
-        <sound tempo="81"/>
+        <sound tempo="81" />
         </direction>
       <note default-x="111.65" default-y="-40">
         <pitch>
@@ -459,11 +458,11 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-15"/>
+        <dot default-x="29.46" default-y="-15" />
         <stem>down</stem>
         </note>
       <note default-x="233.71" default-y="-20">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -562,7 +561,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="98.78" default-y="-25"/>
+        <dot default-x="98.78" default-y="-25" />
         <stem>up</stem>
         </note>
       <note default-x="232.23" default-y="-35">
@@ -588,7 +587,7 @@
           </system-layout>
         </print>
       <note default-x="89.53" default-y="-20">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -958,7 +957,7 @@
       </measure>
     <measure number="11" width="341.73">
       <note default-x="12" default-y="-20">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -1056,7 +1055,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="80.38" default-y="-25">
@@ -1087,7 +1086,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="211.21" default-y="-40">
@@ -1112,7 +1111,7 @@
           </system-layout>
         </print>
       <note default-x="89.53" default-y="-20">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -1524,7 +1523,7 @@
       </measure>
     <measure number="19" width="341.87">
       <note default-x="12" default-y="-20">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -1610,7 +1609,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="80.55" default-y="-25">
@@ -1641,7 +1640,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="211.73" default-y="-40">
@@ -1666,7 +1665,7 @@
           </system-layout>
         </print>
       <note default-x="89.53" default-y="-20">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -1701,7 +1700,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         </note>
       <note default-x="109" default-y="-20">
@@ -1786,12 +1785,12 @@
           <octave>4</octave>
           </pitch>
         <duration>12</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -1802,12 +1801,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="94.22" default-y="-30">
@@ -1840,7 +1839,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="220.34" default-y="-15"/>
+        <dot default-x="220.34" default-y="-15" />
         <stem>down</stem>
         </note>
       <note default-x="308.07" default-y="-20">
@@ -1920,7 +1919,7 @@
       </measure>
     <measure number="26" width="348.51">
       <note default-x="12" default-y="-20">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -1966,7 +1965,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="222.49" default-y="-15"/>
+        <dot default-x="222.49" default-y="-15" />
         <stem>down</stem>
         </note>
       <note default-x="298.21" default-y="-15">
@@ -2038,7 +2037,7 @@
       </measure>
     <measure number="28" width="345.02">
       <note default-x="12" default-y="-20">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -2063,7 +2062,7 @@
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="26.919201" bezier-y="18.456802" number="1"/>
+          <slur type="start" bezier-x="26.919201" bezier-y="18.456802" number="1" />
           </notations>
         </note>
       </measure>
@@ -2088,7 +2087,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="stop" number="1" bezier-x="-6.191158" bezier-y="7.916921"/>
+          <slur type="stop" number="1" bezier-x="-6.191158" bezier-y="7.916921" />
           </notations>
         </note>
       <note default-x="138.8" default-y="-15">
@@ -2140,12 +2139,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -2156,12 +2155,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="90.23" default-y="-30">
@@ -2206,7 +2205,7 @@
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="24.040494" bezier-y="15.600628" number="1"/>
+          <slur type="start" bezier-x="24.040494" bezier-y="15.600628" number="1" />
           </notations>
         </note>
       </measure>
@@ -2222,7 +2221,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="stop" number="1" bezier-x="-24.040494" bezier-y="15.600628"/>
+          <slur type="stop" number="1" bezier-x="-24.040494" bezier-y="15.600628" />
           </notations>
         </note>
       <note default-x="60.03" default-y="-25">
@@ -2282,7 +2281,7 @@
       </measure>
     <measure number="32" width="355.42">
       <note default-x="12" default-y="-20">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -2389,7 +2388,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="149.65" default-y="-25">
@@ -2420,7 +2419,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="269.91" default-y="-35">
@@ -2448,7 +2447,7 @@
       </measure>
     <measure number="34" width="353.14">
       <note default-x="12" default-y="-20">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -2621,7 +2620,7 @@
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="16.866052" bezier-y="13.067036" number="1"/>
+          <slur type="start" bezier-x="16.866052" bezier-y="13.067036" number="1" />
           </notations>
         </note>
       <note default-x="225.77" default-y="-20">
@@ -2634,7 +2633,7 @@
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <slur type="stop" number="1" bezier-x="-16.866052" bezier-y="13.067036"/>
+          <slur type="stop" number="1" bezier-x="-16.866052" bezier-y="13.067036" />
           </notations>
         </note>
       </measure>
@@ -2648,7 +2647,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -2701,11 +2700,11 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-120"/>
+        <dot default-x="29.46" default-y="-120" />
         <stem>down</stem>
         </note>
       <note default-x="233.71" default-y="-125">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -2804,7 +2803,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="98.78" default-y="-140"/>
+        <dot default-x="98.78" default-y="-140" />
         <stem>up</stem>
         </note>
       <note default-x="232.23" default-y="-125">
@@ -2825,7 +2824,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-125">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -3193,7 +3192,7 @@
       </measure>
     <measure number="11" width="341.73">
       <note default-x="12" default-y="-125">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -3293,7 +3292,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="80.38" default-y="-150">
@@ -3328,7 +3327,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="211.21" default-y="-145">
@@ -3688,7 +3687,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-125">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -3723,7 +3722,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         </note>
       <note default-x="109" default-y="-125">
@@ -3808,12 +3807,12 @@
           <octave>4</octave>
           </pitch>
         <duration>12</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -3824,12 +3823,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="94.22" default-y="-135">
@@ -3862,7 +3861,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="220.34" default-y="-120"/>
+        <dot default-x="220.34" default-y="-120" />
         <stem>down</stem>
         </note>
       <note default-x="308.07" default-y="-125">
@@ -3938,7 +3937,7 @@
       </measure>
     <measure number="26" width="348.51">
       <note default-x="12" default-y="-125">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -3984,7 +3983,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="222.49" default-y="-140"/>
+        <dot default-x="222.49" default-y="-140" />
         <stem>up</stem>
         </note>
       <note default-x="298.21" default-y="-140">
@@ -4055,7 +4054,7 @@
       </measure>
     <measure number="28" width="345.02">
       <note default-x="12" default-y="-125">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -4148,12 +4147,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -4164,12 +4163,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="90.23" default-y="-145">
@@ -4218,7 +4217,7 @@
         <accidental cautionary="yes" parentheses="no">sharp</accidental>
         <stem>up</stem>
         <notations>
-          <slur type="start" bezier-x="23.129358" bezier-y="-17.101922" number="1"/>
+          <slur type="start" bezier-x="23.129358" bezier-y="-17.101922" number="1" />
           </notations>
         </note>
       </measure>
@@ -4236,7 +4235,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="stop" number="1" bezier-x="-22.218222" bezier-y="-16.850008"/>
+          <slur type="stop" number="1" bezier-x="-22.218222" bezier-y="-16.850008" />
           </notations>
         </note>
       <note default-x="60.03" default-y="-150">
@@ -4298,7 +4297,7 @@
       </measure>
     <measure number="32" width="355.42">
       <note default-x="12" default-y="-125">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -4401,7 +4400,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="149.65" default-y="-150">
@@ -4432,7 +4431,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="269.91" default-y="-150">
@@ -4458,7 +4457,7 @@
       </measure>
     <measure number="34" width="353.14">
       <note default-x="12" default-y="-125">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -4644,7 +4643,7 @@
         <accidental>sharp</accidental>
         <stem>up</stem>
         <notations>
-          <slur type="start" bezier-x="26.985684" bezier-y="-18.47958" number="1"/>
+          <slur type="start" bezier-x="26.985684" bezier-y="-18.47958" number="1" />
           </notations>
         </note>
       <note default-x="225.77" default-y="-150">
@@ -4658,7 +4657,7 @@
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <slur type="stop" number="1" bezier-x="-26.985684" bezier-y="-18.47958"/>
+          <slur type="stop" number="1" bezier-x="-26.985684" bezier-y="-18.47958" />
           </notations>
         </note>
       </measure>
@@ -4672,7 +4671,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -4726,11 +4725,11 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-205"/>
+        <dot default-x="29.46" default-y="-205" />
         <stem>down</stem>
         </note>
       <note default-x="233.71" default-y="-230">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -4834,7 +4833,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="98.78" default-y="-215"/>
+        <dot default-x="98.78" default-y="-215" />
         <stem>down</stem>
         </note>
       <note default-x="232.23" default-y="-225">
@@ -4856,7 +4855,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-230">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -5226,7 +5225,7 @@
       </measure>
     <measure number="11" width="341.73">
       <note default-x="12" default-y="-230">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -5328,7 +5327,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="80.38" default-y="-215">
@@ -5359,7 +5358,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="211.21" default-y="-230">
@@ -5380,7 +5379,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-230">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -5792,7 +5791,7 @@
       </measure>
     <measure number="19" width="341.87">
       <note default-x="12" default-y="-230">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -5881,7 +5880,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="80.55" default-y="-215">
@@ -5912,7 +5911,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="211.73" default-y="-230">
@@ -5933,7 +5932,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-230">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -5970,7 +5969,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="28.5" default-y="-205"/>
+        <dot default-x="28.5" default-y="-205" />
         <stem>down</stem>
         </note>
       <note default-x="109" default-y="-210">
@@ -6058,12 +6057,12 @@
           <octave>5</octave>
           </pitch>
         <duration>12</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -6074,12 +6073,12 @@
           <octave>5</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="94.22" default-y="-220">
@@ -6113,7 +6112,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="220.34" default-y="-205"/>
+        <dot default-x="220.34" default-y="-205" />
         <stem>down</stem>
         </note>
       <note default-x="308.07" default-y="-210">
@@ -6190,7 +6189,7 @@
       </measure>
     <measure number="26" width="348.51">
       <note default-x="12" default-y="-230">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -6237,7 +6236,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="222.49" default-y="-205"/>
+        <dot default-x="222.49" default-y="-205" />
         <stem>down</stem>
         </note>
       <note default-x="298.21" default-y="-205">
@@ -6310,7 +6309,7 @@
       </measure>
     <measure number="28" width="345.02">
       <note default-x="12" default-y="-230">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -6335,7 +6334,7 @@
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="26.572171" bezier-y="18.961358" number="1"/>
+          <slur type="start" bezier-x="26.572171" bezier-y="18.961358" number="1" />
           </notations>
         </note>
       </measure>
@@ -6356,7 +6355,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="stop" number="1" bezier-x="-5.384151" bezier-y="8.529116"/>
+          <slur type="stop" number="1" bezier-x="-5.384151" bezier-y="8.529116" />
           </notations>
         </note>
       <note default-x="138.8" default-y="-205">
@@ -6409,12 +6408,12 @@
           <octave>5</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -6425,12 +6424,12 @@
           <octave>5</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="90.23" default-y="-220">
@@ -6477,7 +6476,7 @@
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="24.040494" bezier-y="15.600628" number="1"/>
+          <slur type="start" bezier-x="24.040494" bezier-y="15.600628" number="1" />
           </notations>
         </note>
       </measure>
@@ -6494,7 +6493,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="stop" number="1" bezier-x="-24.040494" bezier-y="15.600628"/>
+          <slur type="stop" number="1" bezier-x="-24.040494" bezier-y="15.600628" />
           </notations>
         </note>
       <note default-x="60.03" default-y="-215">
@@ -6554,7 +6553,7 @@
       </measure>
     <measure number="32" width="355.42">
       <note default-x="12" default-y="-230">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -6659,7 +6658,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="149.65" default-y="-215">
@@ -6690,7 +6689,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="269.91" default-y="-225">
@@ -6718,7 +6717,7 @@
       </measure>
     <measure number="34" width="353.14">
       <note default-x="12" default-y="-230">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -6892,7 +6891,7 @@
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="16.866052" bezier-y="13.067036" number="1"/>
+          <slur type="start" bezier-x="16.866052" bezier-y="13.067036" number="1" />
           </notations>
         </note>
       <note default-x="225.77" default-y="-210">
@@ -6906,7 +6905,7 @@
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <slur type="stop" number="1" bezier-x="-16.866052" bezier-y="13.067036"/>
+          <slur type="stop" number="1" bezier-x="-16.866052" bezier-y="13.067036" />
           </notations>
         </note>
       </measure>
@@ -6920,7 +6919,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" default-y="14.44" relative-y="10"/>
+          <fermata type="upright" default-y="14.44" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -6974,11 +6973,11 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-310"/>
+        <dot default-x="29.46" default-y="-310" />
         <stem>down</stem>
         </note>
       <note default-x="233.71" default-y="-335">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -7079,7 +7078,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="98.78" default-y="-330"/>
+        <dot default-x="98.78" default-y="-330" />
         <stem>down</stem>
         </note>
       <note default-x="232.23" default-y="-315">
@@ -7101,7 +7100,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-335">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -7469,7 +7468,7 @@
       </measure>
     <measure number="11" width="341.73">
       <note default-x="12" default-y="-335">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -7569,7 +7568,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="80.38" default-y="-340">
@@ -7604,7 +7603,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="211.21" default-y="-335">
@@ -7964,7 +7963,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-335">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -8001,7 +8000,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="28.5" default-y="-310"/>
+        <dot default-x="28.5" default-y="-310" />
         <stem>down</stem>
         </note>
       <note default-x="109" default-y="-315">
@@ -8089,12 +8088,12 @@
           <octave>5</octave>
           </pitch>
         <duration>12</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -8105,12 +8104,12 @@
           <octave>5</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="94.22" default-y="-325">
@@ -8144,7 +8143,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="220.34" default-y="-310"/>
+        <dot default-x="220.34" default-y="-310" />
         <stem>down</stem>
         </note>
       <note default-x="308.07" default-y="-315">
@@ -8221,7 +8220,7 @@
       </measure>
     <measure number="26" width="348.51">
       <note default-x="12" default-y="-335">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -8267,7 +8266,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="222.49" default-y="-330"/>
+        <dot default-x="222.49" default-y="-330" />
         <stem>down</stem>
         </note>
       <note default-x="298.21" default-y="-330">
@@ -8338,7 +8337,7 @@
       </measure>
     <measure number="28" width="345.02">
       <note default-x="12" default-y="-335">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -8431,12 +8430,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -8447,12 +8446,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="90.23" default-y="-335">
@@ -8501,7 +8500,7 @@
         <accidental cautionary="yes" parentheses="no">sharp</accidental>
         <stem>up</stem>
         <notations>
-          <slur type="start" bezier-x="23.129358" bezier-y="-17.101922" number="1"/>
+          <slur type="start" bezier-x="23.129358" bezier-y="-17.101922" number="1" />
           </notations>
         </note>
       </measure>
@@ -8519,7 +8518,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="stop" number="1" bezier-x="-22.218222" bezier-y="-16.850008"/>
+          <slur type="stop" number="1" bezier-x="-22.218222" bezier-y="-16.850008" />
           </notations>
         </note>
       <note default-x="60.03" default-y="-340">
@@ -8581,7 +8580,7 @@
       </measure>
     <measure number="32" width="355.42">
       <note default-x="12" default-y="-335">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -8684,7 +8683,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="149.65" default-y="-340">
@@ -8715,7 +8714,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="269.91" default-y="-340">
@@ -8741,7 +8740,7 @@
       </measure>
     <measure number="34" width="353.14">
       <note default-x="12" default-y="-335">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -8927,7 +8926,7 @@
         <accidental>sharp</accidental>
         <stem>up</stem>
         <notations>
-          <slur type="start" bezier-x="26.985684" bezier-y="-18.47958" number="1"/>
+          <slur type="start" bezier-x="26.985684" bezier-y="-18.47958" number="1" />
           </notations>
         </note>
       <note default-x="225.77" default-y="-340">
@@ -8941,7 +8940,7 @@
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <slur type="stop" number="1" bezier-x="-26.985684" bezier-y="-18.47958"/>
+          <slur type="stop" number="1" bezier-x="-26.985684" bezier-y="-18.47958" />
           </notations>
         </note>
       </measure>
@@ -8955,7 +8954,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -9009,11 +9008,11 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-435"/>
+        <dot default-x="29.46" default-y="-435" />
         <stem>down</stem>
         </note>
       <note default-x="233.71" default-y="-440">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -9112,7 +9111,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="98.78" default-y="-445"/>
+        <dot default-x="98.78" default-y="-445" />
         <stem>up</stem>
         </note>
       <note default-x="232.23" default-y="-455">
@@ -9134,7 +9133,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-440">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -9500,7 +9499,7 @@
       </measure>
     <measure number="11" width="341.73">
       <note default-x="12" default-y="-440">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -9598,7 +9597,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="80.38" default-y="-445">
@@ -9629,7 +9628,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="211.21" default-y="-460">
@@ -9650,7 +9649,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-440">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -10058,7 +10057,7 @@
       </measure>
     <measure number="19" width="341.87">
       <note default-x="12" default-y="-440">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -10144,7 +10143,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="80.55" default-y="-445">
@@ -10175,7 +10174,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="211.73" default-y="-460">
@@ -10196,7 +10195,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-440">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -10231,7 +10230,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="28.5" default-y="-435"/>
+        <dot default-x="28.5" default-y="-435" />
         <stem>down</stem>
         </note>
       <note default-x="109" default-y="-440">
@@ -10316,12 +10315,12 @@
           <octave>4</octave>
           </pitch>
         <duration>12</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -10332,12 +10331,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="94.22" default-y="-450">
@@ -10370,7 +10369,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="220.34" default-y="-435"/>
+        <dot default-x="220.34" default-y="-435" />
         <stem>down</stem>
         </note>
       <note default-x="308.07" default-y="-440">
@@ -10446,7 +10445,7 @@
       </measure>
     <measure number="26" width="348.51">
       <note default-x="12" default-y="-440">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -10492,7 +10491,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="222.49" default-y="-435"/>
+        <dot default-x="222.49" default-y="-435" />
         <stem>down</stem>
         </note>
       <note default-x="298.21" default-y="-435">
@@ -10564,7 +10563,7 @@
       </measure>
     <measure number="28" width="345.02">
       <note default-x="12" default-y="-440">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -10589,7 +10588,7 @@
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="26.919201" bezier-y="18.456802" number="1"/>
+          <slur type="start" bezier-x="26.919201" bezier-y="18.456802" number="1" />
           </notations>
         </note>
       </measure>
@@ -10610,7 +10609,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="stop" number="1" bezier-x="-6.191158" bezier-y="7.916921"/>
+          <slur type="stop" number="1" bezier-x="-6.191158" bezier-y="7.916921" />
           </notations>
         </note>
       <note default-x="138.8" default-y="-435">
@@ -10662,12 +10661,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -10678,12 +10677,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="90.23" default-y="-450">
@@ -10728,7 +10727,7 @@
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="24.040494" bezier-y="15.600628" number="1"/>
+          <slur type="start" bezier-x="24.040494" bezier-y="15.600628" number="1" />
           </notations>
         </note>
       </measure>
@@ -10744,7 +10743,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="stop" number="1" bezier-x="-24.040494" bezier-y="15.600628"/>
+          <slur type="stop" number="1" bezier-x="-24.040494" bezier-y="15.600628" />
           </notations>
         </note>
       <note default-x="60.03" default-y="-445">
@@ -10804,7 +10803,7 @@
       </measure>
     <measure number="32" width="355.42">
       <note default-x="12" default-y="-440">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -10907,7 +10906,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="149.65" default-y="-445">
@@ -10938,7 +10937,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="269.91" default-y="-455">
@@ -10966,7 +10965,7 @@
       </measure>
     <measure number="34" width="353.14">
       <note default-x="12" default-y="-440">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -11135,7 +11134,7 @@
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="16.866052" bezier-y="13.067036" number="1"/>
+          <slur type="start" bezier-x="16.866052" bezier-y="13.067036" number="1" />
           </notations>
         </note>
       <note default-x="225.77" default-y="-440">
@@ -11148,7 +11147,7 @@
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <slur type="stop" number="1" bezier-x="-16.866052" bezier-y="13.067036"/>
+          <slur type="stop" number="1" bezier-x="-16.866052" bezier-y="13.067036" />
           </notations>
         </note>
       </measure>
@@ -11162,7 +11161,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -11216,11 +11215,11 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-560"/>
+        <dot default-x="29.46" default-y="-560" />
         <stem>up</stem>
         </note>
       <note default-x="233.71" default-y="-545">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -11320,7 +11319,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="98.78" default-y="-540"/>
+        <dot default-x="98.78" default-y="-540" />
         <stem>down</stem>
         </note>
       <note default-x="232.23" default-y="-535">
@@ -11343,7 +11342,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-545">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -11722,7 +11721,7 @@
       </measure>
     <measure number="11" width="341.73">
       <note default-x="12" default-y="-545">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -11820,7 +11819,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="80.38" default-y="-545">
@@ -11851,7 +11850,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="211.21" default-y="-565">
@@ -12213,7 +12212,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-545">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -12248,7 +12247,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="28.5" default-y="-540"/>
+        <dot default-x="28.5" default-y="-540" />
         <stem>down</stem>
         </note>
       <note default-x="109" default-y="-545">
@@ -12333,12 +12332,12 @@
           <octave>4</octave>
           </pitch>
         <duration>12</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -12349,12 +12348,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="94.22" default-y="-555">
@@ -12387,7 +12386,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="220.34" default-y="-540"/>
+        <dot default-x="220.34" default-y="-540" />
         <stem>down</stem>
         </note>
       <note default-x="308.07" default-y="-545">
@@ -12463,7 +12462,7 @@
       </measure>
     <measure number="26" width="348.51">
       <note default-x="12" default-y="-545">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -12509,7 +12508,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="222.49" default-y="-570"/>
+        <dot default-x="222.49" default-y="-570" />
         <stem>up</stem>
         </note>
       <note default-x="298.21" default-y="-575">
@@ -12644,12 +12643,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -12660,12 +12659,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="90.23" default-y="-565">
@@ -12782,7 +12781,7 @@
       </measure>
     <measure number="32" width="355.42">
       <note default-x="12" default-y="-545">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -12885,7 +12884,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="149.65" default-y="-560">
@@ -12917,7 +12916,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="269.91" default-y="-560">
@@ -13098,7 +13097,7 @@
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <slur type="start" bezier-x="26.985684" bezier-y="-18.47958" number="1"/>
+          <slur type="start" bezier-x="26.985684" bezier-y="-18.47958" number="1" />
           </notations>
         </note>
       <note default-x="225.77" default-y="-580">
@@ -13111,7 +13110,7 @@
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <slur type="stop" number="1" bezier-x="-26.985684" bezier-y="-18.47958"/>
+          <slur type="stop" number="1" bezier-x="-26.985684" bezier-y="-18.47958" />
           </notations>
         </note>
       </measure>
@@ -13125,7 +13124,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -13178,11 +13177,11 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-645"/>
+        <dot default-x="29.46" default-y="-645" />
         <stem>down</stem>
         </note>
       <note default-x="233.71" default-y="-650">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -13281,7 +13280,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="98.78" default-y="-655"/>
+        <dot default-x="98.78" default-y="-655" />
         <stem>up</stem>
         </note>
       <note default-x="232.23" default-y="-665">
@@ -13612,7 +13611,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-650">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -14020,7 +14019,7 @@
       </measure>
     <measure number="19" width="341.87">
       <note default-x="12" default-y="-650">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -14106,7 +14105,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="80.55" default-y="-655">
@@ -14137,7 +14136,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="211.73" default-y="-670">
@@ -14158,7 +14157,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-650">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -14193,7 +14192,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="28.5" default-y="-645"/>
+        <dot default-x="28.5" default-y="-645" />
         <stem>down</stem>
         </note>
       <note default-x="109" default-y="-650">
@@ -14278,12 +14277,12 @@
           <octave>4</octave>
           </pitch>
         <duration>12</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -14294,12 +14293,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="94.22" default-y="-660">
@@ -14332,7 +14331,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="220.34" default-y="-645"/>
+        <dot default-x="220.34" default-y="-645" />
         <stem>down</stem>
         </note>
       <note default-x="308.07" default-y="-650">
@@ -14408,7 +14407,7 @@
       </measure>
     <measure number="26" width="348.51">
       <note default-x="12" default-y="-650">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -14454,7 +14453,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="222.49" default-y="-645"/>
+        <dot default-x="222.49" default-y="-645" />
         <stem>down</stem>
         </note>
       <note default-x="298.21" default-y="-645">
@@ -14526,7 +14525,7 @@
       </measure>
     <measure number="28" width="345.02">
       <note default-x="12" default-y="-650">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -14551,7 +14550,7 @@
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="26.919201" bezier-y="18.456802" number="1"/>
+          <slur type="start" bezier-x="26.919201" bezier-y="18.456802" number="1" />
           </notations>
         </note>
       </measure>
@@ -14572,7 +14571,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="stop" number="1" bezier-x="-6.191158" bezier-y="7.916921"/>
+          <slur type="stop" number="1" bezier-x="-6.191158" bezier-y="7.916921" />
           </notations>
         </note>
       <note default-x="138.8" default-y="-645">
@@ -14624,12 +14623,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -14640,12 +14639,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="90.23" default-y="-660">
@@ -14690,7 +14689,7 @@
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="24.040494" bezier-y="15.600628" number="1"/>
+          <slur type="start" bezier-x="24.040494" bezier-y="15.600628" number="1" />
           </notations>
         </note>
       </measure>
@@ -14706,7 +14705,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="stop" number="1" bezier-x="-24.040494" bezier-y="15.600628"/>
+          <slur type="stop" number="1" bezier-x="-24.040494" bezier-y="15.600628" />
           </notations>
         </note>
       <note default-x="60.03" default-y="-655">
@@ -14766,7 +14765,7 @@
       </measure>
     <measure number="32" width="355.42">
       <note default-x="12" default-y="-650">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -14869,7 +14868,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="149.65" default-y="-655">
@@ -14900,7 +14899,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="269.91" default-y="-665">
@@ -14928,7 +14927,7 @@
       </measure>
     <measure number="34" width="353.14">
       <note default-x="12" default-y="-650">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -15097,7 +15096,7 @@
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="16.866052" bezier-y="13.067036" number="1"/>
+          <slur type="start" bezier-x="16.866052" bezier-y="13.067036" number="1" />
           </notations>
         </note>
       <note default-x="225.77" default-y="-650">
@@ -15110,7 +15109,7 @@
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <slur type="stop" number="1" bezier-x="-16.866052" bezier-y="13.067036"/>
+          <slur type="stop" number="1" bezier-x="-16.866052" bezier-y="13.067036" />
           </notations>
         </note>
       </measure>
@@ -15124,7 +15123,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -15177,7 +15176,7 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-750"/>
+        <dot default-x="29.46" default-y="-750" />
         <stem>down</stem>
         </note>
       <note default-x="233.71" default-y="-755">
@@ -15920,7 +15919,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-755">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -16165,7 +16164,7 @@
       </measure>
     <measure number="28" width="345.02">
       <note default-x="12" default-y="-755">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -16583,7 +16582,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -16637,11 +16636,11 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-875"/>
+        <dot default-x="29.46" default-y="-875" />
         <stem>up</stem>
         </note>
       <note default-x="233.71" default-y="-860">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -16742,7 +16741,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="98.78" default-y="-855"/>
+        <dot default-x="98.78" default-y="-855" />
         <stem>down</stem>
         </note>
       <note default-x="232.23" default-y="-875">
@@ -16764,7 +16763,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-860">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -17132,7 +17131,7 @@
       </measure>
     <measure number="11" width="341.73">
       <note default-x="12" default-y="-860">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -17232,7 +17231,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="80.38" default-y="-865">
@@ -17267,7 +17266,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="211.21" default-y="-860">
@@ -17627,7 +17626,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-860">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -17664,7 +17663,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="28.5" default-y="-875"/>
+        <dot default-x="28.5" default-y="-875" />
         <stem>up</stem>
         </note>
       <note default-x="109" default-y="-875">
@@ -17752,12 +17751,12 @@
           <octave>4</octave>
           </pitch>
         <duration>12</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -17768,12 +17767,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="94.22" default-y="-885">
@@ -17807,7 +17806,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="220.34" default-y="-875"/>
+        <dot default-x="220.34" default-y="-875" />
         <stem>up</stem>
         </note>
       <note default-x="308.07" default-y="-875">
@@ -17884,7 +17883,7 @@
       </measure>
     <measure number="26" width="348.51">
       <note default-x="12" default-y="-860">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -17930,7 +17929,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="222.49" default-y="-855"/>
+        <dot default-x="222.49" default-y="-855" />
         <stem>down</stem>
         </note>
       <note default-x="298.21" default-y="-890">
@@ -18001,7 +18000,7 @@
       </measure>
     <measure number="28" width="345.02">
       <note default-x="12" default-y="-860">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -18094,12 +18093,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -18110,12 +18109,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="90.23" default-y="-860">
@@ -18164,7 +18163,7 @@
         <accidental cautionary="yes" parentheses="no">sharp</accidental>
         <stem>up</stem>
         <notations>
-          <slur type="start" bezier-x="23.129358" bezier-y="-17.101922" number="1"/>
+          <slur type="start" bezier-x="23.129358" bezier-y="-17.101922" number="1" />
           </notations>
         </note>
       </measure>
@@ -18182,7 +18181,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="stop" number="1" bezier-x="-22.218222" bezier-y="-16.850008"/>
+          <slur type="stop" number="1" bezier-x="-22.218222" bezier-y="-16.850008" />
           </notations>
         </note>
       <note default-x="60.03" default-y="-865">
@@ -18244,7 +18243,7 @@
       </measure>
     <measure number="32" width="355.42">
       <note default-x="12" default-y="-860">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -18347,7 +18346,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="149.65" default-y="-865">
@@ -18378,7 +18377,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="269.91" default-y="-865">
@@ -18404,7 +18403,7 @@
       </measure>
     <measure number="34" width="353.14">
       <note default-x="12" default-y="-860">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -18590,7 +18589,7 @@
         <accidental>sharp</accidental>
         <stem>up</stem>
         <notations>
-          <slur type="start" bezier-x="26.985684" bezier-y="-18.47958" number="1"/>
+          <slur type="start" bezier-x="26.985684" bezier-y="-18.47958" number="1" />
           </notations>
         </note>
       <note default-x="225.77" default-y="-865">
@@ -18604,7 +18603,7 @@
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <slur type="stop" number="1" bezier-x="-26.985684" bezier-y="-18.47958"/>
+          <slur type="stop" number="1" bezier-x="-26.985684" bezier-y="-18.47958" />
           </notations>
         </note>
       </measure>
@@ -18618,7 +18617,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -18671,7 +18670,7 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-960"/>
+        <dot default-x="29.46" default-y="-960" />
         <stem>down</stem>
         </note>
       <note default-x="233.71" default-y="-995">
@@ -19426,7 +19425,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-965">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -20092,7 +20091,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -20146,11 +20145,11 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-1065"/>
+        <dot default-x="29.46" default-y="-1065" />
         <stem>down</stem>
         </note>
       <note default-x="233.71" default-y="-1070">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -20249,7 +20248,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="98.78" default-y="-1075"/>
+        <dot default-x="98.78" default-y="-1075" />
         <stem>up</stem>
         </note>
       <note default-x="232.23" default-y="-1085">
@@ -20580,7 +20579,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-1070">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -20988,7 +20987,7 @@
       </measure>
     <measure number="19" width="341.87">
       <note default-x="12" default-y="-1070">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -21074,7 +21073,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="80.55" default-y="-1075">
@@ -21105,7 +21104,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="211.73" default-y="-1090">
@@ -21126,7 +21125,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-1070">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -21161,7 +21160,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="28.5" default-y="-1065"/>
+        <dot default-x="28.5" default-y="-1065" />
         <stem>down</stem>
         </note>
       <note default-x="109" default-y="-1070">
@@ -21246,12 +21245,12 @@
           <octave>4</octave>
           </pitch>
         <duration>12</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -21262,12 +21261,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="94.22" default-y="-1080">
@@ -21300,7 +21299,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="220.34" default-y="-1065"/>
+        <dot default-x="220.34" default-y="-1065" />
         <stem>down</stem>
         </note>
       <note default-x="308.07" default-y="-1070">
@@ -21376,7 +21375,7 @@
       </measure>
     <measure number="26" width="348.51">
       <note default-x="12" default-y="-1070">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -21422,7 +21421,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="222.49" default-y="-1065"/>
+        <dot default-x="222.49" default-y="-1065" />
         <stem>down</stem>
         </note>
       <note default-x="298.21" default-y="-1065">
@@ -21494,7 +21493,7 @@
       </measure>
     <measure number="28" width="345.02">
       <note default-x="12" default-y="-1070">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -21519,7 +21518,7 @@
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="26.919201" bezier-y="18.456802" number="1"/>
+          <slur type="start" bezier-x="26.919201" bezier-y="18.456802" number="1" />
           </notations>
         </note>
       </measure>
@@ -21540,7 +21539,7 @@
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="stop" number="1" bezier-x="-6.191158" bezier-y="7.916921"/>
+          <slur type="stop" number="1" bezier-x="-6.191158" bezier-y="7.916921" />
           </notations>
         </note>
       <note default-x="138.8" default-y="-1065">
@@ -21592,12 +21591,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -21608,12 +21607,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="90.23" default-y="-1080">
@@ -21658,7 +21657,7 @@
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="24.040494" bezier-y="15.600628" number="1"/>
+          <slur type="start" bezier-x="24.040494" bezier-y="15.600628" number="1" />
           </notations>
         </note>
       </measure>
@@ -21674,7 +21673,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="stop" number="1" bezier-x="-24.040494" bezier-y="15.600628"/>
+          <slur type="stop" number="1" bezier-x="-24.040494" bezier-y="15.600628" />
           </notations>
         </note>
       <note default-x="60.03" default-y="-1075">
@@ -21734,7 +21733,7 @@
       </measure>
     <measure number="32" width="355.42">
       <note default-x="12" default-y="-1070">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -21837,7 +21836,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="149.65" default-y="-1075">
@@ -21868,7 +21867,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="269.91" default-y="-1085">
@@ -21896,7 +21895,7 @@
       </measure>
     <measure number="34" width="353.14">
       <note default-x="12" default-y="-1070">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -22065,7 +22064,7 @@
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="16.866052" bezier-y="13.067036" number="1"/>
+          <slur type="start" bezier-x="16.866052" bezier-y="13.067036" number="1" />
           </notations>
         </note>
       <note default-x="225.77" default-y="-1070">
@@ -22078,7 +22077,7 @@
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <slur type="stop" number="1" bezier-x="-16.866052" bezier-y="13.067036"/>
+          <slur type="stop" number="1" bezier-x="-16.866052" bezier-y="13.067036" />
           </notations>
         </note>
       </measure>
@@ -22092,7 +22091,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -22146,7 +22145,7 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-1170"/>
+        <dot default-x="29.46" default-y="-1170" />
         <stem>down</stem>
         </note>
       <note default-x="233.71" default-y="-1175">
@@ -22889,7 +22888,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-1175">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -23134,7 +23133,7 @@
       </measure>
     <measure number="28" width="345.02">
       <note default-x="12" default-y="-1175">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -23552,7 +23551,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -23606,11 +23605,11 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-1295"/>
+        <dot default-x="29.46" default-y="-1295" />
         <stem>up</stem>
         </note>
       <note default-x="233.71" default-y="-1280">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -23710,7 +23709,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="98.78" default-y="-1275"/>
+        <dot default-x="98.78" default-y="-1275" />
         <stem>down</stem>
         </note>
       <note default-x="232.23" default-y="-1270">
@@ -24044,7 +24043,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-1280">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -24464,7 +24463,7 @@
       </measure>
     <measure number="19" width="341.87">
       <note default-x="12" default-y="-1280">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -24550,7 +24549,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="80.55" default-y="-1280">
@@ -24581,7 +24580,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="211.73" default-y="-1300">
@@ -24602,7 +24601,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-1280">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -24637,7 +24636,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="28.5" default-y="-1275"/>
+        <dot default-x="28.5" default-y="-1275" />
         <stem>down</stem>
         </note>
       <note default-x="109" default-y="-1280">
@@ -24722,12 +24721,12 @@
           <octave>4</octave>
           </pitch>
         <duration>12</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -24738,12 +24737,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="94.22" default-y="-1290">
@@ -24776,7 +24775,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="220.34" default-y="-1275"/>
+        <dot default-x="220.34" default-y="-1275" />
         <stem>down</stem>
         </note>
       <note default-x="308.07" default-y="-1280">
@@ -24852,7 +24851,7 @@
       </measure>
     <measure number="26" width="348.51">
       <note default-x="12" default-y="-1280">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -24898,7 +24897,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="222.49" default-y="-1305"/>
+        <dot default-x="222.49" default-y="-1305" />
         <stem>up</stem>
         </note>
       <note default-x="298.21" default-y="-1310">
@@ -25033,12 +25032,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -25049,12 +25048,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="90.23" default-y="-1300">
@@ -25171,7 +25170,7 @@
       </measure>
     <measure number="32" width="355.42">
       <note default-x="12" default-y="-1280">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -25274,7 +25273,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="149.65" default-y="-1295">
@@ -25306,7 +25305,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="269.91" default-y="-1295">
@@ -25487,7 +25486,7 @@
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="26.985684" bezier-y="18.47958" number="1"/>
+          <slur type="start" bezier-x="26.985684" bezier-y="18.47958" number="1" />
           </notations>
         </note>
       <note default-x="225.77" default-y="-1280">
@@ -25500,7 +25499,7 @@
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <slur type="stop" number="1" bezier-x="-26.985684" bezier-y="18.47958"/>
+          <slur type="stop" number="1" bezier-x="-26.985684" bezier-y="18.47958" />
           </notations>
         </note>
       </measure>
@@ -25514,7 +25513,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -25568,7 +25567,7 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-1400"/>
+        <dot default-x="29.46" default-y="-1400" />
         <stem>up</stem>
         </note>
       <note default-x="233.71" default-y="-1400">
@@ -26318,7 +26317,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-1385">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -26974,7 +26973,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -27028,11 +27027,11 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-1485"/>
+        <dot default-x="29.46" default-y="-1485" />
         <stem>down</stem>
         </note>
       <note default-x="233.71" default-y="-1490">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -27133,7 +27132,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="98.78" default-y="-1495"/>
+        <dot default-x="98.78" default-y="-1495" />
         <stem>up</stem>
         </note>
       <note default-x="232.23" default-y="-1495">
@@ -27813,7 +27812,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-1490">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -27850,7 +27849,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="28.5" default-y="-1505"/>
+        <dot default-x="28.5" default-y="-1505" />
         <stem>up</stem>
         </note>
       <note default-x="109" default-y="-1505">
@@ -27938,12 +27937,12 @@
           <octave>4</octave>
           </pitch>
         <duration>12</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -27954,12 +27953,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="94.22" default-y="-1515">
@@ -27993,7 +27992,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="220.34" default-y="-1505"/>
+        <dot default-x="220.34" default-y="-1505" />
         <stem>up</stem>
         </note>
       <note default-x="308.07" default-y="-1505">
@@ -28070,7 +28069,7 @@
       </measure>
     <measure number="26" width="348.51">
       <note default-x="12" default-y="-1490">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -28116,7 +28115,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="222.49" default-y="-1495"/>
+        <dot default-x="222.49" default-y="-1495" />
         <stem>up</stem>
         </note>
       <note default-x="298.21" default-y="-1500">
@@ -28255,12 +28254,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -28271,12 +28270,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="90.23" default-y="-1490">
@@ -28393,7 +28392,7 @@
       </measure>
     <measure number="32" width="355.42">
       <note default-x="12" default-y="-1490">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -28497,7 +28496,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="149.65" default-y="-1485">
@@ -28529,7 +28528,7 @@
           </time-modification>
         <stem>down</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="269.91" default-y="-1485">
@@ -28711,7 +28710,7 @@
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <slur type="start" bezier-x="26.985684" bezier-y="-18.47958" number="1"/>
+          <slur type="start" bezier-x="26.985684" bezier-y="-18.47958" number="1" />
           </notations>
         </note>
       <note default-x="225.77" default-y="-1505">
@@ -28725,7 +28724,7 @@
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <slur type="stop" number="1" bezier-x="-26.985684" bezier-y="-18.47958"/>
+          <slur type="stop" number="1" bezier-x="-26.985684" bezier-y="-18.47958" />
           </notations>
         </note>
       </measure>
@@ -28739,7 +28738,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -29644,7 +29643,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -29698,11 +29697,11 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.46" default-y="-1715"/>
+        <dot default-x="29.46" default-y="-1715" />
         <stem>up</stem>
         </note>
       <note default-x="233.71" default-y="-1700">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -29802,7 +29801,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="98.78" default-y="-1725"/>
+        <dot default-x="98.78" default-y="-1725" />
         <stem>up</stem>
         </note>
       <note default-x="232.23" default-y="-1725">
@@ -30477,7 +30476,7 @@
           </staff-layout>
         </print>
       <note default-x="89.53" default-y="-1700">
-        <rest/>
+        <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -30512,7 +30511,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="28.5" default-y="-1695"/>
+        <dot default-x="28.5" default-y="-1695" />
         <stem>down</stem>
         </note>
       <note default-x="109" default-y="-1700">
@@ -30597,12 +30596,12 @@
           <octave>4</octave>
           </pitch>
         <duration>12</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -30613,12 +30612,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="94.22" default-y="-1710">
@@ -30651,7 +30650,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="220.34" default-y="-1695"/>
+        <dot default-x="220.34" default-y="-1695" />
         <stem>down</stem>
         </note>
       <note default-x="308.07" default-y="-1700">
@@ -30727,7 +30726,7 @@
       </measure>
     <measure number="26" width="348.51">
       <note default-x="12" default-y="-1700">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -30773,7 +30772,7 @@
         <duration>9</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="222.49" default-y="-1725"/>
+        <dot default-x="222.49" default-y="-1725" />
         <stem>up</stem>
         </note>
       <note default-x="298.21" default-y="-1730">
@@ -30908,12 +30907,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -30924,12 +30923,12 @@
           <octave>4</octave>
           </pitch>
         <duration>6</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="90.23" default-y="-1720">
@@ -31046,7 +31045,7 @@
       </measure>
     <measure number="32" width="355.42">
       <note default-x="12" default-y="-1700">
-        <rest/>
+        <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
@@ -31149,7 +31148,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="start" bracket="yes"/>
+          <tuplet type="start" bracket="yes" />
           </notations>
         </note>
       <note default-x="149.65" default-y="-1715">
@@ -31181,7 +31180,7 @@
           </time-modification>
         <stem>up</stem>
         <notations>
-          <tuplet type="stop"/>
+          <tuplet type="stop" />
           </notations>
         </note>
       <note default-x="269.91" default-y="-1715">
@@ -31362,7 +31361,7 @@
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" bezier-x="26.985684" bezier-y="18.47958" number="1"/>
+          <slur type="start" bezier-x="26.985684" bezier-y="18.47958" number="1" />
           </notations>
         </note>
       <note default-x="225.77" default-y="-1700">
@@ -31375,7 +31374,7 @@
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <slur type="stop" number="1" bezier-x="-26.985684" bezier-y="18.47958"/>
+          <slur type="stop" number="1" bezier-x="-26.985684" bezier-y="18.47958" />
           </notations>
         </note>
       </measure>
@@ -31389,7 +31388,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">
@@ -32283,7 +32282,7 @@
         <voice>1</voice>
         <type>whole</type>
         <notations>
-          <fermata type="upright" relative-y="10"/>
+          <fermata type="upright" relative-y="10" />
           </notations>
         </note>
       <barline location="right">

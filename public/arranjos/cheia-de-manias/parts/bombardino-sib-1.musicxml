@@ -9,7 +9,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-20</encoding-date>
+      <encoding-date>2026-11-28</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -173,15 +173,6 @@
     </part-list>
   <part id="P13">
     <measure number="1" width="395.77">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <metronome parentheses="no" default-x="-37.68" relative-y="20">
-            <beat-unit>quarter</beat-unit>
-            <per-minute>100</per-minute>
-            </metronome>
-          </direction-type>
-        <sound tempo="100" />
-        </direction>
       <print>
         <staff-layout number="1">
           <staff-distance>72.99</staff-distance>
@@ -206,6 +197,15 @@
           <octave-change>-1</octave-change>
           </transpose>
         </attributes>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <metronome parentheses="no" default-x="-37.68" relative-y="20">
+            <beat-unit>quarter</beat-unit>
+            <per-minute>100</per-minute>
+            </metronome>
+          </direction-type>
+        <sound tempo="100" />
+        </direction>
       <note default-x="101.79" default-y="-1384.42">
         <pitch>
           <step>E</step>
@@ -331,11 +331,6 @@
         </note>
       </measure>
     <measure number="9" width="281.85">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-33.48" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
-          </direction-type>
-        </direction>
       <barline location="left">
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
@@ -347,6 +342,11 @@
             </dynamics>
           </direction-type>
         <sound dynamics="54.44" />
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-33.48" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
+          </direction-type>
         </direction>
       <note default-x="33.48" default-y="-1458.2">
         <pitch>
@@ -490,6 +490,12 @@
         </barline>
       </measure>
     <measure number="17" width="260.03">
+      <direction placement="above">
+        <direction-type>
+          <segno default-x="-2.75" relative-x="37" relative-y="29.64" />
+          </direction-type>
+        <sound segno="segno" />
+        </direction>
       <direction placement="above" system="only-top">
         <direction-type>
           <rehearsal default-x="-13" relative-y="30" justify="center" font-weight="bold" font-size="14">B</rehearsal>
@@ -3025,11 +3031,6 @@
         </note>
       </measure>
     <measure number="77" width="265.15">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-33.48" relative-y="30" justify="center" font-weight="bold" font-size="14">C</rehearsal>
-          </direction-type>
-        </direction>
       <barline location="left">
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
@@ -3041,6 +3042,11 @@
             </dynamics>
           </direction-type>
         <sound dynamics="54.44" />
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-33.48" relative-y="30" justify="center" font-weight="bold" font-size="14">C</rehearsal>
+          </direction-type>
         </direction>
       <note default-x="33.48" default-y="-1457.95">
         <pitch>
@@ -3173,6 +3179,18 @@
           <tied type="stop" />
           </notations>
         </note>
+      <direction placement="above">
+        <direction-type>
+          <words default-x="195" relative-y="20" font-weight="bold">D.S. al Fine</words>
+          </direction-type>
+        <sound dalsegno="segno" />
+        </direction>
+      <direction placement="above">
+        <direction-type>
+          <words default-x="195" default-y="21.76" relative-y="20" font-weight="bold">Fine</words>
+          </direction-type>
+        <sound fine="yes" />
+        </direction>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
         <repeat direction="backward" />

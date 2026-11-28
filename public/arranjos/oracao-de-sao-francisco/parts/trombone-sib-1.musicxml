@@ -8,7 +8,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-22</encoding-date>
+      <encoding-date>2026-11-28</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -140,15 +140,6 @@
     </part-list>
   <part id="P11">
     <measure number="1" width="212.34">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <metronome parentheses="no" default-x="-37.68" relative-y="20">
-            <beat-unit>quarter</beat-unit>
-            <per-minute>81</per-minute>
-            </metronome>
-          </direction-type>
-        <sound tempo="81" />
-        </direction>
       <print>
         <staff-layout number="1">
           <staff-distance>65</staff-distance>
@@ -173,6 +164,15 @@
           <octave-change>-1</octave-change>
           </transpose>
         </attributes>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <metronome parentheses="no" default-x="-37.68" relative-y="20">
+            <beat-unit>quarter</beat-unit>
+            <per-minute>81</per-minute>
+            </metronome>
+          </direction-type>
+        <sound tempo="81" />
+        </direction>
       <note default-x="111.65" default-y="-1090">
         <pitch>
           <step>E</step>

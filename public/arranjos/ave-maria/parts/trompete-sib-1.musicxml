@@ -10,7 +10,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-24</encoding-date>
+      <encoding-date>2026-11-28</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -158,20 +158,6 @@
     </part-list>
   <part id="P7">
     <measure number="1" width="537.35">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <metronome parentheses="no" default-x="2.79" default-y="21.23" relative-y="20">
-            <beat-unit>quarter</beat-unit>
-            <per-minute>60</per-minute>
-            </metronome>
-          </direction-type>
-        <sound tempo="60" />
-        </direction>
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-20" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
-          </direction-type>
-        </direction>
       <print>
         <staff-layout number="1">
           <staff-distance>65</staff-distance>
@@ -195,6 +181,25 @@
           <chromatic>-2</chromatic>
           </transpose>
         </attributes>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-20" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
+          </direction-type>
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <words relative-y="20">Andante con moto</words>
+          </direction-type>
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <metronome parentheses="no" default-x="2.79" default-y="21.23" relative-y="20">
+            <beat-unit>quarter</beat-unit>
+            <per-minute>60</per-minute>
+            </metronome>
+          </direction-type>
+        <sound tempo="60" />
+        </direction>
       <note default-x="99.05" default-y="-650">
         <pitch>
           <step>B</step>
@@ -246,11 +251,6 @@
         </note>
       </measure>
     <measure number="5" width="488.71">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-12.96" relative-y="30" justify="center" font-weight="bold" font-size="14">B</rehearsal>
-          </direction-type>
-        </direction>
       <direction placement="below">
         <direction-type>
           <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
@@ -258,6 +258,11 @@
             </dynamics>
           </direction-type>
         <sound dynamics="88.89" />
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-12.96" relative-y="30" justify="center" font-weight="bold" font-size="14">B</rehearsal>
+          </direction-type>
         </direction>
       <note default-x="12" default-y="-655">
         <pitch>
@@ -1926,6 +1931,15 @@
         </note>
       </measure>
     <measure number="39" width="488.71">
+      <note default-x="12" default-y="-645">
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+          </pitch>
+        <duration>16</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        </note>
       <direction placement="above" system="only-top">
         <direction-type>
           <metronome parentheses="no" relative-y="20">
@@ -1936,26 +1950,8 @@
         <offset sound="yes">-8</offset>
         <sound tempo="45" />
         </direction>
-      <note default-x="12" default-y="-645">
-        <pitch>
-          <step>C</step>
-          <octave>5</octave>
-          </pitch>
-        <duration>16</duration>
-        <voice>1</voice>
-        <type>whole</type>
-        </note>
       </measure>
     <measure number="40" width="408.46">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <metronome parentheses="no" default-y="12.19" relative-y="20">
-            <beat-unit>quarter</beat-unit>
-            <per-minute>70</per-minute>
-            </metronome>
-          </direction-type>
-        <sound tempo="70" />
-        </direction>
       <print new-page="yes" page-number="14">
         <staff-layout number="1">
           <staff-distance>77.44</staff-distance>
@@ -1968,6 +1964,15 @@
             </dynamics>
           </direction-type>
         <sound dynamics="88.89" />
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <metronome parentheses="no" default-y="12.19" relative-y="20">
+            <beat-unit>quarter</beat-unit>
+            <per-minute>70</per-minute>
+            </metronome>
+          </direction-type>
+        <sound tempo="70" />
         </direction>
       <note default-x="75.96" default-y="-669.89">
         <pitch>

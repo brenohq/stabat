@@ -5,7 +5,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-20</encoding-date>
+      <encoding-date>2026-11-28</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -188,11 +188,6 @@
     </part-list>
   <part id="P8">
     <measure number="1" width="426.37">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-20" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
-          </direction-type>
-        </direction>
       <print>
         <staff-layout number="1">
           <staff-distance>65</staff-distance>
@@ -216,6 +211,11 @@
           <chromatic>-2</chromatic>
           </transpose>
         </attributes>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-20" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
+          </direction-type>
+        </direction>
       <note default-x="243.38" default-y="-745">
         <rest measure="yes" />
         <duration>16</duration>
@@ -912,11 +912,6 @@
         </barline>
       </measure>
     <measure number="24" width="342.29">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-12.96" relative-y="30" justify="center" font-weight="bold" font-size="14">C</rehearsal>
-          </direction-type>
-        </direction>
       <direction placement="below">
         <direction-type>
           <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
@@ -924,6 +919,11 @@
             </dynamics>
           </direction-type>
         <sound dynamics="71.11" />
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-12.96" relative-y="30" justify="center" font-weight="bold" font-size="14">C</rehearsal>
+          </direction-type>
         </direction>
       <note default-x="12.96" default-y="-751.8">
         <pitch>
@@ -2517,11 +2517,6 @@
         </barline>
       </measure>
     <measure number="48" width="352.51">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-12.96" relative-y="30" justify="center" font-weight="bold" font-size="14">E</rehearsal>
-          </direction-type>
-        </direction>
       <direction placement="below">
         <direction-type>
           <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
@@ -2529,6 +2524,11 @@
             </dynamics>
           </direction-type>
         <sound dynamics="71.11" />
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-12.96" relative-y="30" justify="center" font-weight="bold" font-size="14">E</rehearsal>
+          </direction-type>
         </direction>
       <note default-x="12.96" default-y="-750">
         <pitch>
@@ -3436,11 +3436,6 @@
         </barline>
       </measure>
     <measure number="65" width="428.49">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-34.76" relative-y="30" justify="center" font-weight="bold" font-size="14">F</rehearsal>
-          </direction-type>
-        </direction>
       <print new-page="yes" page-number="17">
         <staff-layout number="1">
           <staff-distance>65</staff-distance>
@@ -3453,6 +3448,11 @@
             </dynamics>
           </direction-type>
         <sound dynamics="71.11" />
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-34.76" relative-y="30" justify="center" font-weight="bold" font-size="14">F</rehearsal>
+          </direction-type>
         </direction>
       <note default-x="78.56" default-y="-751.8">
         <pitch>

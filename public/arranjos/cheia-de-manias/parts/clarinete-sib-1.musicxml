@@ -9,7 +9,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-20</encoding-date>
+      <encoding-date>2026-11-28</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -2510,13 +2510,13 @@
         </note>
       <direction placement="above">
         <direction-type>
-          <words default-x="195" relative-y="20">&lt;b&gt;D.S. al Fine&lt;/b&gt;</words>
+          <words default-x="195" relative-y="20" font-weight="bold">D.S. al Fine</words>
           </direction-type>
         <sound dalsegno="segno" />
         </direction>
       <direction placement="above">
         <direction-type>
-          <words default-x="195" default-y="21.76" relative-y="20">&lt;b&gt;Fine&lt;/b&gt;</words>
+          <words default-x="195" default-y="21.76" relative-y="20" font-weight="bold">Fine</words>
           </direction-type>
         <sound fine="yes" />
         </direction>

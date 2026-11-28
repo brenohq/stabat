@@ -7,7 +7,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-22</encoding-date>
+      <encoding-date>2026-11-28</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -150,11 +150,6 @@
     </part-list>
   <part id="P3">
     <measure number="1" width="401.65">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-20" relative-y="20" justify="center" font-weight="bold">A</rehearsal>
-          </direction-type>
-        </direction>
       <print>
         <staff-layout number="1">
           <staff-distance>67.46</staff-distance>
@@ -179,6 +174,11 @@
           <chromatic>-9</chromatic>
           </transpose>
         </attributes>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-20" relative-y="20" justify="center" font-weight="bold">A</rehearsal>
+          </direction-type>
+        </direction>
       <note default-x="231.25" default-y="-224.93">
         <rest measure="yes" />
         <duration>12</duration>
@@ -650,15 +650,15 @@
         </note>
       </measure>
     <measure number="10" width="339.92">
+      <barline location="left">
+        <bar-style>heavy-light</bar-style>
+        <repeat direction="forward" />
+        </barline>
       <direction placement="above" system="only-top">
         <direction-type>
           <rehearsal default-x="-30.38" relative-y="20" justify="center" font-weight="bold">B</rehearsal>
           </direction-type>
         </direction>
-      <barline location="left">
-        <bar-style>heavy-light</bar-style>
-        <repeat direction="forward" />
-        </barline>
       <note default-x="30.38" default-y="-248.28">
         <pitch>
           <step>E</step>
@@ -2334,11 +2334,6 @@
         </note>
       </measure>
     <measure number="44" width="353.48">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-30.38" relative-y="20" justify="center" font-weight="bold">D</rehearsal>
-          </direction-type>
-        </direction>
       <barline location="left">
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
@@ -2349,6 +2344,11 @@
           <beat-type>8</beat-type>
           </time>
         </attributes>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-30.38" relative-y="20" justify="center" font-weight="bold">D</rehearsal>
+          </direction-type>
+        </direction>
       <note default-x="50.5" default-y="-268.27">
         <pitch>
           <step>A</step>

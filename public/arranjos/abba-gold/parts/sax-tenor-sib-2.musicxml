@@ -9,7 +9,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-21</encoding-date>
+      <encoding-date>2026-11-28</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -270,15 +270,6 @@
     </part-list>
   <part id="P6">
     <measure number="1" width="517.13">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <metronome parentheses="no" default-x="-37.68" relative-x="4.29" relative-y="19.65">
-            <beat-unit>quarter</beat-unit>
-            <per-minute>100</per-minute>
-            </metronome>
-          </direction-type>
-        <sound tempo="100" />
-        </direction>
       <print>
         <staff-layout number="1">
           <staff-distance>60.2</staff-distance>
@@ -311,6 +302,15 @@
           </direction-type>
         <sound dynamics="106.67" />
         </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <metronome parentheses="no" default-x="-37.68" relative-x="4.29" relative-y="19.65">
+            <beat-unit>quarter</beat-unit>
+            <per-minute>100</per-minute>
+            </metronome>
+          </direction-type>
+        <sound tempo="100" />
+        </direction>
       <note default-x="99.29" default-y="-496">
         <pitch>
           <step>G</step>
@@ -332,6 +332,12 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <words relative-x="14.07" relative-y="22.31">“Dancing Queen”</words>
+          </direction-type>
+        <offset sound="yes">-36</offset>
+        </direction>
       </measure>
     <measure number="2" width="423.6">
       <note default-x="12.5" default-y="-491">
@@ -3529,6 +3535,11 @@
     <measure number="55" width="339.3">
       <direction placement="above" system="only-top">
         <direction-type>
+          <words default-y="2.77" relative-y="20">“Mamma Mia”</words>
+          </direction-type>
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
           <metronome parentheses="no" default-y="25.06" relative-y="20">
             <beat-unit>quarter</beat-unit>
             <per-minute>136</per-minute>
@@ -5753,15 +5764,6 @@
         </barline>
       </measure>
     <measure number="101" width="321.74">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <metronome parentheses="no" relative-y="20">
-            <beat-unit>quarter</beat-unit>
-            <per-minute>96</per-minute>
-            </metronome>
-          </direction-type>
-        <sound tempo="96" />
-        </direction>
       <attributes>
         <key>
           <fifths>-1</fifths>
@@ -5771,6 +5773,15 @@
         <direction-type>
           <wedge type="diminuendo" default-y="-57.5" number="1" />
           </direction-type>
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <metronome parentheses="no" relative-y="20">
+            <beat-unit>quarter</beat-unit>
+            <per-minute>96</per-minute>
+            </metronome>
+          </direction-type>
+        <sound tempo="96" />
         </direction>
       <note default-x="30.62" default-y="-552.31">
         <pitch>
@@ -5815,6 +5826,11 @@
             </dynamics>
           </direction-type>
         <sound dynamics="54.44" />
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <words relative-y="20">“Fernando”</words>
+          </direction-type>
         </direction>
       <note default-x="12.5" default-y="-587.31">
         <pitch>
@@ -8984,6 +9000,14 @@
           <staff-distance>69.16</staff-distance>
           </staff-layout>
         </print>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <words>rall.</words>
+          </direction-type>
+        <direction-type>
+          <dashes type="start" number="1" />
+          </direction-type>
+        </direction>
       <note default-x="76.86" default-y="-565.78">
         <pitch>
           <step>B</step>
@@ -9079,6 +9103,11 @@
           <slur type="start" bezier-x="18.602026" bezier-y="13.723045" number="2" />
           </notations>
         </note>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <dashes type="stop" number="1" />
+          </direction-type>
+        </direction>
       </measure>
     <measure number="141" width="317.35">
       <note default-x="18.76" default-y="-540.78">
@@ -9107,6 +9136,11 @@
         </barline>
       </measure>
     <measure number="142" width="317.13">
+      <attributes>
+        <key>
+          <fifths>0</fifths>
+          </key>
+        </attributes>
       <direction placement="above" system="only-top">
         <direction-type>
           <metronome parentheses="no" default-y="22.46" relative-y="20">
@@ -9116,11 +9150,11 @@
           </direction-type>
         <sound tempo="120" />
         </direction>
-      <attributes>
-        <key>
-          <fifths>0</fifths>
-          </key>
-        </attributes>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <words relative-y="20">“The Winner Takes It All”</words>
+          </direction-type>
+        </direction>
       <note default-x="33.22" default-y="-565.78">
         <rest />
         <duration>12</duration>

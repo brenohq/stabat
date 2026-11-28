@@ -4,6 +4,7 @@ import json
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -92,6 +93,81 @@ class TestPublicar(unittest.TestCase):
             self.assertIn("<rehearsal>A</rehearsal>", tuba)
             self.assertIn('tempo="120"', tuba)
             self.assertNotIn("Clarinete", tuba)
+
+    def test_split_parts_copia_saltos_e_textos_de_sistema_na_posicao(self):
+        # 1ª pauta com divisões 2, 2ª com 4: o "D.S." no fim do compasso continua no fim
+        xml = """<score-partwise><part-list>
+<score-part id="P1"><part-name>Clarinete Sib 1</part-name></score-part>
+<score-part id="P2"><part-name>Tuba Mib 1</part-name></score-part></part-list>
+<part id="P1"><measure number="1"><attributes><divisions>2</divisions></attributes>
+<direction><direction-type><segno/></direction-type><sound segno="segno"/></direction>
+<direction><direction-type><words>solo</words></direction-type></direction>
+<note><pitch><step>C</step><octave>5</octave></pitch><duration>4</duration></note>
+<direction system="only-top"><direction-type><words>rall.</words></direction-type></direction>
+<note><pitch><step>C</step><octave>5</octave></pitch><duration>4</duration></note>
+<direction><direction-type><words>&lt;b&gt;D.S. al Fine&lt;/b&gt;</words></direction-type><sound dalsegno="segno"/></direction>
+</measure></part>
+<part id="P2"><measure number="1"><attributes><divisions>4</divisions></attributes>
+<note><pitch><step>C</step><octave>3</octave></pitch><duration>8</duration></note>
+<note><pitch><step>C</step><octave>3</octave></pitch><duration>8</duration></note>
+</measure></part></score-partwise>"""
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "score.musicxml"
+            src.write_text(xml)
+            root, _, _ = publicar.split_parts(src, Path(tmp) / "parts")
+            m = ET.parse(Path(tmp) / "parts" / "tuba-mib-1.musicxml").getroot().find("part/measure")
+            seq = [el.tag if el.tag != "direction" else "".join(el.itertext()).strip() or "segno" for el in m]
+            self.assertEqual(seq, ["attributes", "segno", "note", "rall.", "note", "D.S. al Fine"])
+            ds = m.findall("direction")[-1].find("direction-type/words")
+            self.assertEqual(ds.get("font-weight"), "bold")
+            self.assertNotIn("solo", ET.tostring(m, encoding="unicode"))  # texto da pauta fica nela
+            self.assertIn("D.S. al Fine</words>", ET.tostring(root, encoding="unicode"))  # e a grade
+
+    def test_ensaio_com_frase_vira_texto(self):
+        root = ET.fromstring(
+            "<score-partwise><part><measure>"
+            '<direction system="only-top"><direction-type><rehearsal font-size="12">Todos cantam\n</rehearsal>'
+            "<rehearsal> sem tocar</rehearsal></direction-type></direction>"
+            "<direction><direction-type><rehearsal>B</rehearsal></direction-type></direction>"
+            "</measure></part></score-partwise>")
+        publicar.normalize_score(root)
+        self.assertEqual([r.text for r in root.iter("rehearsal")], ["B"])
+        w = root.find(".//words")
+        self.assertEqual(w.text, "Todos cantam\nsem tocar")
+        self.assertEqual((w.get("font-weight"), w.get("font-size")), ("bold", "12"))
+
+    def test_simbolo_de_segno_em_texto_vira_segno_da_pauta(self):
+        xml = """<score-partwise><part-list>
+<score-part id="P1"><part-name>Clarinete Sib 1</part-name></score-part>
+<score-part id="P2"><part-name>Tuba Mib 1</part-name></score-part></part-list>
+<part id="P1"><measure number="1"><attributes><divisions>1</divisions></attributes>
+<direction><direction-type><words font-family="Leland Text">\ue047</words></direction-type></direction>
+<note><pitch><step>C</step><octave>5</octave></pitch><duration>4</duration></note></measure></part>
+<part id="P2"><measure number="1"><attributes><divisions>1</divisions></attributes>
+<note><pitch><step>C</step><octave>3</octave></pitch><duration>4</duration></note></measure></part></score-partwise>"""
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "score.musicxml"
+            src.write_text(xml)
+            publicar.split_parts(src, Path(tmp) / "parts")
+            clar = (Path(tmp) / "parts" / "clarinete-sib-1.musicxml").read_text()
+            tuba = (Path(tmp) / "parts" / "tuba-mib-1.musicxml").read_text()
+            self.assertIn("<segno", clar)
+            self.assertNotIn("<words", clar)
+            self.assertNotIn("segno", tuba)  # sem <sound>, não é salto: fica só na pauta dela
+
+    def test_nota_de_metronomo_em_texto_vira_metronome(self):
+        root = ET.fromstring(
+            "<score-partwise><part><measure><direction><direction-type>"
+            '<words font-weight="bold">Moderato (</words><words font-family="Leland Text">\ueca5</words>'
+            '<words font-weight="bold"> = c. 108)</words>'
+            "</direction-type></direction><direction><direction-type>"
+            '<words font-family="Leland Text">\ueca7\uecb7</words><words> mais lento</words>'
+            "</direction-type></direction></measure></part></score-partwise>")
+        publicar.normalize_score(root)
+        a, b = root.iter("direction-type")
+        self.assertEqual([el.tag for el in a], ["words", "metronome"])
+        self.assertEqual((a.findtext("metronome/beat-unit"), a.findtext("metronome/per-minute")), ("quarter", "c. 108)"))
+        self.assertEqual([w.text for w in b], ["\u266a.", " mais lento"])
 
     def test_initial_tempo_vale_a_ultima_marca_do_ponto(self):
         ET = publicar.ET

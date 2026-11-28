@@ -5,7 +5,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-20</encoding-date>
+      <encoding-date>2026-11-28</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -241,15 +241,6 @@
     </part-list>
   <part id="P9">
     <measure number="1" width="387.33">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <metronome parentheses="no" default-x="-61.11" default-y="22.29" relative-y="20">
-            <beat-unit>quarter</beat-unit>
-            <per-minute>120</per-minute>
-            </metronome>
-          </direction-type>
-        <sound tempo="120" />
-        </direction>
       <print>
         <staff-layout number="1">
           <staff-distance>65</staff-distance>
@@ -280,6 +271,20 @@
             </dynamics>
           </direction-type>
         <sound dynamics="88.89" />
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <metronome parentheses="no" default-x="-61.11" default-y="22.29" relative-y="20">
+            <beat-unit>quarter</beat-unit>
+            <per-minute>120</per-minute>
+            </metronome>
+          </direction-type>
+        <sound tempo="120" />
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <words relative-y="20" font-style="italic" font-family="Times New Roman" font-size="12">"Saudade da Minha Terra"</words>
+          </direction-type>
         </direction>
       <note default-x="109.37" default-y="-885">
         <grace />
@@ -2012,6 +2017,11 @@
         </note>
       </measure>
     <measure number="38" width="278.97">
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <words relative-y="20" font-style="italic" font-size="12">"Cabecinha no Ombro"</words>
+          </direction-type>
+        </direction>
       <note default-x="12" default-y="-850">
         <pitch>
           <step>D</step>
@@ -3182,6 +3192,11 @@
         </barline>
       </measure>
     <measure number="63" width="292.15">
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <words default-y="0.29" relative-y="20" font-size="12">"Nuvém de Lágrima"</words>
+          </direction-type>
+        </direction>
       <note default-x="12" default-y="-885">
         <pitch>
           <step>D</step>
@@ -4785,6 +4800,11 @@
         </barline>
       </measure>
     <measure number="97" width="292.35">
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <words relative-y="20" font-style="italic" font-size="12">"Estrada da Vida"</words>
+          </direction-type>
+        </direction>
       <direction placement="above" system="only-top">
         <direction-type>
           <metronome parentheses="no" default-y="24.05" relative-y="20">

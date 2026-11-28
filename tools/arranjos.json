@@ -8,11 +8,25 @@
     "taxa": 22050
   },
   {
+    "id": "andar-com-fe",
+    "arquivo": "Andar com Fé - Banda.mscz",
+    "titulo": "Andar com Fé",
+    "subtitulo": "Gilberto Gil",
+    "cor": [95, 25]
+  },
+  {
     "id": "apt",
     "arquivo": "APT - Banda.mscz",
     "titulo": "APT.",
     "subtitulo": "Rosé & Bruno Mars",
     "cor": [340, 20]
+  },
+  {
+    "id": "avante-camaradas",
+    "arquivo": "Avante Camaradas - Banda.mscz",
+    "titulo": "Avante Camaradas",
+    "subtitulo": "Dobrado 220 · Antônio Manoel do Espírito Santo",
+    "cor": [220, 10]
   },
   {
     "id": "ave-maria",
@@ -64,6 +78,13 @@
     "cor": [150, 45]
   },
   {
+    "id": "esperando-na-janela",
+    "arquivo": "Esperando na Janela - Banda.mscz",
+    "titulo": "Esperando na Janela",
+    "subtitulo": "Gilberto Gil",
+    "cor": [45, 195]
+  },
+  {
     "id": "jingle-bell-rock",
     "arquivo": "Jingle Bell Rock - Banda.mscz",
     "titulo": "Jingle Bell Rock",
@@ -83,6 +104,13 @@
     "titulo": "La Lambada",
     "subtitulo": "Kaoma",
     "cor": [15, 175]
+  },
+  {
+    "id": "maria-maria",
+    "arquivo": "Maria Maria - Banda.mscz",
+    "titulo": "Maria Maria",
+    "subtitulo": "Milton Nascimento",
+    "cor": [325, 35]
   },
   {
     "id": "noite-feliz",
@@ -111,6 +139,14 @@
     "titulo": "Oração pela Família",
     "subtitulo": "Padre Zezinho",
     "cor": [185, 330]
+  },
+  {
+    "id": "selecao-de-roupa-nova",
+    "arquivo": "Seleção de Roupa Nova - Banda.mscz",
+    "titulo": "Seleção de Roupa Nova",
+    "subtitulo": "Roupa Nova · Medley",
+    "cor": [175, 300],
+    "taxa": 22050
   },
   {
     "id": "so-modao",

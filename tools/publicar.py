@@ -27,6 +27,7 @@ Uso:
 """
 import argparse, base64, copy, hashlib, io, json, os, re, shutil, subprocess, sys, zipfile
 import xml.etree.ElementTree as ET
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -234,12 +235,157 @@ def copy_endings(m0, m2):
             b2.insert(idx, e2)
 
 
+# saltos e marcas que valem para a banda toda (o MuseScore só exporta na 1ª pauta)
+JUMP_SOUNDS = {"segno", "coda", "tocoda", "dalsegno", "dacapo", "fine"}
+REHEARSAL_LABEL = re.compile(r"\S{1,3}")  # "A", "B2", "12": letra de ensaio de verdade
+
+
+def is_system_direction(dr):
+    """Indicação da partitura inteira: ensaio, andamento, texto de sistema, segno/coda e saltos."""
+    snd = dr.find("sound")
+    return (
+        dr.get("system") == "only-top"
+        or dr.find("direction-type/rehearsal") is not None
+        or (snd is not None and ("tempo" in snd.attrib or JUMP_SOUNDS & set(snd.attrib)))
+    )
+
+
+def clean_words(root):
+    """O MuseScore às vezes exporta a formatação como texto ("<b>Fine</b>"): vira negrito de verdade."""
+    for w in root.iter("words"):
+        t = w.text or ""
+        if "<" not in t:
+            continue
+        if re.search(r"<b>", t):
+            w.set("font-weight", "bold")
+        w.text = re.sub(r"<[^>]+>", "", t)
+
+
+SMUFL_SIGNS = {"\ue047": "segno", "\ue048": "coda"}
+# notas de metrônomo do SMuFL (o MuseScore exporta "Moderato (♩ = 108)" como três textos)
+SMUFL_NOTES = {"\ueca2": "whole", "\ueca3": "half", "\ueca5": "quarter", "\ueca7": "eighth", "\ueca9": "16th"}
+SMUFL_DOT = "\uecb7"
+UNICODE_NOTES = {"half": "\U0001D15E", "quarter": "\u2669", "eighth": "\u266A"}
+
+
+def metronome_words(dt):
+    """Texto com nota de metrônomo seguido de "= 108" vira <metronome>, que o Verovio desenha com a
+    nota de verdade; sem o "=" depois, a nota vira o símbolo Unicode."""
+    for w in list(dt):
+        t = (w.text or "").strip() if w.tag == "words" else ""
+        unit = SMUFL_NOTES.get(t.rstrip(SMUFL_DOT)) if t else None
+        if not unit:
+            continue
+        kids = list(dt)
+        nxt = kids[kids.index(w) + 1] if kids.index(w) + 1 < len(kids) else None
+        m = re.match(r"\s*=\s*(.+)", nxt.text or "") if nxt is not None and nxt.tag == "words" else None
+        if not m:
+            w.text = UNICODE_NOTES.get(unit, "") + ("." if t.endswith(SMUFL_DOT) else "")
+            continue
+        met = ET.Element("metronome", {"parentheses": "no"})
+        ET.SubElement(met, "beat-unit").text = unit
+        if t.endswith(SMUFL_DOT):
+            ET.SubElement(met, "beat-unit-dot")
+        ET.SubElement(met, "per-minute").text = m.group(1).strip()
+        idx = kids.index(w)
+        dt.remove(w)
+        dt.remove(nxt)
+        dt.insert(idx, met)
+
+
+def symbol_words(root):
+    """Texto de pauta que é só o símbolo do segno/coda (glifo SMuFL, que o Verovio não desenha num
+    texto) vira o símbolo de verdade. Sem <sound>: é aviso da pauta, não salto."""
+    for dt in root.iter("direction-type"):
+        metronome_words(dt)
+        for idx, w in enumerate(list(dt)):
+            sign = SMUFL_SIGNS.get((w.text or "").strip()) if w.tag == "words" else None
+            if sign:
+                attrs = {k: v for k, v in w.attrib.items() if k.startswith(("default-", "relative-"))}
+                dt.remove(w)
+                dt.insert(idx, ET.Element(sign, attrs))
+
+
+def text_rehearsals(root):
+    """Marca de ensaio com frase ("Todos cantam sem tocar") vira texto em negrito: não é seção
+    (sem botão nem caixa) e o Verovio só desenharia a 1ª linha dentro de uma caixa."""
+    for dt in root.iter("direction-type"):
+        rs = dt.findall("rehearsal")
+        if not rs:
+            continue
+        lines = [ln.strip() for r in rs for ln in (r.text or "").splitlines()]
+        lines = [ln for ln in lines if ln]
+        if len(lines) == 1 and REHEARSAL_LABEL.fullmatch(lines[0]):
+            continue
+        attrs = {k: v for k, v in rs[0].attrib.items() if k in ("default-x", "default-y", "relative-x", "relative-y", "font-size")}
+        w = ET.Element("words", attrs | {"font-weight": "bold", "font-style": "normal"})
+        w.text = "\n".join(lines)
+        idx = list(dt).index(rs[0])
+        for r in rs:
+            dt.remove(r)
+        dt.insert(idx, w)
+
+
+def normalize_score(root):
+    clean_words(root)
+    symbol_words(root)
+    text_rehearsals(root)
+
+
+def _step(pos, el):
+    """Avança a posição (em divisões) depois do elemento el de um compasso."""
+    if el.tag == "note" and el.find("chord") is None and el.find("grace") is None:
+        return pos + int(el.findtext("duration") or 0)
+    if el.tag == "backup":
+        return pos - int(el.findtext("duration"))
+    if el.tag == "forward":
+        return pos + int(el.findtext("duration"))
+    return pos
+
+
+def directions_with_pos(measure, div):
+    """[(direction, posição em semínimas)] de um compasso."""
+    out, pos = [], 0
+    for el in measure:
+        if el.tag == "direction":
+            out.append((el, Fraction(pos, div)))
+        pos = _step(pos, el)
+    return out
+
+
+def insert_at(measure, el, q, div):
+    """Põe el no compasso na posição q (semínimas), antes da nota que começa ali (ou no fim)."""
+    target, pos = q * div, 0
+    for idx, c in enumerate(list(measure)):
+        starts = (c.tag == "note" and c.find("chord") is None) or c.tag in ("backup", "forward") \
+            or (c.tag == "barline" and c.get("location", "right") == "right")
+        if starts and pos >= target:
+            measure.insert(idx, el)
+            return
+        pos = _step(pos, c)
+    measure.append(el)
+
+
+def part_divisions(part):
+    """Divisões vigentes em cada compasso da parte."""
+    out, div = [], 1
+    for m in part.findall("measure"):
+        d = m.find("attributes/divisions")
+        if d is not None:
+            div = int(d.text)
+        out.append(div)
+    return out
+
+
 def split_parts(score_xml, dest):
+    """Uma MusicXML por parte. Devolve a partitura já arrumada (normalize_score) para a grade."""
     tree = ET.parse(score_xml)
     root = tree.getroot()
+    normalize_score(root)
     sparts = root.find("part-list").findall("score-part")
     parts = root.findall("part")
     first = parts[0]
+    first_divs = part_divisions(first)
     dest.mkdir(parents=True, exist_ok=True)
     for f in dest.glob("*.musicxml"):
         f.unlink()
@@ -254,11 +400,12 @@ def split_parts(score_xml, dest):
             r2.remove(x)
         p2 = copy.deepcopy(p)
         r2.append(p2)
-        if i > 0:  # letras de ensaio e andamento só existem na 1ª pauta
-            for m0, m2 in zip(first.findall("measure"), p2.findall("measure")):
-                for dr in m0.findall("direction"):
-                    if dr.find(".//rehearsal") is not None or dr.find("sound[@tempo]") is not None:
-                        m2.insert(0, copy.deepcopy(dr))
+        if i > 0:  # ensaio, andamento, textos de sistema e saltos só existem na 1ª pauta
+            divs = part_divisions(p2)
+            for m0, m2, d0, d2 in zip(first.findall("measure"), p2.findall("measure"), first_divs, divs):
+                for dr, q in directions_with_pos(m0, d0):
+                    if is_system_direction(dr):
+                        insert_at(m2, copy.deepcopy(dr), q, d2)
                 copy_endings(m0, m2)
         name = sp.findtext("part-name")
         sl = slug(name)
@@ -415,8 +562,8 @@ def publish(cfg, force, col=COLLECTIONS["banda"]):
 
     run_mscore(["-o", "score.musicxml", "fonte.mscz"], cwd=work)
     run_mscore(["-o", "score.mpos", "fonte.mscz"], cwd=work)
-    shutil.copyfile(work / "score.musicxml", dest / "score.musicxml")
     root, first, parts = split_parts(work / "score.musicxml", dest / "parts")
+    ET.ElementTree(root).write(dest / "score.musicxml", encoding="UTF-8", xml_declaration=True)
     slugs = [p["id"] for p in parts]
 
     rate = cfg.get("taxa")

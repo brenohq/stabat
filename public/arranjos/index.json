@@ -15,6 +15,21 @@
   "nparts": 18
  },
  {
+  "id": "andar-com-fe",
+  "title": "Andar com Fé",
+  "subtitle": "Gilberto Gil",
+  "hue": [
+   95,
+   25
+  ],
+  "tempo": 98,
+  "time": "2/4",
+  "measures": 43,
+  "duration": 113.204,
+  "version": "860ea0d96b",
+  "nparts": 18
+ },
+ {
   "id": "apt",
   "title": "APT.",
   "subtitle": "Rosé & Bruno Mars",
@@ -27,6 +42,21 @@
   "measures": 56,
   "duration": 119.571,
   "version": "903c3c557e",
+  "nparts": 18
+ },
+ {
+  "id": "avante-camaradas",
+  "title": "Avante Camaradas",
+  "subtitle": "Dobrado 220 · Antônio Manoel do Espírito Santo",
+  "hue": [
+   220,
+   10
+  ],
+  "tempo": 116,
+  "time": "2/4",
+  "measures": 104,
+  "duration": 172.655,
+  "version": "5f3a549d51",
   "nparts": 18
  },
  {
@@ -135,6 +165,21 @@
   "nparts": 18
  },
  {
+  "id": "esperando-na-janela",
+  "title": "Esperando na Janela",
+  "subtitle": "Gilberto Gil",
+  "hue": [
+   45,
+   195
+  ],
+  "tempo": 80,
+  "time": "2/4",
+  "measures": 48,
+  "duration": 117.373,
+  "version": "0f03bf0a7c",
+  "nparts": 18
+ },
+ {
   "id": "jingle-bell-rock",
   "title": "Jingle Bell Rock",
   "subtitle": "Bobby Helms",
@@ -177,6 +222,21 @@
   "measures": 88,
   "duration": 108.0,
   "version": "eff9830f41",
+  "nparts": 18
+ },
+ {
+  "id": "maria-maria",
+  "title": "Maria Maria",
+  "subtitle": "Milton Nascimento",
+  "hue": [
+   325,
+   35
+  ],
+  "tempo": 120,
+  "time": "4/4",
+  "measures": 50,
+  "duration": 131.0,
+  "version": "d72b1e41e4",
   "nparts": 18
  },
  {
@@ -237,6 +297,21 @@
   "measures": 55,
   "duration": 152.998,
   "version": "b251563227",
+  "nparts": 18
+ },
+ {
+  "id": "selecao-de-roupa-nova",
+  "title": "Seleção de Roupa Nova",
+  "subtitle": "Roupa Nova · Medley",
+  "hue": [
+   175,
+   300
+  ],
+  "tempo": 80,
+  "time": "4/4",
+  "measures": 155,
+  "duration": 445.247,
+  "version": "9cc4e21bb9",
   "nparts": 18
  },
  {

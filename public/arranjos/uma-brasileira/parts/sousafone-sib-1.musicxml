@@ -8,7 +8,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-20</encoding-date>
+      <encoding-date>2026-11-28</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -153,17 +153,6 @@
     </part-list>
   <part id="P17">
     <measure number="1" width="331.65">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <metronome parentheses="no" default-x="-44.62" relative-y="20">
-            <beat-unit>quarter</beat-unit>
-            </metronome>
-          </direction-type>
-        <direction-type>
-          <words default-x="-44.62" relative-y="20" font-weight="bold" font-size="12"> = 90</words>
-          </direction-type>
-        <sound tempo="100" />
-        </direction>
       <print>
         <staff-layout number="1">
           <staff-distance>73.55</staff-distance>
@@ -188,6 +177,17 @@
           <octave-change>-2</octave-change>
           </transpose>
         </attributes>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <metronome parentheses="no" default-x="-44.62" relative-y="20">
+            <beat-unit>quarter</beat-unit>
+            </metronome>
+          </direction-type>
+        <direction-type>
+          <words default-x="-44.62" relative-y="20" font-weight="bold" font-size="12"> = 90</words>
+          </direction-type>
+        <sound tempo="100" />
+        </direction>
       <note default-x="107.09" default-y="-1851.45">
         <pitch>
           <step>B</step>
@@ -258,15 +258,21 @@
         </note>
       </measure>
     <measure number="3" width="329.21">
+      <barline location="left">
+        <bar-style>heavy-light</bar-style>
+        <repeat direction="forward" />
+        </barline>
+      <direction placement="above">
+        <direction-type>
+          <segno default-x="2.75" relative-x="37" relative-y="23.82" />
+          </direction-type>
+        <sound segno="segno" />
+        </direction>
       <direction placement="above" system="only-top">
         <direction-type>
           <rehearsal default-x="-31.86" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
           </direction-type>
         </direction>
-      <barline location="left">
-        <bar-style>heavy-light</bar-style>
-        <repeat direction="forward" />
-        </barline>
       <note default-x="31.86" default-y="-1866.45">
         <pitch>
           <step>F</step>
@@ -1035,6 +1041,12 @@
         <type>eighth</type>
         <stem>up</stem>
         </note>
+      <direction placement="above">
+        <direction-type>
+          <words default-x="335.31" relative-x="-31.98" relative-y="33.69">D.S.</words>
+          </direction-type>
+        <sound dalsegno="segno" />
+        </direction>
       </measure>
     <measure number="19" width="335.31">
       <direction placement="above" system="only-top">
@@ -1404,11 +1416,6 @@
         </note>
       </measure>
     <measure number="27" width="344.41">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal relative-x="-37.8" relative-y="30" justify="center" font-weight="bold" font-size="14">D</rehearsal>
-          </direction-type>
-        </direction>
       <note default-x="13" default-y="-1941.31">
         <pitch>
           <step>F</step>
@@ -1420,6 +1427,11 @@
         <dot default-x="31" default-y="-1941.31" />
         <stem>up</stem>
         </note>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal relative-x="-37.8" relative-y="30" justify="center" font-weight="bold" font-size="14">D</rehearsal>
+          </direction-type>
+        </direction>
       <note default-x="142.49" default-y="-1956.31">
         <pitch>
           <step>C</step>

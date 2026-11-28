@@ -9,7 +9,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-26</encoding-date>
+      <encoding-date>2026-11-28</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -171,15 +171,6 @@
     </part-list>
   <part id="P12">
     <measure number="1" width="281.65">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <metronome parentheses="no" default-x="-37.68" relative-y="20">
-            <beat-unit>quarter</beat-unit>
-            <per-minute>120</per-minute>
-            </metronome>
-          </direction-type>
-        <sound tempo="120" />
-        </direction>
       <print>
         <staff-layout number="1">
           <staff-distance>50</staff-distance>
@@ -204,6 +195,15 @@
           <octave-change>-1</octave-change>
           </transpose>
         </attributes>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <metronome parentheses="no" default-x="-37.68" relative-y="20">
+            <beat-unit>quarter</beat-unit>
+            <per-minute>120</per-minute>
+            </metronome>
+          </direction-type>
+        <sound tempo="120" />
+        </direction>
       <note default-x="171" default-y="-1000">
         <rest measure="yes" />
         <duration>24</duration>
@@ -418,11 +418,6 @@
         </note>
       </measure>
     <measure number="6" width="337.75">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-48.54" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
-          </direction-type>
-        </direction>
       <print new-page="yes" page-number="2">
         <staff-layout number="1">
           <staff-distance>50</staff-distance>
@@ -432,6 +427,11 @@
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
         </barline>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-48.54" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
+          </direction-type>
+        </direction>
       <note default-x="205.36" default-y="-1000">
         <rest measure="yes" />
         <duration>24</duration>
@@ -1063,15 +1063,15 @@
         </note>
       </measure>
     <measure number="30" width="260.31">
+      <barline location="left">
+        <bar-style>heavy-light</bar-style>
+        <repeat direction="forward" />
+        </barline>
       <direction placement="above" system="only-top">
         <direction-type>
           <rehearsal default-x="-31.09" relative-y="30" justify="center" font-weight="bold" font-size="14">B</rehearsal>
           </direction-type>
         </direction>
-      <barline location="left">
-        <bar-style>heavy-light</bar-style>
-        <repeat direction="forward" />
-        </barline>
       <note default-x="131.8" default-y="-1000">
         <rest measure="yes" />
         <duration>24</duration>
@@ -1720,11 +1720,6 @@
         </note>
       </measure>
     <measure number="50" width="272.63">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal relative-y="30" justify="center" font-weight="bold" font-size="14">C</rehearsal>
-          </direction-type>
-        </direction>
       <note default-x="13" default-y="-1035">
         <pitch>
           <step>D</step>
@@ -1737,6 +1732,11 @@
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
         </note>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal relative-y="30" justify="center" font-weight="bold" font-size="14">C</rehearsal>
+          </direction-type>
+        </direction>
       <note default-x="49.83" default-y="-1025">
         <pitch>
           <step>F</step>

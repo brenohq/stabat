@@ -8,7 +8,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-20</encoding-date>
+      <encoding-date>2026-11-28</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -118,26 +118,6 @@
     </part-list>
   <part id="P17">
     <measure number="1" width="391.21">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-20" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
-          </direction-type>
-        </direction>
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <metronome parentheses="no" default-x="2.79" default-y="24.23" relative-y="20">
-            <beat-unit>quarter</beat-unit>
-            <per-minute>92</per-minute>
-            </metronome>
-          </direction-type>
-        <sound tempo="92" />
-        </direction>
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <words default-x="2.79" relative-y="20" font-weight="bold" font-size="12">Andante</words>
-          </direction-type>
-        <sound tempo="92" />
-        </direction>
       <print>
         <staff-layout number="1">
           <staff-distance>65</staff-distance>
@@ -162,6 +142,26 @@
           <octave-change>-2</octave-change>
           </transpose>
         </attributes>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <words default-x="2.79" relative-y="20" font-weight="bold" font-size="12">Andante</words>
+          </direction-type>
+        <sound tempo="92" />
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <metronome parentheses="no" default-x="2.79" default-y="24.23" relative-y="20">
+            <beat-unit>quarter</beat-unit>
+            <per-minute>92</per-minute>
+            </metronome>
+          </direction-type>
+        <sound tempo="92" />
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-20" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
+          </direction-type>
+        </direction>
       <note default-x="100.65" default-y="-1715">
         <pitch>
           <step>F</step>
@@ -248,15 +248,15 @@
         </note>
       </measure>
     <measure number="5" width="250.12">
+      <barline location="left">
+        <bar-style>heavy-light</bar-style>
+        <repeat direction="forward" />
+        </barline>
       <direction placement="above" system="only-top">
         <direction-type>
           <rehearsal default-x="-28.86" relative-y="30" justify="center" font-weight="bold" font-size="14">B</rehearsal>
           </direction-type>
         </direction>
-      <barline location="left">
-        <bar-style>heavy-light</bar-style>
-        <repeat direction="forward" />
-        </barline>
       <note default-x="28.86" default-y="-1730">
         <pitch>
           <step>C</step>

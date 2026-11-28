@@ -8,7 +8,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-20</encoding-date>
+      <encoding-date>2026-11-28</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -155,15 +155,6 @@
     </part-list>
   <part id="P17">
     <measure number="1" width="379.48">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <metronome parentheses="no" default-x="-37.68" relative-y="20">
-            <beat-unit>quarter</beat-unit>
-            <per-minute>140</per-minute>
-            </metronome>
-          </direction-type>
-        <sound tempo="140" />
-        </direction>
       <print>
         <staff-layout number="1">
           <staff-distance>65.31</staff-distance>
@@ -188,6 +179,15 @@
           <octave-change>-2</octave-change>
           </transpose>
         </attributes>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <metronome parentheses="no" default-x="-37.68" relative-y="20">
+            <beat-unit>quarter</beat-unit>
+            <per-minute>140</per-minute>
+            </metronome>
+          </direction-type>
+        <sound tempo="140" />
+        </direction>
       <note default-x="97.65" default-y="-1743.1">
         <pitch>
           <step>D</step>
@@ -347,16 +347,16 @@
         </note>
       </measure>
     <measure number="5" width="426.88">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-25" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
-          </direction-type>
-        </direction>
       <print new-page="yes" page-number="2">
         <staff-layout number="1">
           <staff-distance>72.12</staff-distance>
           </staff-layout>
         </print>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-25" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
+          </direction-type>
+        </direction>
       <note default-x="75.52" default-y="-1853.26">
         <pitch>
           <step>D</step>
@@ -661,16 +661,16 @@
         </note>
       </measure>
     <measure number="13" width="443.13">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-25" relative-y="30" justify="center" font-weight="bold" font-size="14">B</rehearsal>
-          </direction-type>
-        </direction>
       <print new-page="yes" page-number="4">
         <staff-layout number="1">
           <staff-distance>72.15</staff-distance>
           </staff-layout>
         </print>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-25" relative-y="30" justify="center" font-weight="bold" font-size="14">B</rehearsal>
+          </direction-type>
+        </direction>
       <note default-x="74.56" default-y="-1828.76">
         <pitch>
           <step>B</step>
@@ -819,16 +819,16 @@
         </note>
       </measure>
     <measure number="21" width="417.9">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-25" relative-y="30" justify="center" font-weight="bold" font-size="14">C</rehearsal>
-          </direction-type>
-        </direction>
       <print new-page="yes" page-number="6">
         <staff-layout number="1">
           <staff-distance>72.09</staff-distance>
           </staff-layout>
         </print>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-25" relative-y="30" justify="center" font-weight="bold" font-size="14">C</rehearsal>
+          </direction-type>
+        </direction>
       <note default-x="75.52" default-y="-1852.94">
         <pitch>
           <step>D</step>
@@ -1125,11 +1125,6 @@
         </note>
       </measure>
     <measure number="29" width="417.89">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-31.36" relative-y="30" justify="center" font-weight="bold" font-size="14">D</rehearsal>
-          </direction-type>
-        </direction>
       <print new-page="yes" page-number="8">
         <staff-layout number="1">
           <staff-distance>72.12</staff-distance>
@@ -1139,6 +1134,16 @@
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
         </barline>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <words relative-y="20">mf 1x f 2x</words>
+          </direction-type>
+        </direction>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-31.36" relative-y="30" justify="center" font-weight="bold" font-size="14">D</rehearsal>
+          </direction-type>
+        </direction>
       <note default-x="97.68" default-y="-1853.26">
         <pitch>
           <step>D</step>
@@ -1750,15 +1755,15 @@
         </note>
       </measure>
     <measure number="47" width="362.65">
+      <barline location="left">
+        <bar-style>heavy-light</bar-style>
+        <repeat direction="forward" />
+        </barline>
       <direction placement="above" system="only-top">
         <direction-type>
           <rehearsal default-x="-32.32" relative-y="30" justify="center" font-weight="bold" font-size="14">F</rehearsal>
           </direction-type>
         </direction>
-      <barline location="left">
-        <bar-style>heavy-light</bar-style>
-        <repeat direction="forward" />
-        </barline>
       <note default-x="32.32" default-y="-1828.6">
         <pitch>
           <step>B</step>

@@ -9,7 +9,7 @@
     <creator type="composer">Padre Marcelo Rossi</creator>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-26</encoding-date>
+      <encoding-date>2026-11-28</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -101,15 +101,6 @@
     </part-list>
   <part id="P3">
     <measure number="1" width="768.2">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <metronome parentheses="no" default-x="-37.68" relative-y="20">
-            <beat-unit>quarter</beat-unit>
-            <per-minute>140</per-minute>
-            </metronome>
-          </direction-type>
-        <sound tempo="140" />
-        </direction>
       <print>
         <staff-layout number="1">
           <staff-distance>79.43</staff-distance>
@@ -133,6 +124,15 @@
           <chromatic>-9</chromatic>
           </transpose>
         </attributes>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <metronome parentheses="no" default-x="-37.68" relative-y="20">
+            <beat-unit>quarter</beat-unit>
+            <per-minute>140</per-minute>
+            </metronome>
+          </direction-type>
+        <sound tempo="140" />
+        </direction>
       <note default-x="415.52" default-y="-248.85">
         <rest measure="yes" />
         <duration>24</duration>
@@ -147,16 +147,16 @@
         </note>
       </measure>
     <measure number="3" width="428.16">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-25" default-y="6.09" relative-y="20" justify="center" font-weight="bold" font-size="14">A</rehearsal>
-          </direction-type>
-        </direction>
       <print new-page="yes" page-number="2">
         <staff-layout number="1">
           <staff-distance>89.98</staff-distance>
           </staff-layout>
         </print>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-25" default-y="6.09" relative-y="20" justify="center" font-weight="bold" font-size="14">A</rehearsal>
+          </direction-type>
+        </direction>
       <note default-x="75.52" default-y="-279.97">
         <rest />
         <duration>9</duration>
@@ -877,11 +877,6 @@
         </note>
       </measure>
     <measure number="19" width="413.99">
-      <direction placement="above" system="only-top">
-        <direction-type>
-          <rehearsal default-x="-32.32" relative-y="20" justify="center" font-weight="bold" font-size="14">B</rehearsal>
-          </direction-type>
-        </direction>
       <print new-page="yes" page-number="6">
         <staff-layout number="1">
           <staff-distance>90.34</staff-distance>
@@ -891,6 +886,11 @@
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
         </barline>
+      <direction placement="above" system="only-top">
+        <direction-type>
+          <rehearsal default-x="-32.32" relative-y="20" justify="center" font-weight="bold" font-size="14">B</rehearsal>
+          </direction-type>
+        </direction>
       <note default-x="98.64" default-y="-280.68">
         <rest />
         <duration>12</duration>
