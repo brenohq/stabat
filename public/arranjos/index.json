@@ -12,6 +12,7 @@
   "measures": 172,
   "duration": 404.935,
   "version": "1accaaa42d",
+  "published": "2026-11-19",
   "nparts": 18
  },
  {
@@ -26,7 +27,8 @@
   "time": "2/4",
   "measures": 43,
   "duration": 113.204,
-  "version": "860ea0d96b",
+  "version": "0635c0aea3",
+  "published": "2026-11-28",
   "nparts": 18
  },
  {
@@ -42,6 +44,7 @@
   "measures": 56,
   "duration": 119.571,
   "version": "903c3c557e",
+  "published": "2026-11-16",
   "nparts": 18
  },
  {
@@ -56,7 +59,8 @@
   "time": "2/4",
   "measures": 104,
   "duration": 203.689,
-  "version": "bdca50ecfb",
+  "version": "ad2820165a",
+  "published": "2026-11-28",
   "nparts": 18
  },
  {
@@ -72,6 +76,7 @@
   "measures": 40,
   "duration": 167.722,
   "version": "9c33eff82d",
+  "published": "2026-11-24",
   "nparts": 18
  },
  {
@@ -87,6 +92,7 @@
   "measures": 81,
   "duration": 153.856,
   "version": "e3a5ee9287",
+  "published": "2026-11-20",
   "nparts": 18
  },
  {
@@ -102,6 +108,7 @@
   "measures": 84,
   "duration": 204.599,
   "version": "deacd0fcff",
+  "published": "2026-11-20",
   "nparts": 18
  },
  {
@@ -117,6 +124,7 @@
   "measures": 51,
   "duration": 118.998,
   "version": "b74cfd1ab2",
+  "published": "2026-11-16",
   "nparts": 18
  },
  {
@@ -132,6 +140,7 @@
   "measures": 57,
   "duration": 104.998,
   "version": "77f6ad3b51",
+  "published": "2026-11-16",
   "nparts": 18
  },
  {
@@ -147,6 +156,7 @@
   "measures": 60,
   "duration": 123.0,
   "version": "0713dd557f",
+  "published": "2026-11-16",
   "nparts": 18
  },
  {
@@ -161,7 +171,8 @@
   "time": "3/4",
   "measures": 65,
   "duration": 144.428,
-  "version": "a3b426c18b",
+  "version": "9405d4392b",
+  "published": "2026-11-17",
   "nparts": 18
  },
  {
@@ -176,7 +187,8 @@
   "time": "2/4",
   "measures": 48,
   "duration": 117.373,
-  "version": "0f03bf0a7c",
+  "version": "82f18d3978",
+  "published": "2026-11-28",
   "nparts": 18
  },
  {
@@ -192,6 +204,7 @@
   "measures": 65,
   "duration": 134.998,
   "version": "43cc075501",
+  "published": "2026-11-16",
   "nparts": 18
  },
  {
@@ -207,6 +220,7 @@
   "measures": 79,
   "duration": 107.347,
   "version": "5d17a39a70",
+  "published": "2026-11-17",
   "nparts": 18
  },
  {
@@ -222,6 +236,7 @@
   "measures": 88,
   "duration": 108.0,
   "version": "eff9830f41",
+  "published": "2026-11-26",
   "nparts": 18
  },
  {
@@ -237,6 +252,7 @@
   "measures": 50,
   "duration": 131.0,
   "version": "d72b1e41e4",
+  "published": "2026-11-28",
   "nparts": 18
  },
  {
@@ -252,6 +268,7 @@
   "measures": 30,
   "duration": 108.652,
   "version": "dab0a30839",
+  "published": "2026-11-17",
   "nparts": 18
  },
  {
@@ -267,6 +284,7 @@
   "measures": 85,
   "duration": 174.998,
   "version": "62cfaceb30",
+  "published": "2026-11-19",
   "nparts": 18
  },
  {
@@ -281,7 +299,8 @@
   "time": "4/4",
   "measures": 38,
   "duration": 116.333,
-  "version": "3926539390",
+  "version": "6caf64f7df",
+  "published": "2026-11-22",
   "nparts": 18
  },
  {
@@ -297,6 +316,7 @@
   "measures": 55,
   "duration": 152.998,
   "version": "b251563227",
+  "published": "2026-11-22",
   "nparts": 18
  },
  {
@@ -312,6 +332,7 @@
   "measures": 155,
   "duration": 445.247,
   "version": "9cc4e21bb9",
+  "published": "2026-11-28",
   "nparts": 18
  },
  {
@@ -327,6 +348,7 @@
   "measures": 174,
   "duration": 230.646,
   "version": "ed55168c67",
+  "published": "2026-11-19",
   "nparts": 18
  },
  {
@@ -342,6 +364,7 @@
   "measures": 53,
   "duration": 182.999,
   "version": "3187416d7e",
+  "published": "2026-11-20",
   "nparts": 18
  }
 ]

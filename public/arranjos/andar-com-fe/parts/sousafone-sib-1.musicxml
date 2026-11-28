@@ -566,10 +566,10 @@
     <measure number="21" width="305.05">
       <print new-page="yes" page-number="5">
         <staff-layout number="1">
-          <staff-distance>79.35</staff-distance>
+          <staff-distance>78.75</staff-distance>
           </staff-layout>
         </print>
-      <note default-x="91.13" default-y="-1955.43">
+      <note default-x="91.13" default-y="-1945.75">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -579,7 +579,7 @@
         <type>quarter</type>
         <stem>up</stem>
         </note>
-      <note default-x="197.19" default-y="-1935.43">
+      <note default-x="197.19" default-y="-1925.75">
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -591,7 +591,7 @@
         </note>
       </measure>
     <measure number="22" width="232.42">
-      <note default-x="13" default-y="-1955.43">
+      <note default-x="13" default-y="-1945.75">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -601,7 +601,7 @@
         <type>quarter</type>
         <stem>up</stem>
         </note>
-      <note default-x="119.06" default-y="-1935.43">
+      <note default-x="119.06" default-y="-1925.75">
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -613,7 +613,7 @@
         </note>
       <direction placement="above">
         <direction-type>
-          <words default-x="232.42" relative-y="20">To Coda</words>
+          <words default-x="232.42" default-y="10.63" relative-y="20">To Coda</words>
           </direction-type>
         <sound tocoda="codab" />
         </direction>
@@ -622,7 +622,7 @@
         </barline>
       </measure>
     <measure number="23" width="195">
-      <note default-x="13" default-y="-1970.43">
+      <note default-x="13" default-y="-1960.75">
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -632,7 +632,7 @@
         <type>quarter</type>
         <stem>up</stem>
         </note>
-      <note default-x="122.69" default-y="-1950.43">
+      <note default-x="122.69" default-y="-1940.75">
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -644,7 +644,7 @@
         </note>
       </measure>
     <measure number="24" width="195">
-      <note default-x="13" default-y="-1970.43">
+      <note default-x="13" default-y="-1960.75">
         <pitch>
           <step>D</step>
           <octave>4</octave>
@@ -654,7 +654,7 @@
         <type>quarter</type>
         <stem>up</stem>
         </note>
-      <note default-x="100.35" default-y="-1950.43">
+      <note default-x="100.35" default-y="-1940.75">
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -669,7 +669,7 @@
         </barline>
       </measure>
     <measure number="25" width="477.61">
-      <note default-x="13" default-y="-1955.43">
+      <note default-x="13" default-y="-1945.75">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -679,7 +679,7 @@
         <type>quarter</type>
         <stem>up</stem>
         </note>
-      <note default-x="244.4" default-y="-1935.43">
+      <note default-x="244.4" default-y="-1925.75">
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -1045,7 +1045,7 @@
         <repeat direction="backward" />
         </barline>
       </measure>
-    <measure number="41" width="273.13">
+    <measure number="41" width="269.63">
       <print new-page="yes" page-number="9">
         <staff-layout number="1">
           <staff-distance>77.27</staff-distance>
@@ -1072,10 +1072,10 @@
         </note>
       <direction placement="above" system="only-top">
         <direction-type>
-          <words relative-y="20">RALL.</words>
+          <words default-y="2.27" relative-y="20">RALL.</words>
           </direction-type>
         </direction>
-      <note default-x="200.81" default-y="-1916.82">
+      <note default-x="198.68" default-y="-1916.82">
         <pitch>
           <step>A</step>
           <octave>4</octave>

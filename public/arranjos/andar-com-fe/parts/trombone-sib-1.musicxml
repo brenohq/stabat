@@ -610,10 +610,10 @@
     <measure number="21" width="305.05">
       <print new-page="yes" page-number="5">
         <staff-layout number="1">
-          <staff-distance>79.35</staff-distance>
+          <staff-distance>78.75</staff-distance>
           </staff-layout>
         </print>
-      <note default-x="91.13" default-y="-1229.35">
+      <note default-x="91.13" default-y="-1223.25">
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -625,7 +625,7 @@
         <beam number="1">begin</beam>
         <beam number="2">forward hook</beam>
         </note>
-      <note default-x="121.43" default-y="-1229.35">
+      <note default-x="121.43" default-y="-1223.25">
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -636,7 +636,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         </note>
-      <note default-x="166.88" default-y="-1234.35">
+      <note default-x="166.88" default-y="-1228.25">
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -648,7 +648,7 @@
         <beam number="1">end</beam>
         <beam number="2">backward hook</beam>
         </note>
-      <note default-x="197.19" default-y="-1224.35">
+      <note default-x="197.19" default-y="-1218.25">
         <pitch>
           <step>C</step>
           <octave>5</octave>
@@ -660,7 +660,7 @@
         <beam number="1">begin</beam>
         <beam number="2">forward hook</beam>
         </note>
-      <note default-x="227.49" default-y="-1224.35">
+      <note default-x="227.49" default-y="-1218.25">
         <pitch>
           <step>C</step>
           <octave>5</octave>
@@ -671,7 +671,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         </note>
-      <note default-x="272.94" default-y="-1229.35">
+      <note default-x="272.94" default-y="-1223.25">
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -685,7 +685,7 @@
         </note>
       </measure>
     <measure number="22" width="232.42">
-      <note default-x="13" default-y="-1229.35">
+      <note default-x="13" default-y="-1223.25">
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -697,7 +697,7 @@
         <beam number="1">begin</beam>
         <beam number="2">forward hook</beam>
         </note>
-      <note default-x="43.3" default-y="-1239.35">
+      <note default-x="43.3" default-y="-1233.25">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -708,7 +708,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         </note>
-      <note default-x="88.76" default-y="-1239.35">
+      <note default-x="88.76" default-y="-1233.25">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -720,7 +720,7 @@
         <beam number="1">end</beam>
         <beam number="2">backward hook</beam>
         </note>
-      <note default-x="119.06" default-y="-1224.35">
+      <note default-x="119.06" default-y="-1218.25">
         <pitch>
           <step>C</step>
           <octave>5</octave>
@@ -732,7 +732,7 @@
         <beam number="1">begin</beam>
         <beam number="2">forward hook</beam>
         </note>
-      <note default-x="149.36" default-y="-1224.35">
+      <note default-x="149.36" default-y="-1218.25">
         <pitch>
           <step>C</step>
           <octave>5</octave>
@@ -743,7 +743,7 @@
         <stem>down</stem>
         <beam number="1">continue</beam>
         </note>
-      <note default-x="194.82" default-y="-1229.35">
+      <note default-x="194.82" default-y="-1223.25">
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -757,7 +757,7 @@
         </note>
       <direction placement="above">
         <direction-type>
-          <words default-x="232.42" relative-y="20">To Coda</words>
+          <words default-x="232.42" default-y="10.63" relative-y="20">To Coda</words>
           </direction-type>
         <sound tocoda="codab" />
         </direction>
@@ -766,7 +766,7 @@
         </barline>
       </measure>
     <measure number="23" width="195">
-      <note default-x="13" default-y="-1229.35">
+      <note default-x="13" default-y="-1223.25">
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -778,7 +778,7 @@
         <beam number="1">begin</beam>
         <beam number="2">forward hook</beam>
         </note>
-      <note default-x="44.34" default-y="-1229.35">
+      <note default-x="44.34" default-y="-1223.25">
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -789,7 +789,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         </note>
-      <note default-x="91.35" default-y="-1234.35">
+      <note default-x="91.35" default-y="-1228.25">
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -801,7 +801,7 @@
         <beam number="1">end</beam>
         <beam number="2">backward hook</beam>
         </note>
-      <note default-x="122.69" default-y="-1244.35">
+      <note default-x="122.69" default-y="-1238.25">
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -814,7 +814,7 @@
         </note>
       </measure>
     <measure number="24" width="195">
-      <note default-x="13" default-y="-1244.35">
+      <note default-x="13" default-y="-1238.25">
         <pitch>
           <step>F</step>
           <alter>1</alter>
@@ -825,7 +825,7 @@
         <type>quarter</type>
         <stem>up</stem>
         </note>
-      <note default-x="100.35" default-y="-1229.35">
+      <note default-x="100.35" default-y="-1223.25">
         <rest />
         <duration>4</duration>
         <voice>1</voice>
@@ -836,7 +836,7 @@
         </barline>
       </measure>
     <measure number="25" width="477.61">
-      <note default-x="13" default-y="-1229.35">
+      <note default-x="13" default-y="-1223.25">
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -848,7 +848,7 @@
         <beam number="1">begin</beam>
         <beam number="2">forward hook</beam>
         </note>
-      <note default-x="79.12" default-y="-1239.35">
+      <note default-x="79.12" default-y="-1233.25">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -859,7 +859,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         </note>
-      <note default-x="178.29" default-y="-1239.35">
+      <note default-x="178.29" default-y="-1233.25">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -871,7 +871,7 @@
         <beam number="1">end</beam>
         <beam number="2">backward hook</beam>
         </note>
-      <note default-x="244.4" default-y="-1239.35">
+      <note default-x="244.4" default-y="-1233.25">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -883,7 +883,7 @@
         <beam number="1">begin</beam>
         <beam number="2">forward hook</beam>
         </note>
-      <note default-x="310.52" default-y="-1239.35">
+      <note default-x="310.52" default-y="-1233.25">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -894,7 +894,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         </note>
-      <note default-x="409.69" default-y="-1239.35">
+      <note default-x="409.69" default-y="-1233.25">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -1408,7 +1408,7 @@
         <repeat direction="backward" />
         </barline>
       </measure>
-    <measure number="41" width="273.13">
+    <measure number="41" width="269.63">
       <print new-page="yes" page-number="9">
         <staff-layout number="1">
           <staff-distance>77.27</staff-distance>
@@ -1435,7 +1435,7 @@
         <beam number="1">begin</beam>
         <beam number="2">forward hook</beam>
         </note>
-      <note default-x="122.46" default-y="-1208.18">
+      <note default-x="121.86" default-y="-1208.18">
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -1446,7 +1446,7 @@
         <stem>up</stem>
         <beam number="1">continue</beam>
         </note>
-      <note default-x="169.47" default-y="-1213.18">
+      <note default-x="167.95" default-y="-1213.18">
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -1460,10 +1460,10 @@
         </note>
       <direction placement="above" system="only-top">
         <direction-type>
-          <words relative-y="20">RALL.</words>
+          <words default-y="2.27" relative-y="20">RALL.</words>
           </direction-type>
         </direction>
-      <note default-x="200.81" default-y="-1223.18">
+      <note default-x="198.68" default-y="-1223.18">
         <pitch>
           <step>F</step>
           <alter>1</alter>

@@ -15,6 +15,19 @@ test.describe("página inicial", () => {
     await expect(page.getByText("Nenhum arranjo encontrado.")).toBeVisible();
   });
 
+  test("selo 'novo' só nos arranjos publicados há 7 dias ou menos", async ({ page }) => {
+    // "teste" saiu em 25/11/2026 e "outro" em 10/01/2026
+    await page.clock.setFixedTime(new Date("2026-11-28T10:00:00-03:00"));
+    await page.goto("/");
+    const cards = page.getByTestId("arrangement-card");
+    await expect(cards.filter({ hasText: "Arranjo de Teste" }).getByTestId("new-badge")).toHaveText("Novo");
+    await expect(cards.filter({ hasText: "Marcha Grave" }).getByTestId("new-badge")).toHaveCount(0);
+    // 8 dias depois, já não é novo
+    await page.clock.setFixedTime(new Date("2026-12-03T10:00:00-03:00"));
+    await page.reload();
+    await expect(page.getByTestId("new-badge")).toHaveCount(0);
+  });
+
   test("busca ocupa a largura toda", async ({ page }) => {
     await page.goto("/");
     const input = await page.getByLabel("Buscar arranjo").boundingBox();

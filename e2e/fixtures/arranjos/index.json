@@ -12,6 +12,7 @@
   "measures": 6,
   "duration": 16.0,
   "version": "fixture1",
+  "published": "2026-11-25",
   "nparts": 2
  },
  {
@@ -27,6 +28,7 @@
   "measures": 6,
   "duration": 16.0,
   "version": "fixture1",
+  "published": "2026-01-10",
   "nparts": 1
  }
 ]

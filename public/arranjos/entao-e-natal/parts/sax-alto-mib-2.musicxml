@@ -1154,14 +1154,14 @@
         <voice>1</voice>
         </note>
       </measure>
-    <measure number="61" width="231.92">
+    <measure number="61" width="228.42">
       <print new-page="yes" page-number="11">
         <staff-layout number="1">
           <staff-distance>65</staff-distance>
           </staff-layout>
         </print>
       <barline location="left"><ending number="1" type="start" default-y="30">1.</ending>
-        </barline><note default-x="134.52" default-y="-325">
+        </barline><note default-x="132.77" default-y="-325">
         <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>

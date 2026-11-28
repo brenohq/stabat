@@ -118,17 +118,18 @@ def main():
     grid = [[1] * 6 for _ in parts]
     meta = {"id": "teste", "title": "Arranjo de Teste", "subtitle": "Fixture dos testes", "hue": [200, 230],
             "tempo": 120, "time": "4/4", "measures": len(mq), "duration": dur, "marks": [{"m": m, "label": l} for m, l in MARKS.items()],
-            "parts": parts, "timeline": timeline, "grid": grid, "version": "fixture1",
+            "parts": parts, "timeline": timeline, "grid": grid, "version": "fixture1", "published": "2026-11-25",
             "audio": audio_sizes(d / "audio")}
     assert sigs_ts[0] == (4, 4)
     (d / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     # um segundo arranjo só no índice/busca (reaproveita os arquivos do primeiro)
     d2 = ROOT / "outro"
     d2.mkdir(exist_ok=True)
-    meta2 = dict(meta, id="outro", title="Marcha Grave", subtitle="Só para testar a busca", hue=[30, 320])
+    meta2 = dict(meta, id="outro", title="Marcha Grave", subtitle="Só para testar a busca", hue=[30, 320],
+                 published="2026-01-10")
     meta2["parts"] = [parts[1]]
     (d2 / "meta.json").write_text(json.dumps(meta2, ensure_ascii=False, indent=1))
-    index = [{k: m[k] for k in ("id", "title", "subtitle", "hue", "tempo", "time", "measures", "duration", "version")} | {"nparts": len(m["parts"])}
+    index = [{k: m[k] for k in ("id", "title", "subtitle", "hue", "tempo", "time", "measures", "duration", "version")} | {"published": m["published"], "nparts": len(m["parts"])}
              for m in (meta, meta2)]
     (ROOT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
     make_quartet(meta)
@@ -165,7 +166,7 @@ def make_quartet(meta):
         link.symlink_to(Path("..") / ".." / "teste" / name)
     mq = dict(meta, id="natal", title="Natal do Quarteto", subtitle="Fixture do quarteto", hue=[150, 45])
     (d / "meta.json").write_text(json.dumps(mq, ensure_ascii=False, indent=1))
-    index = [{k: mq[k] for k in ("id", "title", "subtitle", "hue", "tempo", "time", "measures", "duration", "version")} | {"nparts": len(mq["parts"])}]
+    index = [{k: mq[k] for k in ("id", "title", "subtitle", "hue", "tempo", "time", "measures", "duration", "version")} | {"published": mq["published"], "nparts": len(mq["parts"])}]
     (q / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
 
 

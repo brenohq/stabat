@@ -27,6 +27,7 @@ Uso:
 """
 import argparse, base64, copy, hashlib, io, json, os, re, shutil, subprocess, sys, zipfile
 import xml.etree.ElementTree as ET
+from datetime import date, datetime, timedelta, timezone
 from fractions import Fraction
 from pathlib import Path
 
@@ -499,6 +500,17 @@ def audio_stamp(digest, rate):
     return f"{digest}@{rate}" if rate else digest
 
 
+def first_published(old_meta, cfg, today=None):
+    """Dia (Brasília, "AAAA-MM-DD") da primeira publicação: o selo "novo" da home conta a partir dele.
+    Republicar mantém a data do meta.json anterior; "publicado" no arranjos.json corrige à mão."""
+    if cfg.get("publicado"):
+        return cfg["publicado"]
+    if old_meta.get("published"):
+        return old_meta["published"]
+    today = today or datetime.now(timezone(timedelta(hours=-3))).date()
+    return today.isoformat()
+
+
 def version(digest, rate):
     """Muda quando a partitura ou a taxa mudam (o site usa para invalidar o cache dos MP3)."""
     return digest[:10] if not rate else hashlib.sha256(audio_stamp(digest, rate).encode()).hexdigest()[:10]
@@ -576,15 +588,18 @@ def publish(cfg, force, col=COLLECTIONS["banda"]):
     marks = [{"m": i, "label": r.text} for i, m in enumerate(first.findall("measure")) for r in m.iter("rehearsal")]
     grid = [[1 if any(n.find("rest") is None for n in m.findall("note")) else 0 for m in p.findall("measure")] for p in root.findall("part")]
     num, den = sigs[0]
+    meta_path = dest / "meta.json"
+    old = json.loads(meta_path.read_text()) if meta_path.exists() else {}
     meta = {
         "id": aid, "title": cfg["titulo"], "subtitle": cfg.get("subtitulo", ""), "hue": cfg.get("cor"),
         "tempo": round(tempo), "time": f"{num}/{den}", "measures": len(mq), "duration": round(duration, 3),
         "marks": marks, "parts": parts, "timeline": timeline, "grid": grid, "version": version(digest, rate),
+        "published": first_published(old, cfg),
     }
     if rate:
         meta["sampleRate"] = rate
     meta["audio"] = audio_sizes(dest / "audio")
-    (dest / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
+    meta_path.write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")))
     log(f"   ok: {len(parts)} partes, {len(mq)} compassos, {len(timeline)} compassos tocados, {duration:.1f}s")
     return meta
 
@@ -617,7 +632,7 @@ def main():
         mp = col["out"] / c["id"] / "meta.json"
         if mp.exists():
             m = json.loads(mp.read_text())
-            index.append({k: m[k] for k in ("id", "title", "subtitle", "hue", "tempo", "time", "measures", "duration", "version")} | {"nparts": len(m["parts"])})
+            index.append({k: m[k] for k in ("id", "title", "subtitle", "hue", "tempo", "time", "measures", "duration", "version")} | {"published": m.get("published"), "nparts": len(m["parts"])})
     col["out"].mkdir(parents=True, exist_ok=True)
     (col["out"] / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1))
     log(f"índice: {len(index)} arranjos")

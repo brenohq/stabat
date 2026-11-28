@@ -59,6 +59,12 @@ class TestPublicar(unittest.TestCase):
         self.assertNotEqual(publicar.version(d, 22050), d[:10])
         self.assertEqual(len(publicar.version(d, 22050)), 10)
 
+    def test_data_da_primeira_publicacao_nao_muda_ao_republicar(self):
+        hoje = publicar.date(2026, 11, 28)
+        self.assertEqual(publicar.first_published({}, {}, hoje), "2026-11-28")
+        self.assertEqual(publicar.first_published({"published": "2026-11-16"}, {}, hoje), "2026-11-16")
+        self.assertEqual(publicar.first_published({"published": "2026-11-16"}, {"publicado": "2026-10-01"}, hoje), "2026-10-01")
+
     def test_audio_sizes_lista_os_mp3(self):
         with tempfile.TemporaryDirectory() as t:
             d = Path(t)

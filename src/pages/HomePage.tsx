@@ -11,6 +11,7 @@ import { usePageView } from "../hooks/usePageView";
 import { href, type Collection } from "../lib/collections";
 import { fetchIndex, fetchMeta } from "../lib/data";
 import { fmtTime, matches } from "../lib/format";
+import { isNew } from "../lib/novelty";
 import { shortName } from "../lib/parts";
 import { myPartOf } from "../lib/storage";
 import type { ArrangementMeta, ArrangementSummary, Part } from "../lib/types";
@@ -77,12 +78,22 @@ function ArrangementCard({
       <Cover a={a} />
       <div className="flex flex-1 flex-col gap-2.5 px-4 pt-3 pb-4">
         {/* link "esticado": o cartão inteiro é clicável */}
-        <Link
-          to={href(col, a.id)}
-          className="text-[13px] text-muted outline-none after:absolute after:inset-0 after:z-[1]"
-        >
-          {a.subtitle}
-        </Link>
+        <div className="flex items-start gap-2">
+          <Link
+            to={href(col, a.id)}
+            className="flex-1 text-[13px] text-muted outline-none after:absolute after:inset-0 after:z-[1]"
+          >
+            {a.subtitle}
+          </Link>
+          {isNew(a.published, new Date()) && (
+            <span
+              data-testid="new-badge"
+              className="flex-none rounded-full bg-attention px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-navy uppercase"
+            >
+              Novo
+            </span>
+          )}
+        </div>
         <div className="mt-auto flex">
           {has ? (
             <Link

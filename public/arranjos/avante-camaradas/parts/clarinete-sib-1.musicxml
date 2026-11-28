@@ -717,7 +717,7 @@
             <left-margin>69.12</left-margin>
             <right-margin>0</right-margin>
             </system-margins>
-          <top-system-distance>70</top-system-distance>
+          <top-system-distance>79.15</top-system-distance>
           </system-layout>
         </print>
       <note default-x="85.57" default-y="15">
@@ -883,7 +883,7 @@
         </barline>
       <direction placement="above">
         <direction-type>
-          <segno default-x="2.5" relative-y="20" />
+          <segno default-x="2.5" relative-x="22.38" relative-y="29.95" />
           </direction-type>
         <sound segno="segno" />
         </direction>
@@ -1811,7 +1811,7 @@
             <left-margin>69.12</left-margin>
             <right-margin>0</right-margin>
             </system-margins>
-          <top-system-distance>81.35</top-system-distance>
+          <top-system-distance>84.57</top-system-distance>
           </system-layout>
         </print>
       <note default-x="85.57" default-y="-20">
@@ -1921,7 +1921,7 @@
         </note>
       <direction placement="above">
         <direction-type>
-          <words default-x="265.44" default-y="27.81" relative-y="20">To Coda</words>
+          <words default-x="265.44" default-y="27.98" relative-y="20">To Coda</words>
           </direction-type>
         <sound tocoda="codab" />
         </direction>
@@ -4600,7 +4600,7 @@
             <left-margin>69.12</left-margin>
             <right-margin>0</right-margin>
             </system-margins>
-          <top-system-distance>89.36</top-system-distance>
+          <top-system-distance>92.4</top-system-distance>
           </system-layout>
         </print>
       <note default-x="85.57" default-y="-55">
@@ -4738,7 +4738,7 @@
     <measure number="99" width="314.01">
       <direction placement="above">
         <direction-type>
-          <coda default-x="-3.65" default-y="25.66" relative-y="20" />
+          <coda default-x="-3.65" default-y="27.27" relative-y="20" />
           </direction-type>
         <sound coda="codab" />
         </direction>

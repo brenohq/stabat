@@ -40,6 +40,8 @@ export interface ArrangementMeta {
   grid: number[][];
   /** muda quando o .mscz muda (usado para invalidar cache dos arquivos) */
   version: string;
+  /** "AAAA-MM-DD" (Brasília) da primeira publicação; republicar não muda. Ausente nos arranjos antigos */
+  published?: string;
   /** taxa (Hz) em que o site decodifica o áudio; só nos arranjos longos (menos memória no celular) */
   sampleRate?: number;
   /** tamanho (bytes) de cada arquivo em audio/, ex.: {"tutti.mp3": 1396000}; ausente nos arranjos antigos */
@@ -48,7 +50,7 @@ export interface ArrangementMeta {
 
 export type ArrangementSummary = Pick<
   ArrangementMeta,
-  "id" | "title" | "subtitle" | "hue" | "tempo" | "time" | "measures" | "duration" | "version"
+  "id" | "title" | "subtitle" | "hue" | "tempo" | "time" | "measures" | "duration" | "version" | "published"
 > & { nparts: number };
 
 export type Family = "wood" | "brass-hi" | "brass-lo";
