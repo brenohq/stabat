@@ -76,6 +76,10 @@
     <credit-words default-x="899.58" default-y="2203.33" justify="center" valign="top" font-size="22">Abba Gold</credit-words>
     </credit>
   <credit page="1">
+    <credit-type>composer</credit-type>
+    <credit-words default-x="1674.17" default-y="2057.5" justify="right" valign="bottom">Adaptação: Breno Freitas</credit-words>
+    </credit>
+  <credit page="1">
     <credit-type>rights</credit-type>
     <credit-words default-x="899.58" default-y="125" justify="center" valign="bottom" font-size="9">Banda de Música Nossa Senhora das Dores</credit-words>
     </credit>
