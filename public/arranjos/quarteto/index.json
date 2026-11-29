@@ -16,6 +16,22 @@
   "nparts": 4
  },
  {
+  "id": "apt",
+  "title": "APT.",
+  "subtitle": "Rosé & Bruno Mars",
+  "hue": [
+   340,
+   20
+  ],
+  "tempo": 140,
+  "time": "4/4",
+  "measures": 56,
+  "duration": 119.571,
+  "version": "4c4ff6ea1a",
+  "published": "2026-11-29",
+  "nparts": 4
+ },
+ {
   "id": "de-colores-2-4",
   "title": "De Colores",
   "subtitle": "Tradicional · versão 2/4",
@@ -93,6 +109,22 @@
   "duration": 108.652,
   "version": "0219ed84e8",
   "published": "2026-11-19",
+  "nparts": 4
+ },
+ {
+  "id": "uma-brasileira",
+  "title": "Uma Brasileira",
+  "subtitle": "Os Paralamas do Sucesso",
+  "hue": [
+   120,
+   55
+  ],
+  "tempo": 100,
+  "time": "4/4",
+  "measures": 53,
+  "duration": 182.999,
+  "version": "f45a453d38",
+  "published": "2026-11-29",
   "nparts": 4
  }
 ]

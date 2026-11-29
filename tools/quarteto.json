@@ -8,6 +8,13 @@
     "taxa": 22050
   },
   {
+    "id": "apt",
+    "arquivo": "APT - Quarteto.mscz",
+    "titulo": "APT.",
+    "subtitulo": "Rosé & Bruno Mars",
+    "cor": [340, 20]
+  },
+  {
     "id": "de-colores-2-4",
     "arquivo": "De Colores - Quarteto (2-4).mscz",
     "titulo": "De Colores",
@@ -41,5 +48,12 @@
     "titulo": "Noite Feliz",
     "subtitulo": "Franz Xaver Gruber",
     "cor": [230, 50]
+  },
+  {
+    "id": "uma-brasileira",
+    "arquivo": "Uma Brasileira - Quarteto.mscz",
+    "titulo": "Uma Brasileira",
+    "subtitulo": "Os Paralamas do Sucesso",
+    "cor": [120, 55]
   }
 ]
