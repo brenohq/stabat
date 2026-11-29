@@ -10,7 +10,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-28</encoding-date>
+      <encoding-date>2026-11-29</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -3195,7 +3195,7 @@ sem tocar</words></direction-type>
           </lyric>
         </note>
       </measure>
-    <measure number="49" width="292.02">
+    <measure number="49" width="293.02">
       <print new-page="yes" page-number="13">
         <system-layout>
           <system-margins>
@@ -3205,7 +3205,7 @@ sem tocar</words></direction-type>
           <top-system-distance>70</top-system-distance>
           </system-layout>
         </print>
-      <note default-x="78.74" default-y="-30">
+      <note default-x="77.14" default-y="-30">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -3220,7 +3220,7 @@ sem tocar</words></direction-type>
           <tied type="stop" />
           </notations>
         </note>
-      <note default-x="104.96" default-y="-30">
+      <note default-x="103.73" default-y="-30">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -3235,7 +3235,7 @@ sem tocar</words></direction-type>
           <text>la</text>
           </lyric>
         </note>
-      <note default-x="131.17" default-y="-30">
+      <note default-x="130.31" default-y="-30">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -3250,7 +3250,7 @@ sem tocar</words></direction-type>
           <text>la</text>
           </lyric>
         </note>
-      <note default-x="157.38" default-y="-30">
+      <note default-x="156.89" default-y="-30">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -3269,7 +3269,7 @@ sem tocar</words></direction-type>
           <text>la</text>
           </lyric>
         </note>
-      <note default-x="183.59" default-y="-30">
+      <note default-x="183.47" default-y="-30">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -3284,7 +3284,7 @@ sem tocar</words></direction-type>
           <tied type="stop" />
           </notations>
         </note>
-      <note default-x="209.8" default-y="-35">
+      <note default-x="210.06" default-y="-35">
         <pitch>
           <step>F</step>
           <octave>4</octave>
@@ -3299,7 +3299,7 @@ sem tocar</words></direction-type>
           <text>la</text>
           </lyric>
         </note>
-      <note default-x="236.01" default-y="-35">
+      <note default-x="236.64" default-y="-35">
         <pitch>
           <step>F</step>
           <octave>4</octave>
@@ -3314,7 +3314,7 @@ sem tocar</words></direction-type>
           <text>la</text>
           </lyric>
         </note>
-      <note default-x="262.22" default-y="-35">
+      <note default-x="263.22" default-y="-35">
         <pitch>
           <step>F</step>
           <octave>4</octave>
