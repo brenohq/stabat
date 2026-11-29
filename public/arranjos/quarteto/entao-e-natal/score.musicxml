@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<?xml version='1.0' encoding='UTF-8'?>
 <score-partwise version="4.0">
   <work>
     <work-title>Então é Natal</work-title>
@@ -9,12 +8,12 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-23</encoding-date>
-      <supports element="accidental" type="yes"/>
-      <supports element="beam" type="yes"/>
-      <supports element="print" attribute="new-page" type="yes" value="yes"/>
-      <supports element="print" attribute="new-system" type="yes" value="yes"/>
-      <supports element="stem" type="yes"/>
+      <encoding-date>2026-11-29</encoding-date>
+      <supports element="accidental" type="yes" />
+      <supports element="beam" type="yes" />
+      <supports element="print" attribute="new-page" type="yes" value="yes" />
+      <supports element="print" attribute="new-system" type="yes" value="yes" />
+      <supports element="stem" type="yes" />
       </encoding>
     <miscellaneous>
       <miscellaneous-field name="mscVersion">4.70</miscellaneous-field>
@@ -65,9 +64,9 @@
       <note-size type="grace">70</note-size>
       <note-size type="grace-cue">49</note-size>
       </appearance>
-    <music-font font-family="Leland"/>
-    <word-font font-family="FreeSerif" font-size="10"/>
-    <lyric-font font-family="FreeSerif" font-size="11"/>
+    <music-font font-family="Leland" />
+    <word-font font-family="FreeSerif" font-size="10" />
+    <lyric-font font-family="FreeSerif" font-size="11" />
     </defaults>
   <credit page="1">
     <credit-type>title</credit-type>
@@ -104,7 +103,7 @@
         <instrument-name>Sax Tenor Sib</instrument-name>
         <instrument-sound>wind.reed.saxophone.tenor</instrument-sound>
         </score-instrument>
-      <midi-device id="P1-I1" port="1"></midi-device>
+      <midi-device id="P1-I1" port="1" />
       <midi-instrument id="P1-I1">
         <midi-channel>1</midi-channel>
         <midi-program>67</midi-program>
@@ -112,7 +111,7 @@
         <pan>0</pan>
         </midi-instrument>
       </score-part>
-    <part-group type="stop" number="1"/>
+    <part-group type="stop" number="1" />
     <part-group type="start" number="1">
       <group-symbol>bracket</group-symbol>
       <group-barline>yes</group-barline>
@@ -124,7 +123,7 @@
         <instrument-name>Trombone Sib</instrument-name>
         <instrument-sound>brass.trombone</instrument-sound>
         </score-instrument>
-      <midi-device id="P2-I1" port="1"></midi-device>
+      <midi-device id="P2-I1" port="1" />
       <midi-instrument id="P2-I1">
         <midi-channel>2</midi-channel>
         <midi-program>58</midi-program>
@@ -139,7 +138,7 @@
         <instrument-name>Bombardino Sib</instrument-name>
         <instrument-sound>brass.euphonium</instrument-sound>
         </score-instrument>
-      <midi-device id="P3-I1" port="1"></midi-device>
+      <midi-device id="P3-I1" port="1" />
       <midi-instrument id="P3-I1">
         <midi-channel>3</midi-channel>
         <midi-program>59</midi-program>
@@ -154,7 +153,7 @@
         <instrument-name>Sousafone Sib</instrument-name>
         <instrument-sound>brass.sousaphone</instrument-sound>
         </score-instrument>
-      <midi-device id="P4-I1" port="1"></midi-device>
+      <midi-device id="P4-I1" port="1" />
       <midi-instrument id="P4-I1">
         <midi-channel>4</midi-channel>
         <midi-program>59</midi-program>
@@ -162,7 +161,7 @@
         <pan>0</pan>
         </midi-instrument>
       </score-part>
-    <part-group type="stop" number="1"/>
+    <part-group type="stop" number="1" />
     </part-list>
   <part id="P1">
     <measure number="1" width="350.72">
@@ -202,7 +201,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="115.55" default-y="15"/>
+        <dot default-x="115.55" default-y="15" />
         <stem>down</stem>
         </note>
       </measure>
@@ -215,7 +214,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="5"/>
+        <dot default-x="28.5" default-y="5" />
         <stem>down</stem>
         </note>
       </measure>
@@ -228,7 +227,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-5"/>
+        <dot default-x="28.5" default-y="-5" />
         <stem>down</stem>
         </note>
       </measure>
@@ -241,7 +240,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         </note>
       </measure>
@@ -255,7 +254,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="15"/>
+        <dot default-x="28.5" default-y="15" />
         <stem>down</stem>
         </note>
       </measure>
@@ -277,7 +276,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="96.39" default-y="15"/>
+        <dot default-x="96.39" default-y="15" />
         <stem>down</stem>
         </note>
       </measure>
@@ -290,7 +289,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="15"/>
+        <dot default-x="28.5" default-y="15" />
         <stem>down</stem>
         </note>
       </measure>
@@ -303,7 +302,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="25"/>
+        <dot default-x="28.5" default-y="25" />
         <stem>down</stem>
         </note>
       </measure>
@@ -316,7 +315,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="5"/>
+        <dot default-x="28.5" default-y="5" />
         <stem>down</stem>
         </note>
       </measure>
@@ -329,7 +328,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.54" default-y="-5"/>
+        <dot default-x="29.54" default-y="-5" />
         <stem>down</stem>
         </note>
       </measure>
@@ -351,7 +350,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-5"/>
+        <dot default-x="93.43" default-y="-5" />
         <stem>down</stem>
         </note>
       </measure>
@@ -364,7 +363,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-5"/>
+        <dot default-x="28.5" default-y="-5" />
         <stem>down</stem>
         </note>
       </measure>
@@ -377,7 +376,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="5"/>
+        <dot default-x="28.5" default-y="5" />
         <stem>down</stem>
         </note>
       </measure>
@@ -425,13 +424,13 @@
         <stem>down</stem>
         </note>
       <note default-x="106.75" default-y="-20">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
         </note>
       <note default-x="201.5" default-y="-20">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -449,10 +448,10 @@
         </print>
       <barline location="left">
         <bar-style>heavy-light</bar-style>
-        <repeat direction="forward"/>
+        <repeat direction="forward" />
         </barline>
       <note default-x="214.19" default-y="-10">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -466,7 +465,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         </note>
       </measure>
@@ -479,7 +478,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         </note>
       </measure>
@@ -492,7 +491,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-5"/>
+        <dot default-x="28.5" default-y="-5" />
         <stem>down</stem>
         </note>
       </measure>
@@ -505,7 +504,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-25"/>
+        <dot default-x="28.5" default-y="-25" />
         <stem>up</stem>
         </note>
       </measure>
@@ -527,7 +526,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-5"/>
+        <dot default-x="93.43" default-y="-5" />
         <stem>down</stem>
         </note>
       </measure>
@@ -540,7 +539,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="31.46" default-y="-5"/>
+        <dot default-x="31.46" default-y="-5" />
         <stem>down</stem>
         </note>
       </measure>
@@ -553,7 +552,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-5"/>
+        <dot default-x="28.5" default-y="-5" />
         <stem>down</stem>
         </note>
       </measure>
@@ -566,7 +565,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-5"/>
+        <dot default-x="28.5" default-y="-5" />
         <stem>down</stem>
         </note>
       </measure>
@@ -579,7 +578,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         </note>
       </measure>
@@ -601,7 +600,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="94.47" default-y="-15"/>
+        <dot default-x="94.47" default-y="-15" />
         <accidental>natural</accidental>
         <stem>down</stem>
         </note>
@@ -615,7 +614,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-25"/>
+        <dot default-x="28.5" default-y="-25" />
         <stem>up</stem>
         </note>
       </measure>
@@ -628,7 +627,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-25"/>
+        <dot default-x="28.5" default-y="-25" />
         <stem>up</stem>
         </note>
       </measure>
@@ -639,13 +638,13 @@
           <octave>5</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -656,15 +655,15 @@
           <octave>5</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
-        <tie type="start"/>
+        <tie type="stop" />
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
-          <tied type="start"/>
+          <tied type="stop" />
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -684,12 +683,12 @@
           <octave>5</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="228.94" default-y="-35">
@@ -743,13 +742,13 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -761,15 +760,15 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
-        <tie type="start"/>
+        <tie type="stop" />
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
-          <tied type="start"/>
+          <tied type="stop" />
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -781,16 +780,16 @@
           <octave>4</octave>
           </pitch>
         <duration>1</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="105.23" default-y="-20">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -855,13 +854,13 @@
           <octave>5</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -872,15 +871,15 @@
           <octave>5</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
-        <tie type="start"/>
+        <tie type="stop" />
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
-          <tied type="start"/>
+          <tied type="stop" />
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -891,16 +890,16 @@
           <octave>5</octave>
           </pitch>
         <duration>1</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="101.9" default-y="-20">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -976,12 +975,12 @@
           <octave>5</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -992,15 +991,15 @@
           <octave>5</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
-        <tie type="start"/>
+        <tie type="stop" />
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
-          <tied type="start"/>
+          <tied type="stop" />
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -1011,16 +1010,16 @@
           <octave>5</octave>
           </pitch>
         <duration>1</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="103.17" default-y="-20">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -1077,13 +1076,13 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -1104,15 +1103,15 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
-        <tie type="start"/>
+        <tie type="stop" />
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-15"/>
+        <dot default-x="93.43" default-y="-15" />
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
-          <tied type="start"/>
+          <tied type="stop" />
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -1124,22 +1123,22 @@
           <octave>4</octave>
           </pitch>
         <duration>1</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="103.16" default-y="-20">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
         </note>
       <note default-x="194.32" default-y="-20">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -1147,7 +1146,7 @@
       </measure>
     <measure number="48" width="287.28">
       <note default-x="136.24" default-y="-10">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -1244,7 +1243,7 @@
         <stem>down</stem>
         </note>
       <note default-x="168.03" default-y="-20">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -1252,7 +1251,7 @@
       </measure>
     <measure number="52" width="287.34">
       <note default-x="136.27" default-y="-10">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -1333,7 +1332,7 @@
         <stem>down</stem>
         </note>
       <note default-x="103.2" default-y="-20">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -1350,7 +1349,7 @@
           </system-layout>
         </print>
       <note default-x="194.68" default-y="-10">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -1431,7 +1430,7 @@
         <stem>up</stem>
         </note>
       <note default-x="103.17" default-y="-20">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -1500,13 +1499,13 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-15"/>
+        <dot default-x="93.43" default-y="-15" />
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -1518,15 +1517,15 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
-        <tie type="start"/>
+        <tie type="stop" />
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
-          <tied type="start"/>
+          <tied type="stop" />
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -1538,24 +1537,24 @@
           <octave>4</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="117.68" default-y="-20">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
         </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
-        <ending number="1" type="stop"/>
-        <repeat direction="backward"/>
+        <ending number="1" type="stop" />
+        <repeat direction="backward" />
         </barline>
       </measure>
     <measure number="64" width="207">
@@ -1569,13 +1568,13 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -1587,18 +1586,18 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-15"/>
+        <dot default-x="28.5" default-y="-15" />
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
-        <ending number="2" type="stop"/>
+        <ending number="2" type="stop" />
         </barline>
       </measure>
     </part>
@@ -1636,7 +1635,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="115.55" default-y="-120"/>
+        <dot default-x="115.55" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
@@ -1650,7 +1649,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
@@ -1664,7 +1663,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
@@ -1677,7 +1676,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-130"/>
+        <dot default-x="28.5" default-y="-130" />
         <stem>up</stem>
         </note>
       </measure>
@@ -1690,7 +1689,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-110"/>
+        <dot default-x="28.5" default-y="-110" />
         <stem>down</stem>
         </note>
       </measure>
@@ -1708,7 +1707,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="96.39" default-y="-110"/>
+        <dot default-x="96.39" default-y="-110" />
         <stem>down</stem>
         </note>
       </measure>
@@ -1721,7 +1720,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-110"/>
+        <dot default-x="28.5" default-y="-110" />
         <stem>down</stem>
         </note>
       </measure>
@@ -1734,7 +1733,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
@@ -1747,7 +1746,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
@@ -1760,7 +1759,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.54" default-y="-120"/>
+        <dot default-x="29.54" default-y="-120" />
         <accidental>natural</accidental>
         <stem>down</stem>
         </note>
@@ -1779,7 +1778,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-130"/>
+        <dot default-x="93.43" default-y="-130" />
         <stem>up</stem>
         </note>
       </measure>
@@ -1792,7 +1791,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-130"/>
+        <dot default-x="28.5" default-y="-130" />
         <stem>up</stem>
         </note>
       </measure>
@@ -1803,13 +1802,13 @@
           <octave>5</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -1820,15 +1819,15 @@
           <octave>5</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
-        <tie type="start"/>
+        <tie type="stop" />
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
-          <tied type="start"/>
+          <tied type="stop" />
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -1839,16 +1838,16 @@
           <octave>5</octave>
           </pitch>
         <duration>1</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="106.75" default-y="-125">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -1872,7 +1871,7 @@
         </print>
       <barline location="left">
         <bar-style>heavy-light</bar-style>
-        <repeat direction="forward"/>
+        <repeat direction="forward" />
         </barline>
       <note default-x="98.58" default-y="-140">
         <pitch>
@@ -1914,20 +1913,20 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-140"/>
+        <dot default-x="28.5" default-y="-140" />
         <stem>up</stem>
         </note>
       </measure>
     <measure number="18" width="286.36">
       <note default-x="135.78" default-y="-115">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
       </measure>
     <measure number="19" width="285.89">
       <note default-x="12" default-y="-125">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -1989,26 +1988,26 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-130"/>
+        <dot default-x="93.43" default-y="-130" />
         <stem>up</stem>
         </note>
       </measure>
     <measure number="22" width="287.1">
       <note default-x="136.15" default-y="-115">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
       </measure>
     <measure number="23" width="287.06">
       <note default-x="12" default-y="-125">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
         </note>
       <note default-x="103.09" default-y="-125">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -2086,20 +2085,20 @@
           </staff-layout>
         </print>
       <note default-x="193.57" default-y="-115">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
       </measure>
     <measure number="27" width="287.93">
       <note default-x="12" default-y="-125">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
         </note>
       <note default-x="103.38" default-y="-125">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -2156,13 +2155,13 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-140"/>
+        <dot default-x="28.5" default-y="-140" />
         <stem>up</stem>
         </note>
       </measure>
     <measure number="30" width="287.82">
       <note default-x="136.51" default-y="-115">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -2174,14 +2173,14 @@
           </staff-layout>
         </print>
       <note default-x="184.6" default-y="-115">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
       </measure>
     <measure number="32" width="293.5">
       <note default-x="139.35" default-y="-115">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -2195,7 +2194,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-110"/>
+        <dot default-x="28.5" default-y="-110" />
         <stem>down</stem>
         </note>
       </measure>
@@ -2208,7 +2207,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-110"/>
+        <dot default-x="28.5" default-y="-110" />
         <stem>down</stem>
         </note>
       </measure>
@@ -2224,13 +2223,13 @@
         <stem>down</stem>
         </note>
       <note default-x="105.23" default-y="-125">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
         </note>
       <note default-x="198.47" default-y="-125">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -2243,7 +2242,7 @@
           </staff-layout>
         </print>
       <note default-x="204.51" default-y="-115">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -2257,7 +2256,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
@@ -2270,19 +2269,19 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
     <measure number="39" width="283.51">
       <note default-x="12" default-y="-125">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
         </note>
       <note default-x="101.9" default-y="-125">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -2290,7 +2289,7 @@
       </measure>
     <measure number="40" width="283.51">
       <note default-x="134.35" default-y="-115">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -2309,7 +2308,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-130"/>
+        <dot default-x="93.43" default-y="-130" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2322,20 +2321,20 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
     <measure number="43" width="287.32">
       <note default-x="136.26" default-y="-115">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
       </measure>
     <measure number="44" width="287.32">
       <note default-x="136.26" default-y="-115">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -2347,13 +2346,13 @@
           <octave>5</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-110"/>
+        <dot default-x="28.5" default-y="-110" />
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -2369,15 +2368,15 @@
           <octave>5</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
-        <tie type="start"/>
+        <tie type="stop" />
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-110"/>
+        <dot default-x="93.43" default-y="-110" />
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
-          <tied type="start"/>
+          <tied type="stop" />
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -2388,16 +2387,16 @@
           <octave>5</octave>
           </pitch>
         <duration>1</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="103.16" default-y="-125">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -2405,7 +2404,7 @@
       </measure>
     <measure number="48" width="287.28">
       <note default-x="136.24" default-y="-115">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -2420,7 +2419,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.82" default-y="-120"/>
+        <dot default-x="29.82" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
@@ -2434,7 +2433,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
@@ -2456,7 +2455,7 @@
         <stem>down</stem>
         </note>
       <note default-x="168.03" default-y="-125">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -2464,7 +2463,7 @@
       </measure>
     <measure number="52" width="287.34">
       <note default-x="136.27" default-y="-115">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -2478,7 +2477,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
@@ -2491,7 +2490,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-130"/>
+        <dot default-x="28.5" default-y="-130" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2507,7 +2506,7 @@
         <stem>down</stem>
         </note>
       <note default-x="103.2" default-y="-125">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -2520,7 +2519,7 @@
           </staff-layout>
         </print>
       <note default-x="194.68" default-y="-115">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -2534,7 +2533,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
@@ -2547,7 +2546,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
@@ -2563,18 +2562,18 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
       <note default-x="103.17" default-y="-125">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
         </note>
       <note default-x="194.35" default-y="-125">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -2582,7 +2581,7 @@
       </measure>
     <measure number="60" width="287.32">
       <note default-x="136.26" default-y="-115">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -2602,7 +2601,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-120"/>
+        <dot default-x="93.43" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
@@ -2616,7 +2615,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         </note>
       </measure>
@@ -2644,7 +2643,7 @@
         </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
-        <repeat direction="backward"/>
+        <repeat direction="backward" />
         </barline>
       </measure>
     <measure number="64" width="207">
@@ -2655,13 +2654,13 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -2673,13 +2672,13 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-120"/>
+        <dot default-x="28.5" default-y="-120" />
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <barline location="right">
@@ -2721,7 +2720,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="115.55" default-y="-245"/>
+        <dot default-x="115.55" default-y="-245" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2734,7 +2733,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-245"/>
+        <dot default-x="28.5" default-y="-245" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2747,7 +2746,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-235"/>
+        <dot default-x="28.5" default-y="-235" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2760,7 +2759,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-245"/>
+        <dot default-x="28.5" default-y="-245" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2773,7 +2772,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-235"/>
+        <dot default-x="28.5" default-y="-235" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2792,7 +2791,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="96.39" default-y="-245"/>
+        <dot default-x="96.39" default-y="-245" />
         <accidental>sharp</accidental>
         <stem>up</stem>
         </note>
@@ -2806,7 +2805,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-235"/>
+        <dot default-x="28.5" default-y="-235" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2819,7 +2818,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-235"/>
+        <dot default-x="28.5" default-y="-235" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2832,7 +2831,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-245"/>
+        <dot default-x="28.5" default-y="-245" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2845,7 +2844,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.54" default-y="-245"/>
+        <dot default-x="29.54" default-y="-245" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2863,7 +2862,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-255"/>
+        <dot default-x="93.43" default-y="-255" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2876,7 +2875,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-245"/>
+        <dot default-x="28.5" default-y="-245" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2887,13 +2886,13 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-245"/>
+        <dot default-x="28.5" default-y="-245" />
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -2904,15 +2903,15 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
-        <tie type="start"/>
+        <tie type="stop" />
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-245"/>
+        <dot default-x="28.5" default-y="-245" />
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
-          <tied type="start"/>
+          <tied type="stop" />
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -2923,16 +2922,16 @@
           <octave>4</octave>
           </pitch>
         <duration>1</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="106.75" default-y="-230">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -2946,10 +2945,10 @@
         </print>
       <barline location="left">
         <bar-style>heavy-light</bar-style>
-        <repeat direction="forward"/>
+        <repeat direction="forward" />
         </barline>
       <note default-x="214.19" default-y="-220">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -2963,7 +2962,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-245"/>
+        <dot default-x="28.5" default-y="-245" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2976,7 +2975,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-245"/>
+        <dot default-x="28.5" default-y="-245" />
         <stem>up</stem>
         </note>
       </measure>
@@ -2989,7 +2988,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-235"/>
+        <dot default-x="28.5" default-y="-235" />
         <stem>up</stem>
         </note>
       </measure>
@@ -3002,7 +3001,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-245"/>
+        <dot default-x="28.5" default-y="-245" />
         <stem>up</stem>
         </note>
       </measure>
@@ -3020,7 +3019,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-235"/>
+        <dot default-x="93.43" default-y="-235" />
         <stem>up</stem>
         </note>
       </measure>
@@ -3034,7 +3033,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="31.46" default-y="-245"/>
+        <dot default-x="31.46" default-y="-245" />
         <accidental>sharp</accidental>
         <stem>up</stem>
         </note>
@@ -3048,7 +3047,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-235"/>
+        <dot default-x="28.5" default-y="-235" />
         <stem>up</stem>
         </note>
       </measure>
@@ -3061,7 +3060,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-235"/>
+        <dot default-x="28.5" default-y="-235" />
         <stem>up</stem>
         </note>
       </measure>
@@ -3074,7 +3073,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-245"/>
+        <dot default-x="28.5" default-y="-245" />
         <stem>up</stem>
         </note>
       </measure>
@@ -3092,7 +3091,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="94.47" default-y="-245"/>
+        <dot default-x="94.47" default-y="-245" />
         <stem>up</stem>
         </note>
       </measure>
@@ -3105,7 +3104,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-255"/>
+        <dot default-x="28.5" default-y="-255" />
         <stem>up</stem>
         </note>
       </measure>
@@ -3118,7 +3117,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-245"/>
+        <dot default-x="28.5" default-y="-245" />
         <stem>up</stem>
         </note>
       </measure>
@@ -3131,7 +3130,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-245"/>
+        <dot default-x="28.5" default-y="-245" />
         <stem>up</stem>
         </note>
       </measure>
@@ -3144,7 +3143,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-255"/>
+        <dot default-x="28.5" default-y="-255" />
         <stem>up</stem>
         </note>
       </measure>
@@ -3162,13 +3161,13 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-245"/>
+        <dot default-x="93.43" default-y="-245" />
         <stem>up</stem>
         </note>
       </measure>
     <measure number="32" width="293.5">
       <note default-x="139.35" default-y="-220">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -3185,7 +3184,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
@@ -3200,7 +3199,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
@@ -3217,7 +3216,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
@@ -3232,7 +3231,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
@@ -3249,12 +3248,12 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
       <note default-x="105.23" default-y="-230">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -3267,7 +3266,7 @@
           </staff-layout>
         </print>
       <note default-x="204.51" default-y="-220">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -3284,7 +3283,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-43.44"/>
+            <staccato default-x="4.93" default-y="-43.44" />
             </articulations>
           </notations>
         </note>
@@ -3299,7 +3298,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-43.44"/>
+            <staccato default-x="4.93" default-y="-43.44" />
             </articulations>
           </notations>
         </note>
@@ -3316,7 +3315,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-43.44"/>
+            <staccato default-x="4.93" default-y="-43.44" />
             </articulations>
           </notations>
         </note>
@@ -3331,7 +3330,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-43.44"/>
+            <staccato default-x="4.93" default-y="-43.44" />
             </articulations>
           </notations>
         </note>
@@ -3348,7 +3347,7 @@
         <stem>up</stem>
         </note>
       <note default-x="101.9" default-y="-230">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -3356,7 +3355,7 @@
       </measure>
     <measure number="40" width="283.51">
       <note default-x="134.35" default-y="-220">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -3378,7 +3377,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
@@ -3393,7 +3392,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
@@ -3408,7 +3407,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
@@ -3425,7 +3424,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
@@ -3440,7 +3439,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
@@ -3455,7 +3454,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
@@ -3472,12 +3471,12 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
       <note default-x="103.17" default-y="-230">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -3485,7 +3484,7 @@
       </measure>
     <measure number="44" width="287.32">
       <note default-x="136.26" default-y="-220">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -3503,7 +3502,7 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
@@ -3519,7 +3518,7 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
@@ -3535,7 +3534,7 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
@@ -3557,7 +3556,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
@@ -3572,7 +3571,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
@@ -3587,7 +3586,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
@@ -3604,12 +3603,12 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
       <note default-x="103.16" default-y="-230">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -3668,14 +3667,14 @@
           <octave>5</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.82" default-y="-215"/>
+        <dot default-x="29.82" default-y="-215" />
         <accidental>flat</accidental>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -3687,15 +3686,15 @@
           <octave>5</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
-        <tie type="start"/>
+        <tie type="stop" />
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-215"/>
+        <dot default-x="28.5" default-y="-215" />
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
-          <tied type="start"/>
+          <tied type="stop" />
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -3712,16 +3711,16 @@
           <octave>5</octave>
           </pitch>
         <duration>1</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="168.03" default-y="-230">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -3780,13 +3779,13 @@
           <octave>5</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-205"/>
+        <dot default-x="28.5" default-y="-205" />
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -3797,25 +3796,25 @@
           <octave>5</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-205"/>
+        <dot default-x="28.5" default-y="-205" />
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       </measure>
     <measure number="55" width="287.39">
       <note default-x="12" default-y="-230">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
         </note>
       <note default-x="103.2" default-y="-230">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -3894,21 +3893,21 @@
       </measure>
     <measure number="58" width="287.32">
       <note default-x="136.26" default-y="-220">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
       </measure>
     <measure number="59" width="287.32">
       <note default-x="136.26" default-y="-220">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
       </measure>
     <measure number="60" width="287.32">
       <note default-x="136.26" default-y="-220">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -3927,7 +3926,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-205"/>
+        <dot default-x="93.43" default-y="-205" />
         <stem>down</stem>
         </note>
       </measure>
@@ -3940,7 +3939,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-205"/>
+        <dot default-x="28.5" default-y="-205" />
         <stem>down</stem>
         </note>
       </measure>
@@ -3953,12 +3952,12 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-215"/>
+        <dot default-x="28.5" default-y="-215" />
         <stem>down</stem>
         </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
-        <repeat direction="backward"/>
+        <repeat direction="backward" />
         </barline>
       </measure>
     <measure number="64" width="207">
@@ -3969,13 +3968,13 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-225"/>
+        <dot default-x="28.5" default-y="-225" />
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -3987,13 +3986,13 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-225"/>
+        <dot default-x="28.5" default-y="-225" />
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <barline location="right">
@@ -4035,7 +4034,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="115.55" default-y="-360"/>
+        <dot default-x="115.55" default-y="-360" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4048,7 +4047,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-360"/>
+        <dot default-x="28.5" default-y="-360" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4061,7 +4060,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-360"/>
+        <dot default-x="28.5" default-y="-360" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4074,7 +4073,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-360"/>
+        <dot default-x="28.5" default-y="-360" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4087,7 +4086,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-360"/>
+        <dot default-x="28.5" default-y="-360" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4105,7 +4104,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="96.39" default-y="-340"/>
+        <dot default-x="96.39" default-y="-340" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4118,7 +4117,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-340"/>
+        <dot default-x="28.5" default-y="-340" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4131,7 +4130,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-360"/>
+        <dot default-x="28.5" default-y="-360" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4144,7 +4143,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-360"/>
+        <dot default-x="28.5" default-y="-360" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4157,7 +4156,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="29.54" default-y="-360"/>
+        <dot default-x="29.54" default-y="-360" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4175,7 +4174,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-340"/>
+        <dot default-x="93.43" default-y="-340" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4188,7 +4187,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-360"/>
+        <dot default-x="28.5" default-y="-360" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4199,13 +4198,13 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-360"/>
+        <dot default-x="28.5" default-y="-360" />
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -4216,15 +4215,15 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
-        <tie type="start"/>
+        <tie type="stop" />
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-360"/>
+        <dot default-x="28.5" default-y="-360" />
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
-          <tied type="start"/>
+          <tied type="stop" />
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -4235,16 +4234,16 @@
           <octave>4</octave>
           </pitch>
         <duration>1</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="106.75" default-y="-335">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -4258,10 +4257,10 @@
         </print>
       <barline location="left">
         <bar-style>heavy-light</bar-style>
-        <repeat direction="forward"/>
+        <repeat direction="forward" />
         </barline>
       <note default-x="214.19" default-y="-325">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -4275,7 +4274,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-330"/>
+        <dot default-x="28.5" default-y="-330" />
         <stem>down</stem>
         </note>
       </measure>
@@ -4288,7 +4287,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-330"/>
+        <dot default-x="28.5" default-y="-330" />
         <stem>down</stem>
         </note>
       </measure>
@@ -4301,7 +4300,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-330"/>
+        <dot default-x="28.5" default-y="-330" />
         <stem>down</stem>
         </note>
       </measure>
@@ -4314,7 +4313,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-330"/>
+        <dot default-x="28.5" default-y="-330" />
         <stem>down</stem>
         </note>
       </measure>
@@ -4332,7 +4331,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-320"/>
+        <dot default-x="93.43" default-y="-320" />
         <stem>down</stem>
         </note>
       </measure>
@@ -4345,7 +4344,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="31.46" default-y="-340"/>
+        <dot default-x="31.46" default-y="-340" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4358,7 +4357,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-340"/>
+        <dot default-x="28.5" default-y="-340" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4371,7 +4370,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-330"/>
+        <dot default-x="28.5" default-y="-330" />
         <stem>down</stem>
         </note>
       </measure>
@@ -4384,7 +4383,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-330"/>
+        <dot default-x="28.5" default-y="-330" />
         <stem>down</stem>
         </note>
       </measure>
@@ -4402,7 +4401,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="94.47" default-y="-330"/>
+        <dot default-x="94.47" default-y="-330" />
         <stem>down</stem>
         </note>
       </measure>
@@ -4415,7 +4414,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-340"/>
+        <dot default-x="28.5" default-y="-340" />
         <stem>up</stem>
         </note>
       </measure>
@@ -4428,7 +4427,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-330"/>
+        <dot default-x="28.5" default-y="-330" />
         <stem>down</stem>
         </note>
       </measure>
@@ -4441,7 +4440,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-330"/>
+        <dot default-x="28.5" default-y="-330" />
         <stem>down</stem>
         </note>
       </measure>
@@ -4454,7 +4453,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-330"/>
+        <dot default-x="28.5" default-y="-330" />
         <stem>down</stem>
         </note>
       </measure>
@@ -4472,13 +4471,13 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-350"/>
+        <dot default-x="93.43" default-y="-350" />
         <stem>up</stem>
         </note>
       </measure>
     <measure number="32" width="293.5">
       <note default-x="139.35" default-y="-325">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -4496,7 +4495,7 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
@@ -4512,7 +4511,7 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
@@ -4530,7 +4529,7 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
@@ -4546,7 +4545,7 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
@@ -4564,12 +4563,12 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
       <note default-x="105.23" default-y="-335">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -4582,7 +4581,7 @@
           </staff-layout>
         </print>
       <note default-x="204.51" default-y="-325">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -4599,7 +4598,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-59.3"/>
+            <staccato default-x="4.93" default-y="-59.3" />
             </articulations>
           </notations>
         </note>
@@ -4614,7 +4613,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-59.3"/>
+            <staccato default-x="4.93" default-y="-59.3" />
             </articulations>
           </notations>
         </note>
@@ -4631,7 +4630,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-59.3"/>
+            <staccato default-x="4.93" default-y="-59.3" />
             </articulations>
           </notations>
         </note>
@@ -4646,7 +4645,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-59.3"/>
+            <staccato default-x="4.93" default-y="-59.3" />
             </articulations>
           </notations>
         </note>
@@ -4663,7 +4662,7 @@
         <stem>up</stem>
         </note>
       <note default-x="101.9" default-y="-335">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -4671,7 +4670,7 @@
       </measure>
     <measure number="40" width="283.51">
       <note default-x="134.35" default-y="-325">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -4693,7 +4692,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-59.3"/>
+            <staccato default-x="4.93" default-y="-59.3" />
             </articulations>
           </notations>
         </note>
@@ -4708,7 +4707,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-59.3"/>
+            <staccato default-x="4.93" default-y="-59.3" />
             </articulations>
           </notations>
         </note>
@@ -4723,7 +4722,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-59.3"/>
+            <staccato default-x="4.93" default-y="-59.3" />
             </articulations>
           </notations>
         </note>
@@ -4740,7 +4739,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-59.3"/>
+            <staccato default-x="4.93" default-y="-59.3" />
             </articulations>
           </notations>
         </note>
@@ -4755,7 +4754,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-59.3"/>
+            <staccato default-x="4.93" default-y="-59.3" />
             </articulations>
           </notations>
         </note>
@@ -4770,7 +4769,7 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-59.3"/>
+            <staccato default-x="4.93" default-y="-59.3" />
             </articulations>
           </notations>
         </note>
@@ -4787,12 +4786,12 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
       <note default-x="103.17" default-y="-335">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -4800,7 +4799,7 @@
       </measure>
     <measure number="44" width="287.32">
       <note default-x="136.26" default-y="-325">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -4818,7 +4817,7 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
@@ -4834,7 +4833,7 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
@@ -4850,7 +4849,7 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
@@ -4873,7 +4872,7 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
@@ -4889,7 +4888,7 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
@@ -4905,7 +4904,7 @@
         <stem>down</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-6.56"/>
+            <staccato default-x="4.93" default-y="-6.56" />
             </articulations>
           </notations>
         </note>
@@ -4922,18 +4921,18 @@
         <stem>up</stem>
         <notations>
           <articulations>
-            <staccato default-x="4.93" default-y="-44.3"/>
+            <staccato default-x="4.93" default-y="-44.3" />
             </articulations>
           </notations>
         </note>
       <note default-x="103.16" default-y="-335">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
         </note>
       <note default-x="194.32" default-y="-335">
-        <rest/>
+        <rest />
         <duration>1</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -4941,7 +4940,7 @@
       </measure>
     <measure number="48" width="287.28">
       <note default-x="136.24" default-y="-325">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -5034,7 +5033,7 @@
         <stem>down</stem>
         </note>
       <note default-x="168.03" default-y="-335">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -5042,7 +5041,7 @@
       </measure>
     <measure number="52" width="287.34">
       <note default-x="136.27" default-y="-325">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -5123,7 +5122,7 @@
         <stem>up</stem>
         </note>
       <note default-x="103.2" default-y="-335">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -5136,7 +5135,7 @@
           </staff-layout>
         </print>
       <note default-x="194.68" default-y="-325">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -5217,7 +5216,7 @@
         <stem>up</stem>
         </note>
       <note default-x="103.17" default-y="-335">
-        <rest/>
+        <rest />
         <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
@@ -5225,7 +5224,7 @@
       </measure>
     <measure number="60" width="287.32">
       <note default-x="136.26" default-y="-325">
-        <rest measure="yes"/>
+        <rest measure="yes" />
         <duration>3</duration>
         <voice>1</voice>
         </note>
@@ -5244,7 +5243,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="93.43" default-y="-350"/>
+        <dot default-x="93.43" default-y="-350" />
         <stem>up</stem>
         </note>
       </measure>
@@ -5257,7 +5256,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-350"/>
+        <dot default-x="28.5" default-y="-350" />
         <stem>up</stem>
         </note>
       </measure>
@@ -5270,12 +5269,12 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-360"/>
+        <dot default-x="28.5" default-y="-360" />
         <stem>up</stem>
         </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
-        <repeat direction="backward"/>
+        <repeat direction="backward" />
         </barline>
       </measure>
     <measure number="64" width="207">
@@ -5286,13 +5285,13 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-330"/>
+        <dot default-x="28.5" default-y="-330" />
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -5304,13 +5303,13 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="28.5" default-y="-330"/>
+        <dot default-x="28.5" default-y="-330" />
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <barline location="right">

@@ -1,5 +1,21 @@
 [
  {
+  "id": "abba-gold",
+  "title": "Abba Gold",
+  "subtitle": "ABBA · Medley",
+  "hue": [
+   310,
+   210
+  ],
+  "tempo": 100,
+  "time": "4/4",
+  "measures": 123,
+  "duration": 284.576,
+  "version": "f4f48ec10b",
+  "published": "2026-11-29",
+  "nparts": 4
+ },
+ {
   "id": "de-colores-2-4",
   "title": "De Colores",
   "subtitle": "Tradicional · versão 2/4",

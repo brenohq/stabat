@@ -1,5 +1,13 @@
 [
   {
+    "id": "abba-gold",
+    "arquivo": "Abba Gold - Quarteto.mscz",
+    "titulo": "Abba Gold",
+    "subtitulo": "ABBA · Medley",
+    "cor": [310, 210],
+    "taxa": 22050
+  },
+  {
     "id": "de-colores-2-4",
     "arquivo": "De Colores - Quarteto (2-4).mscz",
     "titulo": "De Colores",
