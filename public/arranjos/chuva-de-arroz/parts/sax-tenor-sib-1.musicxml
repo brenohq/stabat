@@ -9,7 +9,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-28</encoding-date>
+      <encoding-date>2026-11-30</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -223,6 +223,14 @@
           <staff-distance>65</staff-distance>
           </staff-layout>
         </print>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="78.56" default-y="-460">
         <pitch>
           <step>E</step>
@@ -321,6 +329,14 @@
         <voice>1</voice>
         <type>eighth</type>
         </note>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-4.18" default-y="-40" relative-y="-40">
+            <f />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
+        </direction>
       <note default-x="322.04" default-y="-435">
         <pitch>
           <step>C</step>
@@ -797,6 +813,14 @@
         <type>half</type>
         <stem>up</stem>
         </note>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="173.13" default-y="-425">
         <pitch>
           <step>E</step>
@@ -1214,6 +1238,14 @@
         <voice>1</voice>
         <type>eighth</type>
         </note>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-4.18" default-y="-40" relative-y="-40">
+            <f />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
+        </direction>
       <note default-x="353.07" default-y="-415">
         <pitch>
           <step>G</step>
@@ -1717,6 +1749,14 @@
         <voice>1</voice>
         <type>eighth</type>
         </note>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="229.75" default-y="-425">
         <pitch>
           <step>E</step>
