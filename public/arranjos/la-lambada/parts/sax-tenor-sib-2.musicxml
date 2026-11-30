@@ -9,7 +9,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-28</encoding-date>
+      <encoding-date>2026-11-30</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -830,7 +830,7 @@
           </staff-layout>
         </print>
       <barline location="left"><ending number="2" type="start" default-y="32.89">2.</ending>
-        </barline><note default-x="78.52" default-y="-487.05">
+        </barline><note default-x="78.52" default-y="-487.04">
         <pitch>
           <step>F</step>
           <octave>4</octave>
@@ -847,7 +847,7 @@
       <barline location="right"><ending number="2" type="discontinue" />
         </barline></measure>
     <measure number="37" width="255.05">
-      <note default-x="13" default-y="-487.05">
+      <note default-x="13" default-y="-487.04">
         <pitch>
           <step>F</step>
           <octave>4</octave>
@@ -861,7 +861,7 @@
           <tied type="stop" />
           </notations>
         </note>
-      <note default-x="151.31" default-y="-472.05">
+      <note default-x="151.31" default-y="-472.04">
         <rest />
         <duration>12</duration>
         <voice>1</voice>
@@ -873,7 +873,7 @@
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
         </barline>
-      <note default-x="31.09" default-y="-472.05">
+      <note default-x="31.09" default-y="-472.04">
         <pitch>
           <step>B</step>
           <alter>-1</alter>
@@ -889,7 +889,7 @@
         </note>
       </measure>
     <measure number="39" width="251.2">
-      <note default-x="13" default-y="-482.05">
+      <note default-x="13" default-y="-482.04">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -904,7 +904,7 @@
         </note>
       </measure>
     <measure number="40" width="251.2">
-      <note default-x="13" default-y="-497.05">
+      <note default-x="13" default-y="-497.04">
         <pitch>
           <step>D</step>
           <octave>4</octave>

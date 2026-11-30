@@ -9,7 +9,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-28</encoding-date>
+      <encoding-date>2026-11-30</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -1526,7 +1526,7 @@
           </staff-layout>
         </print>
       <barline location="left"><ending number="2" type="start" default-y="32.89">2.</ending>
-        </barline><note default-x="78.52" default-y="-668.06">
+        </barline><note default-x="78.52" default-y="-668.05">
         <pitch>
           <step>F</step>
           <octave>4</octave>
@@ -1536,13 +1536,13 @@
         <type>16th</type>
         <stem>up</stem>
         </note>
-      <note default-x="118.41" default-y="-653.06">
+      <note default-x="118.41" default-y="-653.05">
         <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>16th</type>
         </note>
-      <note default-x="158.29" default-y="-668.06">
+      <note default-x="158.29" default-y="-668.05">
         <pitch>
           <step>F</step>
           <octave>4</octave>
@@ -1557,7 +1557,7 @@
           <slur type="start" bezier-x="10.405881" bezier-y="-9.564756" number="1" />
           </notations>
         </note>
-      <note default-x="198.17" default-y="-663.06">
+      <note default-x="198.17" default-y="-663.05">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -1572,7 +1572,7 @@
           <slur type="stop" number="1" bezier-x="-9.554226" bezier-y="-10.41555" />
           </notations>
         </note>
-      <note default-x="238.06" default-y="-658.06">
+      <note default-x="238.06" default-y="-658.05">
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -1582,13 +1582,13 @@
         <type>16th</type>
         <stem>up</stem>
         </note>
-      <note default-x="277.94" default-y="-653.06">
+      <note default-x="277.94" default-y="-653.05">
         <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>eighth</type>
         </note>
-      <note default-x="337.76" default-y="-668.06">
+      <note default-x="337.76" default-y="-668.05">
         <pitch>
           <step>F</step>
           <octave>4</octave>
@@ -1601,13 +1601,13 @@
       <barline location="right"><ending number="2" type="discontinue" />
         </barline></measure>
     <measure number="37" width="255.05">
-      <note default-x="13" default-y="-653.06">
+      <note default-x="13" default-y="-653.05">
         <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>16th</type>
         </note>
-      <note default-x="47.58" default-y="-663.06">
+      <note default-x="47.58" default-y="-663.05">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -1619,7 +1619,7 @@
         <beam number="1">begin</beam>
         <beam number="2">begin</beam>
         </note>
-      <note default-x="82.16" default-y="-658.06">
+      <note default-x="82.16" default-y="-658.05">
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -1631,19 +1631,19 @@
         <beam number="1">end</beam>
         <beam number="2">end</beam>
         </note>
-      <note default-x="116.74" default-y="-653.06">
+      <note default-x="116.74" default-y="-653.05">
         <rest />
         <duration>3</duration>
         <voice>1</voice>
         <type>16th</type>
         </note>
-      <note default-x="151.31" default-y="-653.06">
+      <note default-x="151.31" default-y="-653.05">
         <rest />
         <duration>6</duration>
         <voice>1</voice>
         <type>eighth</type>
         </note>
-      <note default-x="203.18" default-y="-653.06">
+      <note default-x="203.18" default-y="-653.05">
         <rest />
         <duration>6</duration>
         <voice>1</voice>
@@ -1655,7 +1655,7 @@
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
         </barline>
-      <note default-x="31.09" default-y="-663.06">
+      <note default-x="31.09" default-y="-663.05">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -1671,7 +1671,7 @@
         </note>
       </measure>
     <measure number="39" width="251.2">
-      <note default-x="13" default-y="-663.06">
+      <note default-x="13" default-y="-663.05">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -1687,7 +1687,7 @@
         </note>
       </measure>
     <measure number="40" width="251.2">
-      <note default-x="13" default-y="-678.06">
+      <note default-x="13" default-y="-678.05">
         <pitch>
           <step>D</step>
           <octave>4</octave>
