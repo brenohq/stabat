@@ -8,7 +8,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-29</encoding-date>
+      <encoding-date>2026-11-30</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -80,6 +80,10 @@
     <credit-words>Arr Original Jay Hoang
 </credit-words>
     <credit-words>Rearranjo: Breno Freitas</credit-words>
+    </credit>
+  <credit page="1">
+    <credit-type>subtitle</credit-type>
+    <credit-words default-x="899.58" default-y="2141.28" justify="center" valign="top" font-size="14">Quarteto</credit-words>
     </credit>
   <credit page="1">
     <credit-type>rights</credit-type>

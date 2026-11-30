@@ -22,6 +22,13 @@
     "cor": [30, 320]
   },
   {
+    "id": "descobridor-dos-sete-mares",
+    "arquivo": "Descobridor dos Sete Mares - Quarteto.mscz",
+    "titulo": "Descobridor dos Sete Mares",
+    "subtitulo": "Tim Maia",
+    "cor": [195, 35]
+  },
+  {
     "id": "entao-e-natal",
     "arquivo": "Então é Natal - Quarteto.mscz",
     "titulo": "Então é Natal",
@@ -48,6 +55,13 @@
     "titulo": "Noite Feliz",
     "subtitulo": "Franz Xaver Gruber",
     "cor": [230, 50]
+  },
+  {
+    "id": "snake-pit",
+    "arquivo": "Snake Pit - Quarteto.mscz",
+    "titulo": "Sonic Boom / Snake Pit",
+    "subtitulo": "Trevor Richardson",
+    "cor": [100, 280]
   },
   {
     "id": "uma-brasileira",
