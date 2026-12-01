@@ -18,6 +18,7 @@ import { lessonById, type ChromaticLesson, type Lesson, type ScaleLesson } from 
 import type { WrittenNote } from "../lib/studies/notes";
 import { chromaticPitches, placeScale, type ChromaticPitch, type KeySignature } from "../lib/studies/scales";
 import { prefs } from "../lib/storage";
+import { EarLessonView } from "./EarLessonPage";
 import { NotFound } from "./NotFound";
 
 /** /estudos/:licaoId: escalas (?escala=<id>) ou a escala cromática do instrumento */
@@ -25,6 +26,7 @@ export function LessonPage() {
   const { licaoId } = useParams();
   const lesson = lessonById(licaoId);
   if (!lesson) return <NotFound />;
+  if (lesson.kind === "ear") return <EarLessonView key={lesson.id} lesson={lesson} />;
   return lesson.kind === "scales" ? (
     <ScaleLessonView key={lesson.id} lesson={lesson} />
   ) : (

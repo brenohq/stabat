@@ -31,6 +31,32 @@ const pages: {
   { name: "estudos-seletor", path: "/estudos", loaded: false, open: "#study-instrument" },
   { name: "licao", path: "/estudos/escalas-maiores?escala=fa-maior", loaded: false, mine: "sax-alto-mib-1" },
   { name: "cromatica", path: "/estudos/escala-cromatica", loaded: false, mine: "clarinete-sib-1" },
+  { name: "percepcao", path: "/estudos/percepcao-em-grupo", loaded: false },
+  {
+    name: "percepcao-eco",
+    path: "/estudos/percepcao-em-grupo?atividade=eco",
+    loaded: false,
+    open: "[data-testid=ear-reveal]",
+  },
+  { name: "percepcao-acorde", path: "/estudos/percepcao-em-grupo?atividade=acorde", loaded: false },
+  {
+    name: "percepcao-intervalos",
+    path: "/estudos/percepcao-em-grupo?atividade=intervalos",
+    loaded: false,
+    open: "[data-testid=ear-reveal]",
+  },
+  {
+    name: "percepcao-ritmo",
+    path: "/estudos/percepcao-em-grupo?atividade=ritmo",
+    loaded: false,
+    open: "[data-testid=ear-reveal]",
+  },
+  {
+    name: "percepcao-primeira-nota",
+    path: "/estudos/percepcao-em-grupo?atividade=primeira-nota",
+    loaded: false,
+    open: "[data-testid=ear-reveal]",
+  },
   { name: "quarteto", path: "/quarteto", loaded: false },
   { name: "menu", path: "/jogos/que-nota", loaded: false, open: "[aria-label=Menu]" },
   { name: "jogo-inicio", path: "/jogos/que-nota", loaded: false },
@@ -47,15 +73,17 @@ const ready = (path: string) =>
       ? "tuner"
       : path === "/estudos"
         ? "lesson-card"
-        : path.startsWith("/estudos/")
-          ? "study-sheet"
-          : path === "/jogos"
-            ? "game-card"
-            : path.startsWith("/jogos")
-              ? "game-stage"
-              : path === "/quarteto" && !quartet.length
-                ? "empty-repertoire"
-                : "arrangement-card";
+        : path.startsWith("/estudos/percepcao")
+          ? "ear-title"
+          : path.startsWith("/estudos/")
+            ? "study-sheet"
+            : path === "/jogos"
+              ? "game-card"
+              : path.startsWith("/jogos")
+                ? "game-stage"
+                : path === "/quarteto" && !quartet.length
+                  ? "empty-repertoire"
+                  : "arrangement-card";
 const sizes = [
   { name: "desktop", width: 1366, height: 900 },
   { name: "celular", width: 390, height: 844 },

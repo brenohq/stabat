@@ -87,7 +87,12 @@ describe("escalas", () => {
 
 describe("lições", () => {
   it("maiores e menores, com endereços únicos", () => {
-    expect(LESSONS.map((l) => l.id)).toEqual(["escalas-maiores", "escalas-menores", "escala-cromatica"]);
+    expect(LESSONS.map((l) => l.id)).toEqual([
+      "escalas-maiores",
+      "escalas-menores",
+      "escala-cromatica",
+      "percepcao-em-grupo",
+    ]);
     const minor = lessonById("escalas-menores");
     expect(minor?.kind === "scales" && minor.scales.map((s) => s.label)).toEqual([
       "Dó menor",

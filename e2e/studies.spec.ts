@@ -34,7 +34,7 @@ test.describe("estudos", () => {
     await page.getByRole("button", { name: "Menu" }).click();
     await page.getByRole("link", { name: "Estudos" }).click();
     await expect(page).toHaveURL(/\/estudos$/);
-    await expect(page.getByTestId("lesson-card")).toHaveCount(3);
+    await expect(page.getByTestId("lesson-card")).toHaveCount(4);
     // sem parte salva: começa pela flauta doce, o instrumento dos novatos
     await expect(page.locator("#study-instrument")).toHaveAttribute("data-value", "flauta-doce");
     await choose(page, "sax-alto");

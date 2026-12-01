@@ -39,7 +39,8 @@ export default defineConfig({
   projects: [
     {
       name: "fixture",
-      testMatch: /(home|arrangement|part|calendar|smells|print|games|rhythm|menu|quarteto|studies)\.spec\.ts/,
+      testMatch:
+        /(home|arrangement|part|calendar|smells|print|games|rhythm|menu|quarteto|studies|ear)\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], ...use, baseURL: FIXTURE },
     },
     {

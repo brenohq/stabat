@@ -21,7 +21,11 @@ export interface ScaleLesson extends LessonBase {
 export interface ChromaticLesson extends LessonBase {
   kind: "chromatic";
 }
-export type Lesson = ScaleLesson | ChromaticLesson;
+/** percepção em grupo: atividades para o encontro presencial (tela do maestro numa TV) */
+export interface EarLesson extends LessonBase {
+  kind: "ear";
+}
+export type Lesson = ScaleLesson | ChromaticLesson | EarLesson;
 
 // uma escala por nota natural, na ordem do Dó ao Si
 const TONICS = ["C4", "D4", "E4", "F4", "G4", "A4", "B4"];
@@ -54,6 +58,13 @@ export const LESSONS: Lesson[] = [
     title: "Escala Cromática",
     summary:
       "Todas as notas do seu instrumento, de semitom em semitom, na clave de sol, com a digitação de cada uma.",
+  },
+  {
+    kind: "ear",
+    id: "percepcao-em-grupo",
+    title: "Percepção em Grupo",
+    summary:
+      "Para o encontro presencial: abra numa TV com caixa de som. Um som, e o nome que ele tem em cada instrumento.",
   },
 ];
 

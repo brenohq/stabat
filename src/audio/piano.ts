@@ -52,19 +52,24 @@ export function loadPiano(): Promise<Map<string, AudioBuffer>> {
 }
 
 export interface Voice {
-  /** abafa a nota (soltar a tecla) */
-  release(): void;
+  /** abafa a nota (soltar a tecla), agora ou na hora `at` do AudioContext */
+  release(at?: number): void;
 }
 
 const RELEASE = 0.12;
 
-/** toca a nota (altura escrita, em MIDI) e devolve como abafá-la */
-export function pianoNote(midi: number, buffers: Map<string, AudioBuffer>, gain = 0.8): Voice | null {
+/** toca a nota (altura escrita, em MIDI), agora ou na hora `at` do AudioContext, e devolve como abafá-la */
+export function pianoNote(
+  midi: number,
+  buffers: Map<string, AudioBuffer>,
+  gain = 0.8,
+  at?: number,
+): Voice | null {
   const a = audio();
   const { name, rate } = sampleFor(midi);
   const buffer = buffers.get(name);
   if (!a || !buffer) return null;
-  const t = a.currentTime;
+  const t = Math.max(a.currentTime, at ?? 0);
   const out = a.createGain();
   out.gain.setValueAtTime(gain, t);
   out.connect(a.destination);
@@ -73,14 +78,15 @@ export function pianoNote(midi: number, buffers: Map<string, AudioBuffer>, gain 
   src.playbackRate.value = rate;
   src.connect(out);
   src.start(t);
-  let done = false;
+  // hora em que a nota é abafada; abafar de novo só vale para mais cedo (parar uma sequência agendada)
+  let releasedAt = Infinity;
   return {
-    release() {
-      if (done) return;
-      done = true;
-      const now = a.currentTime;
+    release(when?: number) {
+      const now = Math.max(a.currentTime, when ?? 0);
+      if (now >= releasedAt) return;
+      releasedAt = now;
       out.gain.cancelScheduledValues(now);
-      out.gain.setValueAtTime(out.gain.value, now);
+      out.gain.setValueAtTime(gain, now);
       out.gain.exponentialRampToValueAtTime(0.0001, now + RELEASE);
       src.stop(now + RELEASE + 0.02);
     },

@@ -7,9 +7,69 @@ import { usePageView } from "../hooks/usePageView";
 import { useStudyInstrument } from "../hooks/useStudyInstrument";
 import { LESSONS, type Lesson } from "../lib/studies/lessons";
 import { chromaticNotes } from "../lib/studies/scales";
+import { NOTE_COLORS } from "../lib/games/notes";
+import { STATIONS } from "../lib/studies/ear/stations";
+
+/** capa da percepção em grupo: o mesmo som escrito de três jeitos (Dó, Sol e Si♭), nas cores das notas */
+function EarCover({ id }: { id: string }) {
+  const y = (step: number) => 66 - step * 4.5;
+  const heads: [x: number, step: number, letter: number][] = [
+    [150, -2, 0],
+    [200, 2, 4],
+    [250, 4, 6],
+  ];
+  return (
+    <div className="relative h-28 overflow-hidden">
+      <svg
+        viewBox="0 0 400 112"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden
+        className="absolute inset-0 size-full"
+      >
+        <defs>
+          <linearGradient id={`study-${id}`} x1="0" x2="1">
+            <stop offset="0" stopColor="hsl(15 50% 40%)" />
+            <stop offset="1" stopColor="hsl(330 40% 28%)" />
+          </linearGradient>
+        </defs>
+        <rect width="400" height="112" fill={`url(#study-${id})`} />
+        {[0, 2, 4, 6, 8].map((s) => (
+          <line key={s} x1="0" x2="400" y1={y(s)} y2={y(s)} stroke="rgb(255 255 255 / .22)" />
+        ))}
+        {heads.map(([x, step, letter]) => (
+          <g key={x}>
+            {step <= -2 && (
+              <line x1={x - 11} x2={x + 11} y1={y(-2)} y2={y(-2)} stroke="rgb(255 255 255 / .6)" />
+            )}
+            <ellipse
+              cx={x}
+              cy={y(step)}
+              rx={7.5}
+              ry={5.2}
+              fill={NOTE_COLORS[letter]}
+              stroke="white"
+              strokeWidth="1.2"
+            />
+          </g>
+        ))}
+        {[300, 318, 336].map((x, i) => (
+          <path
+            key={x}
+            d={`M${x} ${40 - i * 6} q 10 ${20 + i * 6} 0 ${40 + i * 12}`}
+            fill="none"
+            stroke="rgb(255 255 255 / .5)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+        ))}
+      </svg>
+    </div>
+  );
+}
 
 /** capa do cartão: a primeira escala da lição subindo na pauta (na cromática, Dó a Dó de semitom em semitom) */
 function Cover({ lesson }: { lesson: Lesson }) {
+  if (lesson.kind === "ear") return <EarCover id={lesson.id} />;
   const chromatic = lesson.kind === "chromatic";
   const notes = chromatic ? chromaticNotes(60, 72) : lesson.scales[0]!.notes;
   const gap = chromatic ? 18 : 30;
@@ -60,7 +120,8 @@ export function StudiesPage() {
         <div className="mx-auto max-w-[1200px] px-4">
           <h1 className="text-[clamp(26px,5vw,38px)]">Estudos</h1>
           <p className="mt-2 max-w-[560px] opacity-75">
-            Exercícios para treinar em casa, com a digitação de cada nota no seu instrumento.
+            Exercícios para treinar em casa, com a digitação de cada nota no seu instrumento, e atividades
+            para os encontros da banda.
           </p>
         </div>
       </div>
@@ -95,7 +156,11 @@ export function StudiesPage() {
                 <p className="text-[14px] text-muted">{l.summary}</p>
                 <div className="mt-auto flex items-center justify-between pt-1 text-[13px]">
                   <span className="text-muted">
-                    {l.kind === "scales" ? `${l.scales.length} escalas · uma oitava` : "toda a extensão"}
+                    {l.kind === "scales"
+                      ? `${l.scales.length} escalas · uma oitava`
+                      : l.kind === "ear"
+                        ? `${STATIONS.length} atividades · em grupo`
+                        : "toda a extensão"}
                   </span>
                   <span className="flex items-center gap-1 font-semibold text-accent">
                     Começar <ArrowIcon className="size-3.5" />

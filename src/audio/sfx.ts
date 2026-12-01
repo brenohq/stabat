@@ -132,6 +132,42 @@ export function drone(freq: number): () => void {
   };
 }
 
+/**
+ * Demonstração do batimento (Percepção em grupo): dois sons puros, um parado em `freq` e outro que
+ * começa `cents` acima e chega devagar no mesmo som em `glide` segundos; o "uá-uá" vai ficando lento
+ * até sumir. Para sozinho depois de `hold` segundos no uníssono, ou ao chamar a função devolvida.
+ */
+export function beating(freq: number, { cents = 25, glide = 8, hold = 3 } = {}): () => void {
+  const a = audio();
+  if (!a) return () => {};
+  const t = a.currentTime;
+  const end = t + glide + hold;
+  const out = a.createGain();
+  out.gain.setValueAtTime(0.0001, t);
+  out.gain.exponentialRampToValueAtTime(0.16, t + 0.2);
+  out.gain.setValueAtTime(0.16, end - 0.3);
+  out.gain.exponentialRampToValueAtTime(0.0001, end);
+  out.connect(a.destination);
+  const fixed = a.createOscillator();
+  fixed.frequency.value = freq;
+  const moving = a.createOscillator();
+  moving.frequency.setValueAtTime(freq * 2 ** (cents / 1200), t);
+  moving.frequency.linearRampToValueAtTime(freq, t + glide);
+  for (const o of [fixed, moving]) {
+    o.connect(out);
+    o.start(t);
+    o.stop(end + 0.05);
+  }
+  return () => {
+    const now = a.currentTime;
+    if (now >= end) return;
+    out.gain.cancelScheduledValues(now);
+    out.gain.setValueAtTime(out.gain.value, now);
+    out.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+    [fixed, moving].forEach((o) => o.stop(now + 0.2));
+  };
+}
+
 /** ao sair do jogo: solta o <audio> mudo do iPhone antigo (some da tela de bloqueio) */
 export function stopSfx(): void {
   releaseSilentSwitch();
