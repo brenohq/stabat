@@ -47,6 +47,9 @@ import {
  * espaçadas pelo tempo, então a régua embaixo (tempos 1 a 4) se alinha com elas. Glifos da Bravura;
  * hastes e barras de ligação desenhadas. A pauta é sempre papel claro (cores fixas, como no NoteStaff).
  */
+/** no modo `inline`, distância entre o começo de um compasso e o do seguinte, na mesma linha */
+const SPAN = X_END + 13 + 30 - X_START;
+
 const glyph = (d: string, x: number, y: number, fill = "currentColor") => (
   <path d={d} fill={fill} transform={`translate(${x} ${y}) scale(${K} ${-K})`} />
 );
@@ -67,6 +70,7 @@ export function RhythmStaff({
   taps = [],
   cursorRef,
   label,
+  inline = false,
 }: {
   events: RhythmEvent[];
   measures: number;
@@ -80,8 +84,13 @@ export function RhythmStaff({
   taps?: StaffTap[];
   cursorRef?: Ref<SVGLineElement>;
   label: string;
+  /** todos os compassos na mesma linha (clave e 4/4 só no primeiro); sem toques nem cursor */
+  inline?: boolean;
 }) {
-  const height = stepY(measures - 1, 0) + (ruler ? RULER + 28 : 22);
+  const lineOf = (m: number) => (inline ? 0 : m);
+  const dxOf = (m: number) => (inline ? m * SPAN : 0);
+  const width = WIDTH + (inline ? (measures - 1) * SPAN : 0);
+  const height = stepY(lineOf(measures - 1), 0) + (ruler ? RULER + 28 : 22);
   const notes = events.filter((e) => !e.rest);
   const noteIndex = new Map(notes.map((e, i) => [e, i]));
   // barras de ligação: notas menores que a semínima, juntas no mesmo tempo
@@ -95,48 +104,63 @@ export function RhythmStaff({
     }
   }
   const pos = (e: RhythmEvent) => {
-    const line = Math.floor(e.on / MEASURE);
-    return { x: xOf(e.on - line * MEASURE), y: noteY(line), line };
+    const m = Math.floor(e.on / MEASURE);
+    return { x: xOf(e.on - m * MEASURE) + dxOf(m), y: noteY(lineOf(m)), line: lineOf(m) };
   };
   const stemX = (e: RhythmEvent) => pos(e).x + (HEAD_WIDTH * K) / 2;
 
   return (
     <svg
-      viewBox={`0 0 ${WIDTH} ${height}`}
+      viewBox={`0 0 ${width} ${height}`}
       role="img"
       aria-label={label}
       className="block h-auto w-full select-none"
       data-testid="rhythm-staff"
     >
       {Array.from({ length: measures }, (_, m) => {
-        const y = (step: number) => stepY(m, step);
+        const y = (step: number) => stepY(lineOf(m), step);
+        const dx = dxOf(m);
+        const head = !inline || m === 0;
+        const ry = rulerY(lineOf(m));
         const last = m === measures - 1;
         const barTop = y(8);
         const barH = y(0) - y(8);
         return (
           <g key={m}>
             {[0, 2, 4, 6, 8].map((st) => (
-              <line key={st} x1={8} x2={X_END + 14} y1={y(st)} y2={y(st)} stroke={INK} strokeWidth={1.2} />
+              <line
+                key={st}
+                x1={head ? 8 : X_START - 30 + dx}
+                x2={X_END + 14 + dx}
+                y1={y(st)}
+                y2={y(st)}
+                stroke={INK}
+                strokeWidth={1.2}
+              />
             ))}
-            {glyph(CLEF, 14, y(2), INK)}
-            {glyph(TIME_SIG_4, 74 - (TIME_SIG_WIDTH * K) / 2, y(6), INK)}
-            {glyph(TIME_SIG_4, 74 - (TIME_SIG_WIDTH * K) / 2, y(2), INK)}
+            {head && (
+              <>
+                {glyph(CLEF, 14, y(2), INK)}
+                {glyph(TIME_SIG_4, 74 - (TIME_SIG_WIDTH * K) / 2, y(6), INK)}
+                {glyph(TIME_SIG_4, 74 - (TIME_SIG_WIDTH * K) / 2, y(2), INK)}
+              </>
+            )}
             {last ? (
               <>
                 <line
-                  x1={X_END + 6}
-                  x2={X_END + 6}
+                  x1={X_END + 6 + dx}
+                  x2={X_END + 6 + dx}
                   y1={barTop}
                   y2={barTop + barH}
                   stroke={INK}
                   strokeWidth={1.2}
                 />
-                <rect x={X_END + 9} y={barTop} width={5} height={barH} fill={INK} />
+                <rect x={X_END + 9 + dx} y={barTop} width={5} height={barH} fill={INK} />
               </>
             ) : (
               <line
-                x1={X_END + 13}
-                x2={X_END + 13}
+                x1={X_END + 13 + dx}
+                x2={X_END + 13 + dx}
                 y1={barTop}
                 y2={barTop + barH}
                 stroke={INK}
@@ -145,48 +169,20 @@ export function RhythmStaff({
             )}
             {ruler && (
               <g>
-                <line
-                  x1={X_START - 14}
-                  x2={X_END}
-                  y1={rulerY(m)}
-                  y2={rulerY(m)}
-                  stroke={RULE}
-                  strokeWidth={2}
-                />
+                <line x1={X_START - 14 + dx} x2={X_END + dx} y1={ry} y2={ry} stroke={RULE} strokeWidth={2} />
                 {[0, 1, 2, 3].map((b) => {
-                  const x = xOf(b * SIXTEENTHS_PER_BEAT);
-                  const xe = xOf(b * SIXTEENTHS_PER_BEAT + 2);
+                  const x = xOf(b * SIXTEENTHS_PER_BEAT) + dx;
+                  const xe = xOf(b * SIXTEENTHS_PER_BEAT + 2) + dx;
                   return (
                     <g key={b}>
-                      <line
-                        x1={x}
-                        x2={x}
-                        y1={rulerY(m) - 5}
-                        y2={rulerY(m) + 5}
-                        stroke={MUTED}
-                        strokeWidth={2}
-                      />
-                      <text
-                        x={x}
-                        y={rulerY(m) + 22}
-                        textAnchor="middle"
-                        fill={MUTED}
-                        fontSize={14}
-                        fontWeight={600}
-                      >
+                      <line x1={x} x2={x} y1={ry - 5} y2={ry + 5} stroke={MUTED} strokeWidth={2} />
+                      <text x={x} y={ry + 22} textAnchor="middle" fill={MUTED} fontSize={14} fontWeight={600}>
                         {b + 1}
                       </text>
                       {offbeats && (
                         <>
-                          <line
-                            x1={xe}
-                            x2={xe}
-                            y1={rulerY(m) - 3}
-                            y2={rulerY(m) + 3}
-                            stroke={MUTED}
-                            strokeWidth={1.4}
-                          />
-                          <text x={xe} y={rulerY(m) + 22} textAnchor="middle" fill={MUTED} fontSize={13}>
+                          <line x1={xe} x2={xe} y1={ry - 3} y2={ry + 3} stroke={MUTED} strokeWidth={1.4} />
+                          <text x={xe} y={ry + 22} textAnchor="middle" fill={MUTED} fontSize={13}>
                             e
                           </text>
                         </>
@@ -202,8 +198,8 @@ export function RhythmStaff({
 
       {ruler &&
         notes.map((e, i) => {
-          const { x } = pos(e);
-          const ry = rulerY(Math.floor(e.on / MEASURE));
+          const { x, line } = pos(e);
+          const ry = rulerY(line);
           return (
             <g key={`m${i}`}>
               <path d={`M${x - 4.5} ${ry - 15} L${x + 4.5} ${ry - 15} L${x} ${ry - 8} Z`} fill={MUTED} />

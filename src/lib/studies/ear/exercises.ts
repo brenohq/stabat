@@ -51,19 +51,29 @@ export const ECHO_LEVELS: Record<
   3: { name: "A escala toda", detail: "da 5ª de baixo à oitava, saltos até a 5ª", low: -3, high: 7, leap: 4 },
 };
 
-/**
- * Uma melodia de `count` graus da escala maior. Começa na tônica nos níveis 1 e 2; nunca repete a
- * nota de antes (o eco tem que ter desenho).
- */
-export function echoMelody(count: number, level: EchoLevel, random: Random): number[] {
+/** de onde a frase pode começar: notas do acorde da tônica dentro do nível */
+const ECHO_STARTS: Record<EchoLevel, number[]> = { 1: [0, 2], 2: [0, 2, 4], 3: [0, 2, 4] };
+
+function echoDraw(count: number, level: EchoLevel, random: Random): number[] {
   const { low, high, leap } = ECHO_LEVELS[level];
-  const out = [level === 3 ? pick([0, 2, 4], random) : 0];
+  const out = [pick(ECHO_STARTS[level], random)];
   while (out.length < count) {
     const prev = out.at(-1)!;
     const next = range(low, high).filter((d) => d !== prev && Math.abs(d - prev) <= leap);
     out.push(pick(next, random));
   }
   return out;
+}
+
+/**
+ * Uma melodia de `count` graus da escala maior, começando numa nota do acorde da tônica; nunca
+ * repete a nota de antes (o eco tem que ter desenho) nem a frase anterior (`prev`).
+ */
+export function echoMelody(count: number, level: EchoLevel, random: Random, prev?: number[]): number[] {
+  const same = (m: number[]) => !!prev && m.length === prev.length && m.every((d, i) => d === prev[i]);
+  let m = echoDraw(count, level, random);
+  for (let i = 0; i < 50 && same(m); i++) m = echoDraw(count, level, random);
+  return m;
 }
 
 /** uma nota da escala, da tônica até o grau `high`, para "achar a nota" (diferente da última) */

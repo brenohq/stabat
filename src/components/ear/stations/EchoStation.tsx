@@ -49,7 +49,8 @@ export function EchoStation({ ctx }: { ctx: EarContext }) {
     captions.clear();
   };
   const next = (lv = level, n = count) => {
-    const m = echoMelody(n, lv, Math.random);
+    // mesmo tamanho e nível: nunca a mesma frase de novo
+    const m = echoMelody(n, lv, Math.random, melody);
     setMelody(m);
     setRevealed(false);
     play(m);

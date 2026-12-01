@@ -8,34 +8,44 @@ import {
   DEFAULT_INTERVALS,
   INTERVALS,
   intervalQuestion,
-  type IntervalDirection,
   type IntervalQuestion,
 } from "../../../lib/studies/ear/exercises";
+
+/** nota por nota (melódico), as duas juntas (harmônico) ou as duas coisas, uma depois da outra */
+type Mode = "melodic" | "harmonic" | "both";
+type Way = "up" | "down";
+
+const questionFor = (pool: string[], mode: Mode, way: Way) =>
+  intervalQuestion(pool, mode === "harmonic" ? "together" : way, Math.random);
 
 /** Intervalos: duas notas, o nome do salto e a música que começa com ele. */
 export function IntervalStation() {
   const seq = useSequence();
   const [ids, setIds] = useState(DEFAULT_INTERVALS);
-  const [direction, setDirection] = useState<IntervalDirection>("up");
-  const [q, setQ] = useState<IntervalQuestion>(() => intervalQuestion(DEFAULT_INTERVALS, "up", Math.random));
+  const [mode, setMode] = useState<Mode>("melodic");
+  const [way, setWay] = useState<Way>("up");
+  const [q, setQ] = useState<IntervalQuestion>(() => questionFor(DEFAULT_INTERVALS, "melodic", "up"));
   const [revealed, setRevealed] = useState(false);
 
-  const play = (question = q, dir = direction) => {
+  const play = (question = q, m = mode) => {
     const [a, b] = question.notes.map((n) => n.midi) as [number, number];
+    const melodic = [
+      { midis: [a], at: 0, dur: 1 },
+      { midis: [b], at: 1.05, dur: 1.4 },
+    ];
     void seq.play(
-      dir === "together"
+      m === "harmonic"
         ? [{ midis: [a, b], at: 0, dur: 2.2 }]
-        : [
-            { midis: [a], at: 0, dur: 1 },
-            { midis: [b], at: 1.05, dur: 1.4 },
-          ],
+        : m === "both"
+          ? [...melodic, { midis: [a, b], at: 2.7, dur: 2.2 }]
+          : melodic,
     );
   };
-  const next = (pool = ids, dir = direction) => {
-    const question = intervalQuestion(pool, dir, Math.random);
+  const next = (pool = ids, m = mode, w = way) => {
+    const question = questionFor(pool, m, w);
     setQ(question);
     setRevealed(false);
-    play(question, dir);
+    play(question, m);
   };
   const advance = () => (revealed ? next() : setRevealed(true));
 
@@ -43,6 +53,7 @@ export function IntervalStation() {
   useEarDebug("intervalos", () => ({
     revealed,
     answer: q.interval.id,
+    mode,
     notes: q.notes.map((n) => n.id),
     played: seq.last(),
   }));
@@ -64,7 +75,7 @@ export function IntervalStation() {
                     const pool = on ? ids.filter((x) => x !== iv.id) : [...ids, iv.id];
                     setIds(pool);
                     if (!pool.includes(q.interval.id)) {
-                      setQ(intervalQuestion(pool, direction, Math.random));
+                      setQ(questionFor(pool, mode, way));
                       setRevealed(false);
                     }
                   }}
@@ -78,17 +89,31 @@ export function IntervalStation() {
         </Field>
         <Segmented
           label="Como tocar"
-          value={direction}
+          value={mode}
           options={[
-            { value: "up", label: "Subindo" },
-            { value: "down", label: "Descendo" },
-            { value: "together", label: "Juntas" },
+            { value: "melodic", label: "Nota por nota" },
+            { value: "harmonic", label: "Juntas" },
+            { value: "both", label: "Nota por nota e junto" },
           ]}
-          onChange={(d) => {
-            setDirection(d);
-            next(ids, d);
+          onChange={(m) => {
+            setMode(m);
+            next(ids, m);
           }}
         />
+        {mode !== "harmonic" && (
+          <Segmented
+            label="Direção"
+            value={way}
+            options={[
+              { value: "up", label: "Subindo" },
+              { value: "down", label: "Descendo" },
+            ]}
+            onChange={(w) => {
+              setWay(w);
+              next(ids, mode, w);
+            }}
+          />
+        )}
       </div>
       <ActionBar
         playing={seq.playing}

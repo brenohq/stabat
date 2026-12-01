@@ -11,7 +11,6 @@ import { FindNoteStation } from "../components/ear/stations/FindNoteStation";
 import { ImproStation } from "../components/ear/stations/ImproStation";
 import { IntervalStation } from "../components/ear/stations/IntervalStation";
 import { QualityStation } from "../components/ear/stations/QualityStation";
-import { RepertoireStation } from "../components/ear/stations/RepertoireStation";
 import { RhythmStation } from "../components/ear/stations/RhythmStation";
 import { UpDownStation } from "../components/ear/stations/UpDownStation";
 import { usePageView } from "../hooks/usePageView";
@@ -38,8 +37,6 @@ function body(station: Station, ctx: EarContext): ReactNode {
       return <IntervalStation />;
     case "ritmo":
       return <RhythmStation ctx={ctx} />;
-    case "primeira-nota":
-      return <RepertoireStation />;
     default:
       return <ImproStation ctx={ctx} />;
   }

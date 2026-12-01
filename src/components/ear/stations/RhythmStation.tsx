@@ -42,7 +42,8 @@ export function RhythmStation({ ctx }: { ctx: EarContext }) {
         .map((x) => ({
           midis: [tonic.midi],
           at: lead * beat + x.on * sixteenth,
-          dur: Math.min(x.dur * sixteenth * 0.9, beat * 1.8),
+          // a nota soa o valor inteiro dela na partitura (só um respiro antes da próxima)
+          dur: x.dur * sixteenth - Math.min(0.04, sixteenth * 0.2),
         })),
       countInClicks(ctx.bpm, ctx.metronome ? BEATS * 2 : 0),
     );
@@ -105,8 +106,14 @@ export function RhythmStation({ ctx }: { ctx: EarContext }) {
       <Caption text={captions.caption} />
       <div className={`${sheet} px-4 py-4`} data-testid="rhythm-answer">
         {revealed ? (
-          <div className="mx-auto max-w-[760px]">
-            <RhythmStaff events={ex.events} measures={MEASURES} ruler label="Ritmo" />
+          <div className="mx-auto max-w-[1180px]">
+            {/* na TV, os dois compassos na mesma linha; no celular, um por linha (senão fica miúdo) */}
+            <div className="hidden lg:block">
+              <RhythmStaff events={ex.events} measures={MEASURES} ruler inline label="Ritmo" />
+            </div>
+            <div className="mx-auto max-w-[760px] lg:hidden">
+              <RhythmStaff events={ex.events} measures={MEASURES} ruler label="Ritmo" />
+            </div>
           </div>
         ) : (
           <p className="py-10 text-center font-display text-[40px] text-[#c9bfa9]">?</p>

@@ -13,7 +13,6 @@ import {
   triad,
   upDownPair,
 } from "./exercises";
-import { firstNote } from "./repertoire";
 import {
   CONCERT_KEYS,
   GROUPS,
@@ -113,7 +112,7 @@ describe("sorteios", () => {
       for (let i = 0; i < 100; i++) {
         const m = echoMelody(5, level, r);
         expect(m).toHaveLength(5);
-        if (level < 3) expect(m[0]).toBe(0);
+        expect([0, 2, 4]).toContain(m[0]);
         m.forEach((d, j) => {
           expect(d).toBeGreaterThanOrEqual(low);
           expect(d).toBeLessThanOrEqual(high);
@@ -124,6 +123,19 @@ describe("sorteios", () => {
         });
       }
     }
+  });
+
+  it("eco: a próxima frase nunca é igual à anterior, nem com 2 notas", () => {
+    const r = seeded(4);
+    for (const level of [1, 2, 3] as const)
+      for (const n of [2, 3, 5]) {
+        let prev = echoMelody(n, level, r);
+        for (let i = 0; i < 50; i++) {
+          const m = echoMelody(n, level, r, prev);
+          expect(m).not.toEqual(prev);
+          prev = m;
+        }
+      }
   });
 
   it("achar a nota não repete a anterior", () => {
@@ -172,20 +184,5 @@ describe("sorteios", () => {
       expect(ex.events.reduce((a, e) => a + e.dur, 0)).toBe(32);
       expect(ex.events.every((e) => !e.rest)).toBe(true);
     }
-  });
-});
-
-describe("primeira nota do MusicXML", () => {
-  it("pula pausas e appoggiaturas e lê o acidente", () => {
-    const xml = `<part id="P1">
-      <measure number="1"><note><rest/><duration>4</duration></note></measure>
-      <measure number="2"><note><grace/><pitch><step>D</step><octave>5</octave></pitch></note>
-        <note default-x="12"><pitch><step>B</step><alter>-1</alter><octave>4</octave></pitch></note></measure>
-    </part>`;
-    expect(firstNote(xml)).toEqual({ measure: "2", note: parseNote("Bb4") });
-  });
-
-  it("só pausas: null", () => {
-    expect(firstNote(`<measure number="1"><note><rest/></note></measure>`)).toBeNull();
   });
 });

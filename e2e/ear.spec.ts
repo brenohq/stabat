@@ -32,7 +32,7 @@ test.describe("percepção em grupo", () => {
     await page.getByRole("link", { name: "Percepção em Grupo" }).click();
     await expect(page).toHaveURL(new RegExp(`${URL}$`));
     await expect(page.getByTestId("ear-title")).toContainText("Bordão e batimento");
-    await expect(page.getByTestId("ear-station")).toHaveCount(10);
+    await expect(page.getByTestId("ear-station")).toHaveCount(9);
     await page.getByTestId("ear-next-station").click();
     await expect(page).toHaveURL(/atividade=sobe-desce/);
     await page.locator("[data-testid=ear-station][data-station=improviso]").click();
@@ -83,11 +83,17 @@ test.describe("percepção em grupo", () => {
     await page.getByTestId("ear-play").click();
     // com a tônica antes: duas notas
     await expect.poll(async () => (await state(page)).played.length).toBe(2);
+    // a nota fica soando até parar
+    await expect.poll(async () => (await state(page)).holding, { timeout: 5000 }).toBe(true);
+    await expect(page.getByTestId("ear-play")).toContainText("Parar");
     await page.getByTestId("ear-reveal").click();
+    expect((await state(page)).holding).toBe(true);
     const [sib, mib, c] = WRITTEN[pitchClass((await state(page)).concert)]!;
     await expect(names(page, "sib")).toHaveText([sib]);
     await expect(names(page, "mib")).toHaveText([mib]);
     await expect(names(page, "do")).toHaveText([c]);
+    await page.keyboard.press("Space");
+    await expect.poll(async () => (await state(page)).holding).toBe(false);
   });
 
   test("eco: a frase toca com a contagem e aparece escrita para os três grupos", async ({ page }) => {
@@ -105,6 +111,13 @@ test.describe("percepção em grupo", () => {
     await expect(
       page.locator("[data-testid=written-group][data-group=mib] [data-testid=key-signature]"),
     ).toHaveCount(1);
+    // Próximo: outra frase
+    for (let i = 0; i < 5; i++) {
+      const before: string[] = (await state(page)).concert;
+      await page.getByTestId("ear-next").click();
+      await expect.poll(async () => (await state(page)).concert).not.toEqual(before);
+      await page.getByTestId("ear-reveal").click();
+    }
   });
 
   test("acorde: a terça muda entre maior e menor; o papel de cada um se troca", async ({ page }) => {
@@ -144,6 +157,12 @@ test.describe("percepção em grupo", () => {
     expect(iv.answer).toBe("5J");
     await expect(page.getByTestId("ear-answer-label")).toHaveText("Quinta justa");
     await expect(page.getByTestId("ear-answer")).toContainText("Brilha");
+    // nota por nota e depois as duas juntas
+    await page.getByRole("radio", { name: "Nota por nota e junto" }).click();
+    await expect.poll(async () => (await state(page)).played).toHaveLength(3);
+    expect((await state(page)).played[2]).toHaveLength(2);
+    await page.getByRole("radio", { name: "Juntas" }).click();
+    await expect(page.getByRole("radio", { name: "Descendo" })).toHaveCount(0);
   });
 
   test("ritmo: toca as notas do exercício e revela a partitura", async ({ page }) => {
@@ -153,17 +172,11 @@ test.describe("percepção em grupo", () => {
     const s = await state(page);
     await expect.poll(async () => (await state(page)).played.length).toBe(s.events);
     await page.keyboard.press("ArrowRight");
-    await expect(page.getByTestId("rhythm-staff")).toBeVisible();
-  });
-
-  test("primeira nota: lê a 1ª nota de cada parte do arranjo", async ({ page }) => {
-    await open(page, "primeira-nota");
-    await expect(page.getByTestId("ear-arrangement")).toHaveValue("teste");
-    await page.getByTestId("ear-reveal").click();
-    const card = (id: string) => page.locator(`[data-testid=first-note][data-part=${id}]`);
-    await expect(card("clarinete-sib-1")).toContainText("Mi");
-    await expect(card("clarinete-sib-1")).toContainText("compasso 1");
-    await expect(card("tuba-mib-1")).toContainText("Dó");
+    // os dois compassos na mesma linha: a pauta é bem mais larga que alta
+    const staff = page.getByTestId("rhythm-staff").filter({ visible: true });
+    await expect(staff).toHaveCount(1);
+    const box = (await staff.boundingBox())!;
+    expect(box.width / box.height).toBeGreaterThan(4);
   });
 
   test("improviso: a pentatônica escrita para cada grupo", async ({ page }) => {

@@ -51,12 +51,6 @@ const pages: {
     loaded: false,
     open: "[data-testid=ear-reveal]",
   },
-  {
-    name: "percepcao-primeira-nota",
-    path: "/estudos/percepcao-em-grupo?atividade=primeira-nota",
-    loaded: false,
-    open: "[data-testid=ear-reveal]",
-  },
   { name: "quarteto", path: "/quarteto", loaded: false },
   { name: "menu", path: "/jogos/que-nota", loaded: false, open: "[aria-label=Menu]" },
   { name: "jogo-inicio", path: "/jogos/que-nota", loaded: false },

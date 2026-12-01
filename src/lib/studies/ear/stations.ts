@@ -38,7 +38,7 @@ export const STATIONS: Station[] = [
     title: "Eco",
     summary: "Uma frase curta que o grupo repete de ouvido, sem partitura.",
     howTo:
-      "Comece na tônica: ouçam a frase e, no compasso seguinte, todos repetem no tempo. Errou? Toque de novo. Revele para ler o que tocaram.",
+      "A frase começa na tônica, na 3ª ou na 5ª. Ouçam e, no compasso seguinte, todos repetem no tempo. Errou? Toque de novo. Revele para ler o que tocaram.",
   },
   {
     id: "acorde",
@@ -65,13 +65,6 @@ export const STATIONS: Station[] = [
     title: "Ritmo em eco",
     summary: "Dois compassos numa nota só: ouvir, repetir e depois ler.",
     howTo: "Ouçam com a contagem, repitam todos na nota da tela e revelem a partitura para conferir.",
-  },
-  {
-    id: "primeira-nota",
-    title: "Primeira nota",
-    summary: "O começo de um arranjo do repertório: achem a 1ª nota da sua parte.",
-    howTo:
-      "Toque o começo e deixe cada um procurar a primeira nota de ouvido. Revele a lista: a 1ª nota de cada parte e o compasso.",
   },
   {
     id: "improviso",
