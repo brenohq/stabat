@@ -80,6 +80,22 @@
   "nparts": 18
  },
  {
+  "id": "beautiful-girls",
+  "title": "Beautiful Girls",
+  "subtitle": "Sean Kingston",
+  "hue": [
+   290,
+   175
+  ],
+  "tempo": 130,
+  "time": "4/4",
+  "measures": 65,
+  "duration": 196.846,
+  "version": "0b3ffcaa43",
+  "published": "2026-12-02",
+  "nparts": 18
+ },
+ {
   "id": "cantico-de-maria",
   "title": "Cântico de Maria",
   "subtitle": "Magnificat",
