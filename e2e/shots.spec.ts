@@ -10,6 +10,8 @@ const pages: {
   mine?: string;
   open?: string;
   desktopOnly?: boolean;
+  /** outras chaves do localStorage (sem o "stabat.") */
+  store?: Record<string, unknown>;
 }[] = [
   { name: "home", path: "/", loaded: false },
   { name: "home-seletor", path: "/", loaded: false, mine: "trompete-sib-1", open: "#mypart" },
@@ -55,6 +57,14 @@ const pages: {
   { name: "menu", path: "/jogos/que-nota", loaded: false, open: "[aria-label=Menu]" },
   { name: "jogo-inicio", path: "/jogos/que-nota", loaded: false },
   { name: "jogo", path: "/jogos/que-nota", loaded: false, open: "text=Começar" },
+  { name: "jogo-clave-seletor", path: "/jogos/que-nota", loaded: false, open: "#game-clef" },
+  {
+    name: "jogo-clave-fa",
+    path: "/jogos/que-nota",
+    loaded: false,
+    open: "text=Começar",
+    store: { "games.queNotaClef": "bass" },
+  },
   { name: "jogos", path: "/jogos", loaded: false },
   { name: "ritmo-inicio", path: "/jogos/ritmo", loaded: false },
   { name: "ritmo", path: "/jogos/ritmo", loaded: false, open: "text=Começar" },
@@ -92,6 +102,10 @@ for (const s of sizes)
           (id) => localStorage.setItem("stabat.myPart", JSON.stringify({ id, name: id })),
           p.mine,
         );
+      if (p.store)
+        await page.addInitScript((store) => {
+          for (const [k, v] of Object.entries(store)) localStorage.setItem(`stabat.${k}`, JSON.stringify(v));
+        }, p.store);
       if (p.loaded) await openPlayer(page, p.path);
       else {
         await page.goto(p.path);

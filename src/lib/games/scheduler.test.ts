@@ -1,6 +1,6 @@
 import indexJson from "../../../public/arranjos/index.json?raw";
 import { describe, expect, it } from "vitest";
-import { NOTES, noteById, placeOf } from "./notes";
+import { NOTES, noteById, notesFor, placeOf } from "./notes";
 import {
   canIntroduce,
   freshMemory,
@@ -54,6 +54,31 @@ describe("notas do jogo", () => {
     expect(Math.max(...NOTES.map((n) => n.step))).toBe(noteById("F6").step);
     expect(noteById("A4").freq).toBeCloseTo(440);
     expect(noteById("C4").freq).toBeCloseTo(261.63, 1);
+  });
+
+  it("clave de fá: 22 notas, de Lá1 a Lá4, cada nota no seu lugar da pauta", () => {
+    const bass = notesFor("bass");
+    expect(bass).toHaveLength(22);
+    expect(new Set(bass.map((n) => n.id)).size).toBe(22);
+    // a 4ª linha é o Fá3, a 1ª o Sol2, o dó central na 1ª suplementar de cima
+    expect(noteById("F3", "bass")).toMatchObject({ step: 6, name: "Fá", place: "na 4ª linha" });
+    expect(noteById("G2", "bass")).toMatchObject({ step: 0, place: "na 1ª linha" });
+    expect(noteById("C4", "bass")).toMatchObject({ step: 10, level: 1 });
+    expect(noteById("C4", "bass").freq).toBeCloseTo(261.63, 1);
+    // o som sai uma oitava acima (a pauta não muda); na clave de sol, na altura escrita
+    expect(noteById("A1", "bass").sound).toBeCloseTo(110);
+    expect(noteById("C4", "bass").sound).toBeCloseTo(523.25, 1);
+    for (const n of NOTES) expect(n.sound).toBe(n.freq);
+    // o passo bate com a altura: cada passo é uma nota da escala acima do Sol2
+    const diatonic = (id: string) => "CDEFGAB".indexOf(id[0]!) + 7 * Number(id.slice(1));
+    for (const n of bass) expect(n.step).toBe(diatonic(n.id) - diatonic("G2"));
+    expect(bass.slice(0, 3).map((n) => n.id)).toEqual(["F3", "G3", "E3"]);
+    for (const lv of [1, 2, 3]) expect(bass.filter((n) => n.level === lv).length).toBeGreaterThan(5);
+  });
+
+  it("clave de sol: o passo bate com a altura (acima do Mi4)", () => {
+    const diatonic = (id: string) => "CDEFGAB".indexOf(id[0]!) + 7 * Number(id.slice(1));
+    for (const n of NOTES) expect(n.step).toBe(diatonic(n.id) - diatonic("E4"));
   });
 
   it("descreve onde a nota fica", () => {
@@ -189,6 +214,26 @@ describe("memória salva", () => {
     expect(normalize(null)).toEqual(freshMemory());
     expect(normalize("x")).toEqual(freshMemory());
     expect(normalize({ v: 2 })).toEqual(freshMemory());
+  });
+
+  it("cada clave tem a sua memória, com as notas dela", () => {
+    const m = freshMemory("bass");
+    expect(m.clef).toBe("bass");
+    expect(Object.keys(m.notes).sort()).toEqual(
+      notesFor("bass")
+        .map((n) => n.id)
+        .sort(),
+    );
+    expect(pickNext(m, { random: seeded(1) }).id).toMatch(/^(F3|G3|E3)$/);
+    // memória antiga (sem clave) lida como sol; o que se pede é o que vale
+    const old: Partial<Memory> = freshMemory();
+    delete old.clef;
+    expect(normalize(old).clef).toBe("treble");
+    expect(normalize(JSON.parse(JSON.stringify(m)), "bass")).toEqual(m);
+    // de nível 3 na clave de fá: apresenta o Mi2
+    const lv3 = startAtLevel(m, 3);
+    expect(introduce(lv3).note.id).toBe("E2");
+    expect(levelOf(introduce(lv3).memory)).toBe(3);
   });
 
   it("aproveita o que é válido e completa o resto", () => {

@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import type { StaffGeometry } from "./staffGeometry";
-import { BRAVURA_SPACE, CLEF, FLAT, SHARP, WHOLE, WHOLE_WIDTH } from "./bravura";
+import { BRAVURA_SPACE, CLEF, F_CLEF, FLAT, SHARP, WHOLE, WHOLE_WIDTH } from "./bravura";
+import type { Clef } from "../../lib/games/notes";
 
 /*
- * Pauta em clave de sol desenhada em SVG próprio (sem Verovio): é pouca coisa, anima e abre na hora.
- * Clave e semibreve são os glifos E050 e E0A2 da fonte Bravura (SIL Open Font License), copiados
+ * Pauta em clave de sol (ou de fá) desenhada em SVG próprio (sem Verovio): é pouca coisa, anima e abre na hora.
+ * Claves e semibreve são os glifos E050/E062 e E0A2 da fonte Bravura (SIL Open Font License), copiados
  * do SVG do Verovio. Nas unidades da Bravura, 1 espaço da pauta = 250; a origem da clave é a linha
- * do Sol e a da semibreve é a borda esquerda, no meio da altura. O "furo" da semibreve é vazado:
+ * do Sol (ou do Fá) e a da semibreve é a borda esquerda, no meio da altura. O "furo" da semibreve é vazado:
  * colorir o `fill` pinta só a parte preta.
  */
 /** x onde começa a armadura e quanto cada acidente ocupa (em espaços da pauta) */
@@ -15,7 +16,7 @@ export const SIGNATURE_STEP = 1.05;
 const INK = "#151515";
 
 export interface StaffNote {
-  /** passo: 0 = 1ª linha (Mi4), meia linha por passo */
+  /** passo: 0 = 1ª linha (Mi4 na clave de sol), meia linha por passo */
   step: number;
   /** acidente escrito na própria nota (1 = sustenido, -1 = bemol) */
   acc?: -1 | 0 | 1;
@@ -33,6 +34,7 @@ export function NoteStaff({
   signature,
   underlay,
   staffEnd,
+  clef = "treble",
   children,
 }: {
   geo: StaffGeometry;
@@ -46,6 +48,7 @@ export function NoteStaff({
   underlay?: ReactNode;
   /** onde as linhas da pauta terminam (padrão: a largura toda) */
   staffEnd?: number;
+  clef?: Clef;
   children?: ReactNode;
 }) {
   const { s, width, height, y } = geo;
@@ -60,7 +63,16 @@ export function NoteStaff({
         ))}
       </g>
       {underlay}
-      <path d={CLEF} fill={INK} transform={`translate(${s * 0.75} ${y(2)}) scale(${k} ${-k})`} />
+      {clef === "bass" ? (
+        <path
+          d={F_CLEF}
+          fill={INK}
+          data-testid="clef-bass"
+          transform={`translate(${s * 0.75} ${y(6)}) scale(${k} ${-k})`}
+        />
+      ) : (
+        <path d={CLEF} fill={INK} transform={`translate(${s * 0.75} ${y(2)}) scale(${k} ${-k})`} />
+      )}
       {signature?.steps.map((st, i) => (
         <path
           key={i}

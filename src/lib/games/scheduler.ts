@@ -6,9 +6,11 @@
  * apresentadas, com peso pela caixa × tempo desde a última vez — o que se erra volta logo, o que
  * se sabe volta de vez em quando, mas nunca some. Notas novas entram uma a uma, na ordem de NOTES.
  *
+ * Cada clave tem a sua memória (as notas são outras); a clave vem junto, em `clef`.
+ *
  * Tudo puro: as funções devolvem uma memória nova e recebem o sorteio (random) de fora.
  */
-import { NOTES, type GameNote, type Level } from "./notes";
+import { DEFAULT_CLEF, notesFor, type Clef, type GameNote, type Level } from "./notes";
 
 export interface NoteStat {
   box: number;
@@ -20,8 +22,9 @@ export interface NoteStat {
 
 export interface Memory {
   v: 1;
+  clef: Clef;
   notes: Record<string, NoteStat>;
-  /** quantas notas de NOTES já foram apresentadas (as primeiras N) */
+  /** quantas notas da clave já foram apresentadas (as primeiras N, na ordem de notesFor) */
   introduced: number;
   /** respostas dadas desde sempre */
   tick: number;
@@ -46,11 +49,12 @@ const emptyStat = (): NoteStat => ({ box: 0, seen: 0, ok: 0, last: -99 });
 /** estatística de uma nota (toda memória normalizada tem todas as notas) */
 export const statOf = (m: Memory, id: string): NoteStat => m.notes[id] ?? emptyStat();
 
-export function freshMemory(): Memory {
+export function freshMemory(clef: Clef = DEFAULT_CLEF): Memory {
   const notes: Record<string, NoteStat> = {};
-  NOTES.forEach((n, i) => (notes[n.id] = { ...emptyStat(), box: i < START_NOTES ? 1 : 0 }));
+  notesFor(clef).forEach((n, i) => (notes[n.id] = { ...emptyStat(), box: i < START_NOTES ? 1 : 0 }));
   return {
     v: 1,
+    clef,
     notes,
     introduced: START_NOTES,
     tick: 0,
@@ -63,9 +67,11 @@ export function freshMemory(): Memory {
 
 const isNum = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
 
-/** lê o que veio do localStorage; qualquer coisa estranha vira memória nova (ou é completada) */
-export function normalize(raw: unknown): Memory {
-  const fresh = freshMemory();
+/** lê o que veio do localStorage (a memória da clave pedida); qualquer coisa estranha vira memória
+ *  nova (ou é completada) */
+export function normalize(raw: unknown, clef: Clef = DEFAULT_CLEF): Memory {
+  const NOTES = notesFor(clef);
+  const fresh = freshMemory(clef);
   if (!raw || typeof raw !== "object" || (raw as { v?: unknown }).v !== 1) return fresh;
   const r = raw as Partial<Memory>;
   const notes: Record<string, NoteStat> = {};
@@ -85,6 +91,7 @@ export function normalize(raw: unknown): Memory {
   }
   return {
     v: 1,
+    clef,
     notes,
     introduced,
     tick: isNum(r.tick) ? r.tick : 0,
@@ -95,19 +102,19 @@ export function normalize(raw: unknown): Memory {
   };
 }
 
-export const pool = (m: Memory): GameNote[] => NOTES.slice(0, m.introduced);
-export const levelOf = (m: Memory): Level => NOTES[m.introduced - 1]!.level;
+export const pool = (m: Memory): GameNote[] => notesFor(m.clef).slice(0, m.introduced);
+export const levelOf = (m: Memory): Level => notesFor(m.clef)[m.introduced - 1]!.level;
 
 /** nota nova só quando todas as apresentadas estão firmes (caixa ≥ 2) e acertou 8 das últimas 10 */
 export function canIntroduce(m: Memory): boolean {
-  if (m.introduced >= NOTES.length) return false;
+  if (m.introduced >= notesFor(m.clef).length) return false;
   if (!pool(m).every((n) => statOf(m, n.id).box >= 2)) return false;
   const last = m.recent.slice(-10);
   return last.length >= 10 && last.filter(Boolean).length >= 8;
 }
 
 export function introduce(m: Memory): { memory: Memory; note: GameNote } {
-  const note = NOTES[m.introduced]!;
+  const note = notesFor(m.clef)[m.introduced]!;
   const s = statOf(m, note.id);
   return {
     note,
@@ -126,6 +133,7 @@ export function introduce(m: Memory): { memory: Memory; note: GameNote } {
  * O que já se sabia de cada nota fica guardado.
  */
 export function startAtLevel(m: Memory, level: Level): Memory {
+  const NOTES = notesFor(m.clef);
   const first = NOTES.findIndex((n) => n.level === level);
   const introduced = level === 1 ? START_NOTES : first;
   const notes = { ...m.notes };

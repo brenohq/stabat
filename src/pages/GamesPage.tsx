@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { TopBar } from "../components/TopBar";
 import { ArrowIcon } from "../components/icons";
 import { usePageView } from "../hooks/usePageView";
-import { NOTES, NOTE_COLORS } from "../lib/games/notes";
+import { CLEFS, NOTE_COLORS, notesFor } from "../lib/games/notes";
 import { levelOf as noteLevel, normalize as normalizeNotes } from "../lib/games/scheduler";
 import { CELLS } from "../lib/games/rhythm/cells";
 import { levelOf as rhythmLevel, normalize as normalizeRhythm } from "../lib/games/rhythm/scheduler";
@@ -105,11 +105,17 @@ const GAMES: Game[] = [
     path: "/jogos/que-nota",
     title: "Que nota é essa?",
     summary:
-      "Aparece uma nota na pauta e você toca no nome dela. Começa dentro da pauta e vai até as linhas suplementares.",
+      "Aparece uma nota na pauta e você toca no nome dela. Na clave de sol ou de fá, de dentro da pauta até as linhas suplementares.",
     cover: <NoteCover />,
     progress: () => {
-      const m = normalizeNotes(noteGame.get());
-      return m.tick === 0 ? null : `Nível ${noteLevel(m)} · ${m.introduced} de ${NOTES.length} notas`;
+      const played = CLEFS.map((c) => ({ c, m: normalizeNotes(noteGame.get(c.id), c.id) })).filter(
+        (x) => x.m.tick > 0,
+      );
+      if (played.length === 0) return null;
+      if (played.length > 1) return played.map(({ c, m }) => `${c.name}: nível ${noteLevel(m)}`).join(" · ");
+      const { c, m } = played[0]!;
+      const text = `Nível ${noteLevel(m)} · ${m.introduced} de ${notesFor(c.id).length} notas`;
+      return c.id === "treble" ? text : `${c.name} · ${text}`;
     },
   },
   {

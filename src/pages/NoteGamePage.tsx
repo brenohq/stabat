@@ -5,15 +5,18 @@ import { usePageView } from "../hooks/usePageView";
 import { NoteStaff } from "../components/games/NoteStaff";
 import { staffGeometry } from "../components/games/staffGeometry";
 import { MuteIcon, SoundIcon } from "../components/icons";
+import { ClefPicker } from "../components/games/ClefPicker";
 import { GameHud, LevelStepper, Overlay, PrimaryButton, RoundEnd } from "../components/games/GameCard";
 import { fanfare, stopSfx, thud, tone } from "../audio/sfx";
 import { exposeDebug } from "../debug";
 import {
+  clefInfo,
   LETTERS,
   LEVEL_NAMES,
   NAMES,
-  NOTES,
   NOTE_COLORS,
+  notesFor,
+  type Clef,
   type GameNote,
   type Level,
 } from "../lib/games/notes";
@@ -33,7 +36,7 @@ import {
   WARMUP_CARDS,
   type Memory,
 } from "../lib/games/scheduler";
-import { gameSound, noteGame } from "../lib/storage";
+import { gameSound, noteGame, noteGameClef } from "../lib/storage";
 
 type Phase =
   | { kind: "welcome"; first: boolean; daysAway: number }
@@ -67,8 +70,10 @@ interface Fx {
 }
 
 /** pauta só com a altura das notas já apresentadas: cresce quando chega um nível novo */
-function geometryFor(introduced: number) {
-  const steps = NOTES.slice(0, introduced).map((n) => n.step);
+function geometryFor(mem: Memory) {
+  const steps = notesFor(mem.clef)
+    .slice(0, mem.introduced)
+    .map((n) => n.step);
   return staffGeometry({
     top: Math.max(10, ...steps.map((s) => s + 2)),
     bottom: Math.min(-3, ...steps.map((s) => s - 2)),
@@ -83,8 +88,8 @@ const MILESTONE_TEXT: Record<number, string> = {
   30: "Trinta! Leitura de maestro",
 };
 
-function initialGame(): Game {
-  const mem = normalize(noteGame.get());
+function initialGame(clef: Clef): Game {
+  const mem = normalize(noteGame.get(clef), clef);
   const now = Date.now();
   return {
     mem,
@@ -128,7 +133,7 @@ const newRound = (g: Game, warmup: number): Game =>
 
 export function NoteGamePage() {
   usePageView("Que nota é essa? · stabat");
-  const [game, setGame] = useState(initialGame);
+  const [game, setGame] = useState(() => initialGame(noteGameClef.get()));
   const [sound, setSound] = useState(gameSound.get);
   const [fx, setFx] = useState<Fx[]>([]);
   const [banner, setBanner] = useState<{ id: number; text: string } | null>(null);
@@ -161,7 +166,7 @@ export function NoteGamePage() {
     ref.current = next;
     setGame(next);
     if (!entering) return;
-    if (entering.kind === "intro") later(150, () => play(entering.note.freq));
+    if (entering.kind === "intro") later(150, () => play(entering.note.sound));
     if (entering.kind === "level") playFanfare();
     if (entering.kind === "end" && next.results.filter(Boolean).length >= 9) playFanfare();
   };
@@ -198,16 +203,33 @@ export function NoteGamePage() {
     });
   };
 
-  /** o selo do nível: para a rodada e abre a escolha de nível */
-  const chooseLevel = () => {
+  const stopTimers = () => {
     timers.current.forEach(clearTimeout);
     timers.current = [];
+  };
+
+  /** o selo do nível: para a rodada e abre a escolha de nível */
+  const chooseLevel = () => {
+    stopTimers();
     setPick(null);
     commit({ ...ref.current, phase: { kind: "welcome", first: false, daysAway: 0 } });
   };
 
+  /** outra clave: para a rodada e abre a memória daquela clave, na tela de entrada */
+  const chooseClef = (clef: Clef) => {
+    if (clef === ref.current.mem.clef) return;
+    stopTimers();
+    setPick(null);
+    setFx([]);
+    setBanner(null);
+    noteGameClef.set(clef);
+    const next = initialGame(clef);
+    ref.current = next;
+    setGame(next);
+  };
+
   const celebrate = (note: GameNote) => {
-    const geo = geometryFor(ref.current.mem.introduced);
+    const geo = geometryFor(ref.current.mem);
     const left = (NOTE_X / geo.width) * 100;
     const top = (geo.y(note.step) / geo.height) * 100;
     const glyphs = ["♪", "♫", "♩", "♬"] as const;
@@ -250,7 +272,7 @@ export function NoteGamePage() {
         return;
       }
       commit({ ...g, phase: { ...ph, tapped: true } });
-      play(ph.note.freq);
+      play(ph.note.sound);
       later(700, advance);
       return;
     }
@@ -272,7 +294,7 @@ export function NoteGamePage() {
       phase: { kind: ok ? "ok" : "bad", note, answer: i },
     });
     if (ok) {
-      play(note.freq);
+      play(note.sound);
       celebrate(note);
       if (isMilestone(streak)) {
         setBanner({ id: ++fxId.current, text: MILESTONE_TEXT[streak] ?? `${streak} seguidas!` });
@@ -281,7 +303,7 @@ export function NoteGamePage() {
       later(isMilestone(streak) ? 1200 : 650, advance);
     } else {
       if (soundRef.current) thud();
-      later(260, () => play(note.freq));
+      later(260, () => play(note.sound));
       try {
         navigator.vibrate?.(60);
       } catch {
@@ -323,6 +345,7 @@ export function NoteGamePage() {
           phase: g.phase.kind,
           note: note?.id ?? null,
           idx: note?.idx ?? null,
+          clef: g.mem.clef,
           answered: g.results.length,
           streak: g.streak,
           introduced: g.mem.introduced,
@@ -334,8 +357,10 @@ export function NoteGamePage() {
   }, []);
 
   const { phase, mem } = game;
+  const NOTES = notesFor(mem.clef);
+  const clefName = clefInfo(mem.clef).name.toLowerCase();
   const level = levelOf(mem);
-  const geo = geometryFor(mem.introduced);
+  const geo = geometryFor(mem);
   const note = "note" in phase && phase.kind !== "level" ? phase.note : null;
   const colored = note && (phase.kind === "ok" || phase.kind === "intro");
   const busy = phase.kind !== "ask" && !(phase.kind === "intro" && !phase.tapped);
@@ -365,9 +390,13 @@ export function NoteGamePage() {
         }
       />
       <main className="mx-auto max-w-[680px] px-3 pt-4 pb-10 sm:px-4 sm:pt-8">
-        <div className="mb-3 flex items-baseline justify-between gap-3 px-1">
-          <h1 className="text-[22px] sm:text-[28px]">Que nota é essa?</h1>
-          <span className="text-[13px] text-muted">Toque no nome da nota</span>
+        <div className="mb-3 flex items-center justify-between gap-2 px-1">
+          <h1 className="text-[21px] sm:text-[28px]">Que nota é essa?</h1>
+          <ClefPicker
+            value={mem.clef}
+            onChange={chooseClef}
+            className="w-[184px] flex-none text-[15px] sm:w-[220px]"
+          />
         </div>
         <div className="relative overflow-hidden rounded-[20px] border border-line bg-surface p-3 shadow-card sm:p-4">
           <GameHud
@@ -384,7 +413,8 @@ export function NoteGamePage() {
           <div className="relative mt-3 rounded-[14px] border border-line bg-paper" data-testid="game-stage">
             <NoteStaff
               geo={geo}
-              label={note ? "Pauta com clave de sol e uma nota" : "Pauta com clave de sol"}
+              clef={mem.clef}
+              label={note ? `Pauta com ${clefName} e uma nota` : `Pauta com ${clefName}`}
               xs={[NOTE_X]}
               notes={
                 note
@@ -495,7 +525,7 @@ export function NoteGamePage() {
           {phase.kind === "welcome" && (
             <Overlay>
               <span className="text-xs font-semibold tracking-wider text-accent uppercase">
-                {phase.first ? "Jogo de leitura" : "Bem-vindo de volta"}
+                {phase.first ? "Jogo de leitura" : "Bem-vindo de volta"} · {clefInfo(mem.clef).name}
               </span>
               <h2 className="text-[28px]">{phase.first ? "Que nota é essa?" : `Nível ${level}`}</h2>
               {phase.first ? (
@@ -527,7 +557,7 @@ export function NoteGamePage() {
                 {phase.chosen ? "" : " desbloqueado"}
               </span>
               <h2 className="text-[28px]">{LEVEL_NAMES[phase.level]}</h2>
-              <LevelPreview level={phase.level} />
+              <LevelPreview level={phase.level} clef={mem.clef} />
               <p className="text-[13px] text-muted">Essas notas chegam aos poucos, uma de cada vez.</p>
               <PrimaryButton
                 onClick={() =>
@@ -550,8 +580,8 @@ export function NoteGamePage() {
   );
 }
 
-function LevelPreview({ level }: { level: Level }) {
-  const notes = NOTES.filter((n) => n.level === level);
+function LevelPreview({ level, clef }: { level: Level; clef: Clef }) {
+  const notes = notesFor(clef).filter((n) => n.level === level);
   const steps = notes.map((n) => n.step);
   const geo = staffGeometry({
     s: 10,
@@ -565,6 +595,7 @@ function LevelPreview({ level }: { level: Level }) {
     <div className="w-full max-w-[300px] rounded-[10px] border border-line bg-paper">
       <NoteStaff
         geo={geo}
+        clef={clef}
         label={`Notas do nível ${level}`}
         notes={notes.map((n) => ({ step: n.step, color: NOTE_COLORS[n.idx] }))}
         xs={notes.map((_, i) => 58 + gap * (i + 0.5))}

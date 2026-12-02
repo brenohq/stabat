@@ -8,6 +8,7 @@ interface GameState {
   streak: number;
   introduced: number;
   seq: number;
+  clef: string;
 }
 
 async function state(page: Page): Promise<GameState> {
@@ -138,6 +139,37 @@ test.describe("Que nota é essa?", () => {
     expect(s.phase).toBe("ask");
     expect(s.introduced).toBe(3);
     expect(["G4", "F4", "A4"]).toContain(s.note);
+  });
+
+  test("seletor de clave: clave de fá tem notas e memória próprias, e fica lembrada", async ({ page }) => {
+    await start(page);
+    const sol = await state(page);
+    await page.getByTestId(`answer-${sol.idx}`).click();
+    await expect(page.getByTestId(`answer-${sol.idx}`)).toHaveClass(/ans-ok/);
+
+    await page.locator("#game-clef").click();
+    await page.locator('[role=option][data-option="bass"]').click();
+    await expect(page.locator("#game-clef")).toHaveAttribute("data-value", "bass");
+    await expect(page.getByTestId("clef-bass")).toBeVisible();
+    // memória nova: primeira vez nesta clave
+    await expect(page.getByTestId("game-overlay")).toContainText("Jogo de leitura · Clave de Fá");
+    await page.getByRole("button", { name: "Começar" }).click();
+    const s = await waitCard(page);
+    expect(s).toMatchObject({ phase: "ask", clef: "bass" });
+    expect(["F3", "G3", "E3"]).toContain(s.note);
+    await page.getByTestId(`answer-${s.idx}`).click();
+    await expect(page.getByTestId(`answer-${s.idx}`)).toHaveClass(/ans-ok/);
+
+    const saved = await page.evaluate(() => ({
+      sol: JSON.parse(localStorage.getItem("stabat.games.queNota")!).tick,
+      fa: JSON.parse(localStorage.getItem("stabat.games.queNota.bass")!).tick,
+    }));
+    expect(saved).toEqual({ sol: 1, fa: 1 });
+
+    await page.reload();
+    await expect(page.locator("#game-clef")).toHaveAttribute("data-value", "bass");
+    await expect(page.getByTestId("clef-bass")).toBeVisible();
+    await expect(page.getByTestId("game-overlay")).toContainText("Bem-vindo de volta · Clave de Fá");
   });
 
   test("página cabe na tela, sem rolagem para o lado", async ({ page }) => {

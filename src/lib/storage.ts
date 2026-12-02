@@ -1,5 +1,6 @@
 import type { Collection } from "./collections";
 import type { MyPart } from "./types";
+import { isClef, type Clef } from "./games/notes";
 
 /** localStorage com tolerância a navegação privada / armazenamento bloqueado. */
 function read<T>(key: string, fallback: T): T {
@@ -39,10 +40,20 @@ export const printCopies = {
   set: (v: Record<string, number>): void => write("printCopies", v),
 };
 
-/** memória do jogo "Que nota é essa?" (caixas de cada nota); lida com scheduler.normalize */
+/** memória do jogo "Que nota é essa?" (caixas de cada nota), uma por clave; lida com
+ *  scheduler.normalize. A de sol fica na chave de antes de haver outras claves. */
+const noteGameKey = (clef: Clef) => (clef === "treble" ? "games.queNota" : `games.queNota.${clef}`);
 export const noteGame = {
-  get: (): unknown => read<unknown>("games.queNota", null),
-  set: (v: unknown): void => write("games.queNota", v),
+  get: (clef: Clef = "treble"): unknown => read<unknown>(noteGameKey(clef), null),
+  set: (v: { clef: Clef }): void => write(noteGameKey(v.clef), v),
+};
+/** clave escolhida no "Que nota é essa?" (padrão: sol) */
+export const noteGameClef = {
+  get: (): Clef => {
+    const c = read<unknown>("games.queNotaClef", "treble");
+    return isClef(c) ? c : "treble";
+  },
+  set: (c: Clef): void => write("games.queNotaClef", c),
 };
 
 /** som dos jogos (ligado por padrão) */

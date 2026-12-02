@@ -19,7 +19,7 @@ const state = (page: Page): Promise<StudyState> =>
 /** escolhe o instrumento no seletor (o mesmo seletor de parte do repertório) */
 async function choose(page: Page, id: string) {
   await page.locator("#study-instrument").click();
-  await page.locator(`[role=option][data-part="${id}"]`).click();
+  await page.locator(`[role=option][data-option="${id}"]`).click();
   await expect(page.locator("#study-instrument")).toHaveAttribute("data-value", id);
 }
 
