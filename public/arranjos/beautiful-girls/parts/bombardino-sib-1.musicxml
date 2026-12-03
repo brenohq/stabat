@@ -2709,21 +2709,42 @@
           <octave>4</octave>
           </pitch>
         <duration>3</duration>
+        <tie type="start" />
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">end</beam>
+        <notations>
+          <tied type="start" />
+          </notations>
         </note>
       </measure>
     <measure number="65" width="200">
-      <note default-x="10" default-y="-1310.43" dynamics="54.44">
+      <note default-x="10.96" default-y="-1290.43">
         <pitch>
-          <step>C</step>
+          <step>G</step>
           <octave>4</octave>
           </pitch>
-        <duration>24</duration>
+        <duration>3</duration>
+        <tie type="stop" />
         <voice>1</voice>
-        <type>whole</type>
+        <type>eighth</type>
+        <stem>up</stem>
+        <notations>
+          <tied type="stop" />
+          </notations>
+        </note>
+      <note default-x="54.16" default-y="-1295.43">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>21</duration>
+        <voice>1</voice>
+        <type>half</type>
+        <dot default-x="70.66" default-y="-1295.43" />
+        <dot default-x="75.66" default-y="-1295.43" />
+        <stem>down</stem>
         <notations>
           <fermata type="upright" relative-y="10" />
           </notations>
