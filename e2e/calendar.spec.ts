@@ -9,12 +9,18 @@ test.describe("calendário", () => {
     await expect(page).toHaveURL(/\/calendario$/);
     await expect(page.getByRole("heading", { name: "Calendário da Banda" })).toBeVisible();
     const eventos = page.getByTestId("evento");
-    await expect(eventos).toHaveCount(2);
+    await expect(eventos).toHaveCount(4);
     await expect(eventos.nth(0)).toContainText("Ensaio na Praça");
     await expect(eventos.nth(0)).toContainText("Sexta-feira · 19h");
     await expect(eventos.nth(0)).toContainText("faltam 3 dias");
     await expect(eventos.nth(1)).toContainText("Concerto Natalino");
     await expect(eventos.nth(1)).toContainText("Terça-feira · 19h");
+    await expect(eventos.nth(2)).toContainText("Ultreia de Natal");
+    await expect(eventos.nth(2)).toContainText("Domingo · 7h30");
+    await expect(eventos.nth(2)).toContainText("Praça da Matriz");
+    await expect(eventos.nth(3)).toContainText("Homenagem a Integrantes da Banda");
+    await expect(eventos.nth(3)).toContainText("Quinta-feira · 18h");
+    await expect(eventos.nth(3)).toContainText("Câmara Municipal de Itaguara");
     await expect(page.getByText("Já aconteceram")).toHaveCount(0);
   });
 

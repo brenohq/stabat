@@ -10,6 +10,12 @@ export type Evento = {
 export const AGENDA: Evento[] = [
   { quando: "2026-11-20T19:00", titulo: "Ensaio na Praça" },
   { quando: "2026-12-01T19:00", titulo: "Concerto Natalino" },
+  { quando: "2026-12-06T07:30", titulo: "Ultreia de Natal", local: "Praça da Matriz" },
+  {
+    quando: "2026-12-10T18:00",
+    titulo: "Homenagem a Integrantes da Banda de Música Nossa Senhora das Dores",
+    local: "Câmara Municipal de Itaguara",
+  },
 ];
 
 const FUSO = "America/Sao_Paulo";
