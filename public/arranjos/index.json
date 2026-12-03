@@ -144,6 +144,22 @@
   "nparts": 18
  },
  {
+  "id": "consagracao-a-nossa-senhora",
+  "title": "Consagração a Nossa Senhora",
+  "subtitle": "Canto religioso",
+  "hue": [
+   200,
+   265
+  ],
+  "tempo": 93,
+  "time": "6/8",
+  "measures": 36,
+  "duration": 142.354,
+  "version": "64418bf577",
+  "published": "2026-12-03",
+  "nparts": 18
+ },
+ {
   "id": "de-colores-2-4",
   "title": "De Colores",
   "subtitle": "Tradicional · versão 2/4",
