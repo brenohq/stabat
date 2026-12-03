@@ -22,14 +22,17 @@ export function useSequence() {
     setPlaying(false);
   }, []);
 
-  const play = useCallback(
-    async (notes: SeqNote[], clicks: SeqClick[] = []) => {
+  /** toca o que `start` agendar (piano, sopro…); `played` = as alturas, para os testes */
+  const playWith = useCallback(
+    async (start: () => Promise<Sequence | null> | Sequence | null, played: number[][]) => {
       stop();
       audio(); // liga o som ainda dentro do toque (o iPhone exige), antes de esperar as amostras
       const mine = run.current;
       setPlaying(true);
-      last.current = notes.map((n) => n.midis);
-      const seq = await playSequence(notes, clicks).catch(() => null);
+      last.current = played;
+      const seq = await Promise.resolve()
+        .then(start)
+        .catch(() => null);
       if (run.current !== mine) return seq?.stop();
       if (!seq) return setPlaying(false);
       current.current = seq;
@@ -42,6 +45,15 @@ export function useSequence() {
     [stop],
   );
 
+  const play = useCallback(
+    (notes: SeqNote[], clicks: SeqClick[] = []) =>
+      playWith(
+        () => playSequence(notes, clicks),
+        notes.map((n) => n.midis),
+      ),
+    [playWith],
+  );
+
   useEffect(
     () => () => {
       stop();
@@ -50,7 +62,10 @@ export function useSequence() {
     [stop],
   );
 
-  return useMemo(() => ({ playing, play, stop, last: () => last.current }), [playing, play, stop]);
+  return useMemo(
+    () => ({ playing, play, playWith, stop, last: () => last.current }),
+    [playing, play, playWith, stop],
+  );
 }
 
 export type SequencePlayer = ReturnType<typeof useSequence>;

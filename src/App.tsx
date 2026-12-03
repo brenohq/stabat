@@ -4,6 +4,7 @@ import { QUARTETO } from "./lib/collections";
 import { ArrangementPage } from "./pages/ArrangementPage";
 import { CalendarPage } from "./pages/CalendarPage";
 import { GamesPage } from "./pages/GamesPage";
+import { GroupLessonPage, GroupPage } from "./pages/GroupPage";
 import { HomePage } from "./pages/HomePage";
 import { LessonPage } from "./pages/LessonPage";
 import { NoteGamePage } from "./pages/NoteGamePage";
@@ -15,6 +16,7 @@ import { TunerPage } from "./pages/TunerPage";
 
 /** Endereços: /  ·  /estudos  ·  /estudos/:licao  ·  /calendario  ·  /afinador  ·  /jogos  ·  /jogos/que-nota  ·  /jogos/ritmo  ·  /:arranjo  ·  /:arranjo/:parte  (ex.: /apt/trompete-sib-1)
  *  ·  /:arranjo/:parte/smells (escondida)
+ *  ·  /dinamicas (+ /dinamicas/:licao) (escondida: atividades dos encontros presenciais)
  *  ·  /quarteto (escondida: repertório do quarteto, com as mesmas páginas de arranjo e parte embaixo) */
 export function App() {
   return (
@@ -25,6 +27,9 @@ export function App() {
         <Route path="/estudos/:licaoId" element={<LessonPage />} />
         <Route path="/calendario" element={<CalendarPage />} />
         <Route path="/afinador" element={<TunerPage />} />
+        {/* escondida: só pela URL, nenhum menu leva até aqui (e vercel.json manda os robôs não indexarem) */}
+        <Route path="/dinamicas" element={<GroupPage />} />
+        <Route path="/dinamicas/:licaoId" element={<GroupLessonPage />} />
         <Route path="/jogos" element={<GamesPage />} />
         <Route path="/jogos/que-nota" element={<NoteGamePage />} />
         <Route path="/jogos/ritmo" element={<RhythmGamePage />} />

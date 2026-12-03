@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const URL = "/estudos/percepcao-em-grupo";
+const URL = "/dinamicas/percepcao-em-grupo";
 
 const state = (page: Page): Promise<Record<string, any>> =>
   page.evaluate(() => (window as any).__stabat.ear.state());
@@ -25,10 +25,10 @@ async function open(page: Page, station?: string) {
 }
 
 test.describe("percepção em grupo", () => {
-  test("o cartão dos Estudos abre a lição; as atividades trocam pelo menu e pelo rodapé", async ({
+  test("o cartão das Dinâmicas em Grupo abre a lição; as atividades trocam pelo menu e pelo rodapé", async ({
     page,
   }) => {
-    await page.goto("/estudos");
+    await page.goto("/dinamicas");
     await page.getByRole("link", { name: "Percepção em Grupo" }).click();
     await expect(page).toHaveURL(new RegExp(`${URL}$`));
     await expect(page.getByTestId("ear-title")).toContainText("Bordão e batimento");

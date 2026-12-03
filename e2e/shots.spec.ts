@@ -33,25 +33,68 @@ const pages: {
   { name: "estudos-seletor", path: "/estudos", loaded: false, open: "#study-instrument" },
   { name: "licao", path: "/estudos/escalas-maiores?escala=fa-maior", loaded: false, mine: "sax-alto-mib-1" },
   { name: "cromatica", path: "/estudos/escala-cromatica", loaded: false, mine: "clarinete-sib-1" },
-  { name: "percepcao", path: "/estudos/percepcao-em-grupo", loaded: false },
+  { name: "percepcao", path: "/dinamicas/percepcao-em-grupo", loaded: false },
   {
     name: "percepcao-eco",
-    path: "/estudos/percepcao-em-grupo?atividade=eco",
+    path: "/dinamicas/percepcao-em-grupo?atividade=eco",
     loaded: false,
     open: "[data-testid=ear-reveal]",
   },
-  { name: "percepcao-acorde", path: "/estudos/percepcao-em-grupo?atividade=acorde", loaded: false },
+  { name: "percepcao-acorde", path: "/dinamicas/percepcao-em-grupo?atividade=acorde", loaded: false },
   {
     name: "percepcao-intervalos",
-    path: "/estudos/percepcao-em-grupo?atividade=intervalos",
+    path: "/dinamicas/percepcao-em-grupo?atividade=intervalos",
     loaded: false,
     open: "[data-testid=ear-reveal]",
   },
   {
     name: "percepcao-ritmo",
-    path: "/estudos/percepcao-em-grupo?atividade=ritmo",
+    path: "/dinamicas/percepcao-em-grupo?atividade=ritmo",
     loaded: false,
     open: "[data-testid=ear-reveal]",
+  },
+  { name: "dinamicas", path: "/dinamicas", loaded: false },
+  {
+    name: "naipes",
+    path: "/dinamicas/ensaio-de-naipes",
+    loaded: false,
+    store: { "dinamicas.naipe": "trompete" },
+  },
+  {
+    name: "naipes-articulacoes",
+    path: "/dinamicas/ensaio-de-naipes?atividade=articulacoes",
+    loaded: false,
+    store: { "dinamicas.naipe": "trombone" },
+  },
+  {
+    name: "naipes-dois-compassos",
+    path: "/dinamicas/ensaio-de-naipes?atividade=dois-compassos",
+    loaded: false,
+    store: { "dinamicas.naipe": "sax-alto" },
+  },
+  {
+    name: "naipes-glissando",
+    path: "/dinamicas/ensaio-de-naipes?atividade=glissando",
+    loaded: false,
+    store: { "dinamicas.naipe": "trombone" },
+  },
+  {
+    name: "naipes-apogiaturas",
+    path: "/dinamicas/ensaio-de-naipes?atividade=apogiaturas",
+    loaded: false,
+    store: { "dinamicas.naipe": "clarinete" },
+  },
+  {
+    name: "naipes-dinamicas",
+    path: "/dinamicas/ensaio-de-naipes?atividade=dinamicas",
+    loaded: false,
+    store: { "dinamicas.naipe": "tuba" },
+  },
+  {
+    name: "naipes-cromatica",
+    path: "/dinamicas/ensaio-de-naipes?atividade=cromatica",
+    loaded: false,
+    store: { "dinamicas.naipe": "trompete" },
   },
   { name: "quarteto", path: "/quarteto", loaded: false },
   { name: "menu", path: "/jogos/que-nota", loaded: false, open: "[aria-label=Menu]" },
@@ -75,9 +118,9 @@ const ready = (path: string) =>
     ? "evento"
     : path === "/afinador"
       ? "tuner"
-      : path === "/estudos"
+      : path === "/estudos" || path === "/dinamicas"
         ? "lesson-card"
-        : path.startsWith("/estudos/percepcao")
+        : path.startsWith("/dinamicas/")
           ? "ear-title"
           : path.startsWith("/estudos/")
             ? "study-sheet"

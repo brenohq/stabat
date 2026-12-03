@@ -9,7 +9,7 @@ import {
   scaleNotes,
   upAndDown,
 } from "./scales";
-import { LESSONS, lessonById } from "./lessons";
+import { GROUP_LESSONS, LESSONS, lessonById } from "./lessons";
 
 const ids = (tonic: string, mode: "major" | "minor") => scaleNotes(tonic, mode).map((n) => n.id);
 
@@ -87,12 +87,9 @@ describe("escalas", () => {
 
 describe("lições", () => {
   it("maiores e menores, com endereços únicos", () => {
-    expect(LESSONS.map((l) => l.id)).toEqual([
-      "escalas-maiores",
-      "escalas-menores",
-      "escala-cromatica",
-      "percepcao-em-grupo",
-    ]);
+    expect(LESSONS.map((l) => l.id)).toEqual(["escalas-maiores", "escalas-menores", "escala-cromatica"]);
+    expect(GROUP_LESSONS.map((l) => l.id)).toEqual(["percepcao-em-grupo", "ensaio-de-naipes"]);
+    expect(lessonById("percepcao-em-grupo")).toBeUndefined();
     const minor = lessonById("escalas-menores");
     expect(minor?.kind === "scales" && minor.scales.map((s) => s.label)).toEqual([
       "Dó menor",

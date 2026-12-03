@@ -21,11 +21,18 @@ export interface ScaleLesson extends LessonBase {
 export interface ChromaticLesson extends LessonBase {
   kind: "chromatic";
 }
+export type Lesson = ScaleLesson | ChromaticLesson;
+
 /** percepção em grupo: atividades para o encontro presencial (tela do maestro numa TV) */
 export interface EarLesson extends LessonBase {
   kind: "ear";
 }
-export type Lesson = ScaleLesson | ChromaticLesson | EarLesson;
+/** ensaio de naipes: músicos do mesmo instrumento tocando juntos, com o exemplo antes */
+export interface SectionalLesson extends LessonBase {
+  kind: "sectional";
+}
+/** as lições das Dinâmicas em Grupo (/dinamicas, escondida: só pelo endereço) */
+export type GroupLesson = EarLesson | SectionalLesson;
 
 // uma escala por nota natural, na ordem do Dó ao Si
 const TONICS = ["C4", "D4", "E4", "F4", "G4", "A4", "B4"];
@@ -59,6 +66,11 @@ export const LESSONS: Lesson[] = [
     summary:
       "Todas as notas do seu instrumento, de semitom em semitom, na clave de sol, com a digitação de cada uma.",
   },
+];
+
+export const lessonById = (id: string | undefined) => LESSONS.find((l) => l.id === id);
+
+export const GROUP_LESSONS: GroupLesson[] = [
   {
     kind: "ear",
     id: "percepcao-em-grupo",
@@ -66,6 +78,13 @@ export const LESSONS: Lesson[] = [
     summary:
       "Para o encontro presencial: abra numa TV com caixa de som. Um som, e o nome que ele tem em cada instrumento.",
   },
+  {
+    kind: "sectional",
+    id: "ensaio-de-naipes",
+    title: "Ensaio de Naipes",
+    summary:
+      "Músicos do mesmo instrumento tocando juntos: articulações, dinâmicas, arpejos, registros. Um exemplo para ouvir antes de cada exercício.",
+  },
 ];
 
-export const lessonById = (id: string | undefined) => LESSONS.find((l) => l.id === id);
+export const groupLessonById = (id: string | undefined) => GROUP_LESSONS.find((l) => l.id === id);

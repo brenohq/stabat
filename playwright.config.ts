@@ -40,7 +40,7 @@ export default defineConfig({
     {
       name: "fixture",
       testMatch:
-        /(home|arrangement|part|calendar|smells|print|games|rhythm|menu|quarteto|studies|ear)\.spec\.ts/,
+        /(home|arrangement|part|calendar|smells|print|games|rhythm|menu|quarteto|studies|ear|sectional)\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], ...use, baseURL: FIXTURE },
     },
     {
