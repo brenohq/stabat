@@ -39,19 +39,20 @@ test.describe("dinâmicas em grupo", () => {
 test.describe("ensaio de naipes", () => {
   test("a frase sai escrita para o naipe: trocar o tom e o naipe muda as notas", async ({ page }) => {
     await open(page);
-    // Si♭ de concerto: Dó para o trompete
-    expect((await state(page)).written[0]).toBe("C4");
+    // Si♭ de concerto: Dó maior para o trompete (nada de acidente)
     await expect(page.getByTestId("sectional-key")).toContainText("Dó maior escrito, que soa Si♭ maior");
-    await page.getByRole("radio", { name: "Fá" }).click();
-    expect((await state(page)).written[0]).toBe("F4");
+    for (const id of (await state(page)).written) expect(id).toMatch(/^[A-G]\d$/);
+    // Fá de concerto: Sol maior (todo Fá é Fá♯)
+    await page.getByRole("radio", { name: "Sol" }).click();
+    await expect(page.getByTestId("sectional-key")).toContainText("Sol maior escrito, que soa Fá maior");
+    for (const id of (await state(page)).written) expect(id).not.toMatch(/^F\d$/);
     await page.reload();
-    await expect(page.getByRole("radio", { name: "Fá" })).toHaveAttribute("aria-checked", "true");
+    await expect(page.getByRole("radio", { name: "Sol" })).toHaveAttribute("aria-checked", "true");
     // sax alto em Mi♭ concerto: escreve Dó
     await page.locator("#study-instrument").click();
     await page.getByRole("option", { name: "Sax Alto Mib" }).click();
     await expect.poll(async () => (await state(page)).inst).toBe("sax-alto");
-    await expect(page.getByTestId("sectional-key")).toContainText("soa Mi♭ maior");
-    expect((await state(page)).written[0]).toMatch(/^C/);
+    await expect(page.getByTestId("sectional-key")).toContainText("Ré maior escrito, que soa Fá maior");
   });
 
   test("ouvir o exemplo: toca na altura de concerto do naipe e para com espaço", async ({ page }) => {
@@ -61,8 +62,8 @@ test.describe("ensaio de naipes", () => {
     await page.getByTestId("ear-play").click();
     await expect.poll(async () => (await state(page)).playing).toBe(true);
     const s = await state(page);
-    // Dó4 escrito no trompete = Si♭3 (MIDI 58); staccato = uma emissão por nota
-    expect(s.played[0]).toEqual([58]);
+    // o trompete soa um tom abaixo do escrito; staccato = uma emissão por nota
+    expect(s.played[0]).toEqual([s.writtenMidi[0] - 2]);
     expect(s.played).toHaveLength(7);
     await page.keyboard.press("Space");
     await expect.poll(async () => (await state(page)).playing).toBe(false);
@@ -86,16 +87,25 @@ test.describe("ensaio de naipes", () => {
     await expect(staff(page).getByTestId("phrase-dynamic")).toHaveText(["ff"]);
   });
 
-  test("dois compassos: → sorteia outra frase; os nomes das notas podem sumir", async ({ page }) => {
+  test('toda atividade tem "Outro": → e o botão sorteiam outra frase', async ({ page }) => {
+    await open(page);
+    const ids = await page.getByTestId("ear-station").evaluateAll((bs) => bs.map((b) => b.dataset.station!));
+    expect(ids).toHaveLength(11);
+    for (const id of ids) {
+      await page.locator(`[data-testid=ear-station][data-station=${id}]`).click();
+      await expect.poll(async () => (await state(page)).station).toBe(id);
+      const before = JSON.stringify((await state(page)).written);
+      await page.keyboard.press("ArrowRight");
+      await expect.poll(async () => JSON.stringify((await state(page)).written), id).not.toBe(before);
+      const again = JSON.stringify((await state(page)).written);
+      await page.getByTestId("ear-next").click();
+      await expect.poll(async () => JSON.stringify((await state(page)).written), id).not.toBe(again);
+    }
+  });
+
+  test("dois compassos: dois compassos; os nomes das notas podem sumir", async ({ page }) => {
     await open(page, "dois-compassos");
     expect((await state(page)).measures).toBe(2);
-    const before = JSON.stringify((await state(page)).written);
-    let changed = false;
-    for (let i = 0; i < 5 && !changed; i++) {
-      await page.keyboard.press("ArrowRight");
-      changed = JSON.stringify((await state(page)).written) !== before;
-    }
-    expect(changed).toBe(true);
     await expect(staff(page).getByTestId("phrase-name").first()).toBeVisible();
     await page.getByTestId("phrase-names-toggle").click();
     await expect(staff(page).getByTestId("phrase-name")).toHaveCount(0);

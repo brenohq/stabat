@@ -34,8 +34,8 @@ describe("ensaio de naipes", () => {
       for (const key of CONCERT_KEYS)
         for (const s of STATIONS)
           for (const c of choices(s))
-            for (let i = 0; i < (s.random ? 12 : 1); i++) {
-              const p = s.build({ inst, key }, c, seeded(i + 7));
+            for (let i = 0; i < 12; i++) {
+              const p = s.build({ inst, key }, c, seeded(7 + i * 104729));
               const [lo, hi] = rangeOf(inst);
               const where = `${inst.id} ${key} ${s.id} ${JSON.stringify(c)}`;
               for (const n of writtenNotes(p)) {
@@ -53,6 +53,18 @@ describe("ensaio de naipes", () => {
               }
               expect(p.measures, where).toBeLessThanOrEqual(4);
             }
+  });
+
+  it("toda atividade varia: o sorteio dá frases diferentes em toda opção, tom e instrumento", () => {
+    const print = (p: Phrase) => p.events.map((e) => `${e.note?.id}/${e.grace?.id}/${e.dur}`).join(" ");
+    for (const inst of STUDY_INSTRUMENTS)
+      for (const key of CONCERT_KEYS)
+        for (const s of STATIONS.filter((s) => s.usesKey || key === "Bb"))
+          for (const c of choices(s)) {
+            const seen = new Set<string>();
+            for (let i = 0; i < 20; i++) seen.add(print(s.build({ inst, key }, c, seeded(1 + i * 104729))));
+            expect(seen.size, `${inst.id} ${key} ${s.id} ${JSON.stringify(c)}`).toBeGreaterThanOrEqual(3);
+          }
   });
 
   it("a tônica escrita do naipe: Si♭ de concerto é Dó no trompete e Sol no sax alto", () => {
@@ -101,12 +113,11 @@ describe("ensaio de naipes", () => {
     const trumpet = studyInstrumentById("trompete")!;
     const ctx = { inst: trumpet, key: "Bb" as const };
     const art = STATIONS.find((s) => s.id === "articulacoes")!;
-    const legato = perform(art.build(ctx, { articulacao: "legato", ritmo: "seminimas" }, Math.random), {
-      bpm: 60,
-      transpose: trumpet.transpose,
-    });
+    const legatoPhrase = art.build(ctx, { articulacao: "legato", ritmo: "seminimas" }, Math.random);
+    const legato = perform(legatoPhrase, { bpm: 60, transpose: trumpet.transpose });
     expect(legato).toHaveLength(1);
-    expect(legato[0]!.pitch[0]!.midi).toBe(58); // Dó4 escrito = Si♭3 de concerto
+    // a altura de concerto: a nota escrita do trompete um tom abaixo
+    expect(legato[0]!.pitch[0]!.midi).toBe(legatoPhrase.events[0]!.note!.midi - 2);
     const stacc = perform(art.build(ctx, { articulacao: "staccato", ritmo: "seminimas" }, Math.random), {
       bpm: 60,
       transpose: trumpet.transpose,

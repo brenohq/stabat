@@ -1,7 +1,8 @@
 /**
  * Ensaio de naipes: músicos do mesmo instrumento tocando juntos. Cada atividade monta uma frase curta
  * escrita para o naipe (na tonalidade escolhida, dentro da extensão confortável do instrumento), que a
- * caixa toca como exemplo antes de o naipe tocar. Puro: o sorteio (random) vem de fora.
+ * caixa toca como exemplo antes de o naipe tocar. Toda atividade sorteia variações dentro do que ela
+ * pratica ("Outro"). Puro: o sorteio (random) vem de fora.
  */
 import { rangeOf, type StudyInstrument } from "../../fingering/instruments";
 import type { RhythmLevel } from "../../games/rhythm/cells";
@@ -42,8 +43,6 @@ export interface SectionalStation {
   options: StationOption[];
   /** usa a tonalidade escolhida (a cromática não usa) */
   usesKey: boolean;
-  /** sorteia: tem o botão "Outro" */
-  random: boolean;
   build(ctx: SectionalContext, choice: Record<string, string>, random: Random): Phrase;
 }
 
@@ -108,6 +107,38 @@ const closing = (items: Item[], dur: number): Item[] =>
 
 const all = (n: number): Span => [0, n - 1];
 
+/** os graus da escala (−7 a 14) cuja nota fica entre `lo` e `hi` (MIDI escrito) */
+function degreesIn(ctx: SectionalContext, [lo, hi]: [number, number]): number[] {
+  const deg = scale(ctx);
+  const out: number[] = [];
+  for (let d = -7; d <= 14; d++) if (deg(d).midi >= lo && deg(d).midi <= hi) out.push(d);
+  return out;
+}
+
+/** um passeio pelos graus de `pool`: nunca repete a nota de antes e pula no máximo `leap` graus */
+function walk(random: Random, count: number, pool: number[], leap: number, starts = pool): number[] {
+  const first = starts.filter((d) => pool.includes(d));
+  const out = [pick(first.length ? first : pool, random)];
+  while (out.length < count) {
+    const prev = out.at(-1)!;
+    let options: number[] = [];
+    for (let l = leap; !options.length && l <= 14; l++)
+      options = pool.filter((d) => d !== prev && Math.abs(d - prev) <= l);
+    out.push(pick(options, random));
+  }
+  return out;
+}
+
+const CHORD = [0, 2, 4];
+const isChordTone = (d: number, root = 0) => CHORD.includes((((d - root) % 7) + 7) % 7);
+
+/** a nota do acorde da tônica mais perto de `d` (para fechar a frase) */
+const closestChordTone = (d: number, pool: number[]) =>
+  pool.filter((x) => isChordTone(x)).sort((a, b) => Math.abs(a - d) - Math.abs(b - d))[0] ?? d;
+
+/** a terça menor no lugar da maior (mesma letra, meio tom abaixo) */
+const minorThird = (n: WrittenNote) => spellFrom(n, 0, -1) ?? n;
+
 // ---------- as atividades ----------
 
 const RHYTHM_OPTION = (values: [string, string][]): StationOption => ({
@@ -166,6 +197,23 @@ export function chromaticSpell(midi: number, up: boolean): WrittenNote {
   return up ? noteFrom(WHITE[pc - 1]!, 1, octave) : noteFrom(WHITE[pc + 1]!, -1, octave);
 }
 
+/** desenhos de arpejo em graus (0 = tônica, 7 = oitava, −3 = a 5ª de baixo) */
+const ARPEGGIOS_QUARTERS = [
+  [0, 2, 4, 7, 4, 2, 0],
+  [7, 4, 2, 0, 2, 4, 7],
+  [0, 2, 4, 2, 4, 7, 0],
+  [0, 4, 2, 7, 4, 2, 0],
+  [-3, 0, 2, 4, 2, 0, -3],
+  [2, 4, 7, 4, 2, 0, 0],
+];
+const ARPEGGIOS_EIGHTHS = [
+  [0, 2, 4, 7, 4, 2, 0, 2, 4, 7, 4, 2, 0],
+  [7, 4, 2, 0, 2, 4, 7, 4, 2, 0, 2, 4, 7],
+  [0, 2, 4, 2, 4, 7, 4, 7, 4, 2, 4, 2, 0],
+  [0, 4, 2, 4, 7, 4, 2, 7, 4, 2, 4, 2, 0],
+  [-3, 0, 2, 4, 2, 0, -3, 0, 2, 4, 2, 0, -3],
+];
+
 export const STATIONS: SectionalStation[] = [
   {
     id: "notas-longas",
@@ -178,17 +226,43 @@ export const STATIONS: SectionalStation[] = [
         id: "notas",
         label: "Notas",
         values: [
-          { id: "tonica", label: "Tônica" },
-          { id: "quinta", label: "Tônica e 5ª" },
+          { id: "uma", label: "Uma nota" },
+          { id: "duas", label: "Duas notas" },
           { id: "acorde", label: "Acorde" },
         ],
       },
     ],
     usesKey: true,
-    random: false,
-    build(ctx, choice) {
+    build(ctx, choice, random) {
       const deg = scale(ctx);
-      const ds = choice.notas === "acorde" ? [0, 2, 4, 7] : choice.notas === "quinta" ? [0, 4] : [0, 0];
+      const pool = degreesIn(ctx, comfortOf(ctx.inst));
+      // um acorde da tonalidade (I, IV ou V), com as notas que cabem na região confortável
+      const root = pick([0, 3, 4], random);
+      const tones = pool.filter((d) => isChordTone(d, root));
+      let ds: number[];
+      if (choice.notas === "acorde") {
+        const start = pick(
+          tones.filter((d) => tones.filter((x) => x >= d).length >= 4),
+          random,
+        );
+        ds = tones.filter((d) => d >= start).slice(0, 4);
+        if (random() < 0.5) ds.reverse();
+      } else if (choice.notas === "duas") {
+        const a = pick(tones, random);
+        ds = [
+          a,
+          pick(
+            tones.filter((d) => d !== a && Math.abs(d - a) <= 7),
+            random,
+          ),
+        ];
+      } else {
+        const d = pick(
+          pool.filter((x) => x >= 0 && x <= 7),
+          random,
+        );
+        ds = [d, d];
+      }
       const items = notes(ds.map(deg), 16);
       items[0] = { ...items[0]!, dynamic: "mf" };
       return phrase(items, signatureOf(ctx));
@@ -208,7 +282,6 @@ export const STATIONS: SectionalStation[] = [
       },
     ],
     usesKey: true,
-    random: true,
     build(ctx, choice, random) {
       const level = Number(choice.nivel ?? 1) as RhythmLevel;
       const ex = rhythmExercise(level, random);
@@ -252,15 +325,18 @@ export const STATIONS: SectionalStation[] = [
       ]),
     ],
     usesKey: true,
-    random: false,
-    build(ctx, choice) {
+    build(ctx, choice, random) {
       const deg = scale(ctx);
       const art = ARTICULATIONS[choice.articulacao ?? "legato"] ?? "legato";
       const eighths = choice.ritmo === "colcheias";
-      const ds = eighths ? [0, 1, 2, 3, 4, 3, 2, 1, 0, 2, 4, 2, 0] : [0, 1, 2, 3, 4, 2, 0];
-      const unit = eighths ? 2 : 4;
-      const lastDur = eighths ? 8 : 8;
-      let items = closing(notes(ds.map(deg), unit), lastDur);
+      // uma frase de grau em grau (com saltos de terça), terminando numa nota do acorde
+      const pool = degreesIn(ctx, comfortOf(ctx.inst)).filter((d) => d >= -2 && d <= 9);
+      const ds = walk(random, eighths ? 13 : 7, pool, 2, [0, 2, 4]);
+      ds[ds.length - 1] = closestChordTone(
+        ds.at(-2)!,
+        pool.filter((d) => d !== ds.at(-2)),
+      );
+      let items = closing(notes(ds.map(deg), eighths ? 2 : 4), 8);
       const slurs: Span[] = [];
       if (art === "legato") slurs.push(all(items.length));
       else if (art === "mixed") {
@@ -302,11 +378,17 @@ export const STATIONS: SectionalStation[] = [
       },
     ],
     usesKey: true,
-    random: false,
-    build(ctx, choice) {
+    build(ctx, choice, random) {
       const deg = scale(ctx);
-      const a = deg(0);
-      const b = deg(Number(choice.intervalo ?? 5) - 1);
+      const gap = Number(choice.intervalo ?? 5) - 1;
+      // a nota de baixo sorteada entre as que deixam o salto inteiro na região confortável
+      const pool = degreesIn(ctx, comfortOf(ctx.inst));
+      const from = pick(
+        pool.filter((d) => pool.includes(d + gap)),
+        random,
+      );
+      const a = deg(from);
+      const b = deg(from + gap);
       const pairs =
         choice.direcao === "desce"
           ? [b, a, b, a]
@@ -341,11 +423,14 @@ export const STATIONS: SectionalStation[] = [
       },
     ],
     usesKey: true,
-    random: false,
-    build(ctx, choice) {
+    build(ctx, choice, random) {
       const deg = scale(ctx);
-      // de baixo, a frase começa na 3ª (a nota abaixo da tônica pode não existir no instrumento)
-      const ds = choice.tipo === "cima" || !choice.tipo ? [0, 2, 4, 2, 0] : [2, 4, 7, 4, 2];
+      // as notas principais andam pela região confortável; a pequena também precisa existir no instrumento
+      const [lo, hi] = rangeOf(ctx.inst);
+      const pool = degreesIn(ctx, comfortOf(ctx.inst)).filter(
+        (d) => d >= -2 && d <= 9 && deg(d - 1).midi >= lo && deg(d + 1).midi <= hi,
+      );
+      const ds = walk(random, 5, pool, 2, [0, 2, 4]);
       const graceOf = (d: number): WrittenNote =>
         choice.tipo === "baixo"
           ? deg(d - 1)
@@ -384,11 +469,12 @@ export const STATIONS: SectionalStation[] = [
       },
     ],
     usesKey: true,
-    random: false,
-    build(ctx, choice) {
+    build(ctx, choice, random) {
       const deg = scale(ctx);
       const sig = signatureOf(ctx);
-      const t = deg(0);
+      const pool = degreesIn(ctx, comfortOf(ctx.inst)).filter((d) => d >= -2 && d <= 9);
+      // a nota longa: qualquer nota da escala na região confortável
+      const t = deg(pick(pool, random));
       const d = choice.dinamica ?? "mf";
       if (d === "cresc" || d === "dim") {
         const [from, to]: [Dynamic, Dynamic] = d === "cresc" ? ["p", "f"] : ["f", "p"];
@@ -421,7 +507,8 @@ export const STATIONS: SectionalStation[] = [
           (["p", "mf", "f", "ff"] as Dynamic[]).map((dynamic) => ({ note: t, dur: 8, dynamic })),
           sig,
         );
-      const items = notes([0, 2, 4, 2].map(deg), 8);
+      const ds = walk(random, 4, pool, 2, [0, 2, 4]);
+      const items = notes(ds.map(deg), 8);
       items[0] = { ...items[0]!, dynamic: d as Dynamic };
       return phrase(items, sig);
     },
@@ -447,13 +534,17 @@ export const STATIONS: SectionalStation[] = [
       ]),
     ],
     usesKey: true,
-    random: false,
-    build(ctx, choice) {
+    build(ctx, choice, random) {
       const deg = scale(ctx);
-      const third = choice.acorde === "menor" ? spellFrom(deg(0), 2, 3)! : deg(2);
-      const map = (d: number) => (d === 2 ? third : deg(d));
+      const map = (d: number) =>
+        choice.acorde === "menor" && ((d % 7) + 7) % 7 === 2 ? minorThird(deg(d)) : deg(d);
       const eighths = choice.ritmo === "colcheias";
-      const ds = eighths ? [0, 2, 4, 7, 4, 2, 0, 2, 4, 7, 4, 2, 0] : [0, 2, 4, 7, 4, 2, 0];
+      // desenhos de arpejo (subindo, descendo, em vai e volta, a partir da 5ª de baixo), os que cabem
+      const pool = degreesIn(ctx, rangeOf(ctx.inst));
+      const shapes = (eighths ? ARPEGGIOS_EIGHTHS : ARPEGGIOS_QUARTERS).filter((sh) =>
+        sh.every((d) => pool.includes(d)),
+      );
+      const ds = pick(shapes, random);
       const items = closing(notes(ds.map(map), eighths ? 2 : 4), 8);
       items[0] = { ...items[0]!, dynamic: "mf" };
       return phrase(items, signatureOf(ctx));
@@ -481,7 +572,6 @@ export const STATIONS: SectionalStation[] = [
       ]),
     ],
     usesKey: false,
-    random: true,
     build(ctx, choice, random) {
       const [lo, hi] = comfortOf(ctx.inst);
       const eighths = choice.ritmo === "colcheias";
@@ -520,21 +610,37 @@ export const STATIONS: SectionalStation[] = [
       ]),
     ],
     usesKey: true,
-    random: false,
-    build(ctx, choice) {
+    build(ctx, choice, random) {
       const deg = scale(ctx);
-      let low = deg(0);
-      let high = deg(7);
+      let low: WrittenNote;
+      let high: WrittenNote;
       if (choice.salto === "longe") {
         const [lo, hi] = comfortOf(ctx.inst);
         const [rlo, rhi] = rangeOf(ctx.inst);
-        // as notas do acorde da tônica mais longe, um pouco além da região confortável
-        const chord = scaleBetween(ctx, Math.max(rlo, lo - 3), Math.min(rhi, hi + 2)).filter((n) =>
-          [0, 2, 4].includes((((n.letter - writtenTonic(ctx.inst, ctx.key).letter) % 7) + 7) % 7),
+        // notas do acorde da tônica perto das pontas, um pouco além da região confortável
+        const chord = degreesIn(ctx, [Math.max(rlo, lo - 3), Math.min(rhi, hi + 2)]).filter((d) =>
+          isChordTone(d),
         );
-        low = chord[0] ?? low;
-        high = chord.at(-1) ?? high;
+        const lowD = pick(chord.slice(0, 2), random);
+        low = deg(lowD);
+        high = deg(
+          pick(
+            chord.slice(-2).filter((d) => d - lowD >= 9),
+            random,
+          ) ?? chord.at(-1)!,
+        );
+      } else {
+        // uma oitava a partir de uma nota sorteada (as duas na região confortável)
+        const pool = degreesIn(ctx, comfortOf(ctx.inst));
+        const d = pick(
+          pool.filter((x) => pool.includes(x + 7)),
+          random,
+        );
+        low = deg(d);
+        high = deg(d + 7);
       }
+      // começa embaixo ou em cima
+      if (random() < 0.5) [low, high] = [high, low];
       const quarters = choice.ritmo === "seminimas";
       const seq = quarters ? [low, high, low, high, low, high, low] : [low, high, low, high];
       const items = closing(notes(seq, quarters ? 4 : 8), 8);
@@ -564,15 +670,12 @@ export const STATIONS: SectionalStation[] = [
       },
     ],
     usesKey: true,
-    random: false,
-    build(ctx, choice) {
+    build(ctx, choice, random) {
       const [lo] = comfortOf(ctx.inst);
       const [rlo] = rangeOf(ctx.inst);
       const floor = choice.regiao === "extremo" ? rlo : lo;
-      const three = scaleBetween(ctx, floor, floor + 12)
-        .slice(0, 3)
-        .reverse();
-      return repeated(ctx, three, choice.ritmo);
+      // três das quatro notas mais graves, numa ordem sorteada
+      return repeated(ctx, threeOf(scaleBetween(ctx, floor, floor + 12).slice(0, 4), random), choice.ritmo);
     },
   },
   {
@@ -597,16 +700,23 @@ export const STATIONS: SectionalStation[] = [
       },
     ],
     usesKey: true,
-    random: false,
-    build(ctx, choice) {
+    build(ctx, choice, random) {
       const [, hi] = comfortOf(ctx.inst);
       const [, rhi] = rangeOf(ctx.inst);
       const ceiling = choice.regiao === "extremo" ? Math.min(rhi, hi + 3) : hi;
-      const three = scaleBetween(ctx, ceiling - 12, ceiling).slice(-3);
-      return repeated(ctx, three, choice.ritmo);
+      // três das quatro notas mais agudas, numa ordem sorteada
+      return repeated(ctx, threeOf(scaleBetween(ctx, ceiling - 12, ceiling).slice(-4), random), choice.ritmo);
     },
   },
 ];
+
+/** três notas diferentes de `pool`, embaralhadas */
+function threeOf(pool: WrittenNote[], random: Random): WrittenNote[] {
+  const rest = [...pool];
+  const out: WrittenNote[] = [];
+  while (out.length < 3 && rest.length) out.push(rest.splice(Math.floor(random() * rest.length), 1)[0]!);
+  return out;
+}
 
 /** cada nota um compasso inteiro repetida e, no fim, a primeira longa */
 function repeated(ctx: SectionalContext, ns: WrittenNote[], rhythm = "minimas"): Phrase {

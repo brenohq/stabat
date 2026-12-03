@@ -15,7 +15,7 @@ import { initialStudyInstrument } from "../hooks/useStudyInstrument";
 import { studyInstrumentById, type StudyInstrument } from "../lib/fingering/instruments";
 import type { SectionalLesson } from "../lib/studies/lessons";
 import { CONCERT_KEYS, DEFAULT_KEY, keyName, type ConcertKey } from "../lib/studies/ear/transposition";
-import { beatsOf, perform } from "../lib/studies/sectional/phrase";
+import { beatsOf, perform, type Phrase } from "../lib/studies/sectional/phrase";
 import {
   STATIONS,
   defaultChoice,
@@ -71,6 +71,9 @@ const seeded = (seed: number) => () => {
   seed = (seed * 16807 + 11) % 2147483647;
   return seed / 2147483647;
 };
+/** o que distingue uma frase de outra (alturas e ritmo) */
+const fingerprint = (p: Phrase) =>
+  p.events.map((e) => `${e.note?.id ?? "-"}/${e.grace?.id ?? ""}/${e.dur}`).join(" ");
 const newSeed = () => 1 + Math.floor(Math.random() * 2147483000);
 
 /**
@@ -156,8 +159,11 @@ function SectionalStationView({
     seq.stop();
     captions.clear();
   };
+  /** outra frase da mesma atividade (nunca a mesma da tela) */
   const another = () => {
-    const s = newSeed();
+    const now = fingerprint(phrase);
+    let s = newSeed();
+    for (let i = 0; i < 30 && fingerprint(phraseFor(s)) === now; i++) s = newSeed();
     setSeed(s);
     play(phraseFor(s));
   };
@@ -166,7 +172,7 @@ function SectionalStationView({
 
   useStationKeys({
     play: () => (seq.playing ? stop() : play()),
-    advance: station.random ? another : undefined,
+    advance: another,
   });
   useEffect(() => {
     exposeDebug("sectional", {
@@ -176,6 +182,7 @@ function SectionalStationView({
         inst: inst.id,
         key,
         written: writtenNotes(phrase).map((n) => n.id),
+        writtenMidi: writtenNotes(phrase).map((n) => n.midi),
         measures: phrase.measures,
         playing: seq.playing,
         played: seq.last(),
@@ -222,7 +229,7 @@ function SectionalStationView({
         onPlay={() => play()}
         onStop={stop}
         playLabel="Ouvir o exemplo"
-        onNext={station.random ? another : undefined}
+        onNext={another}
         nextLabel="Outro"
       />
       <Caption text={captions.caption} />
