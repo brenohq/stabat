@@ -30,29 +30,34 @@ const sum = (p: Phrase) => p.events.reduce((a, e) => a + e.dur, 0);
 
 describe("ensaio de naipes", () => {
   it("toda frase, de toda atividade, cabe na extensão de todo instrumento e fecha os compassos", () => {
-    for (const inst of STUDY_INSTRUMENTS)
+    // milhares de frases: junta os problemas e confere uma vez só (um expect por nota estoura o tempo no CI)
+    const problems: string[] = [];
+    for (const inst of STUDY_INSTRUMENTS) {
+      const [lo, hi] = rangeOf(inst);
       for (const key of CONCERT_KEYS)
         for (const s of STATIONS)
           for (const c of choices(s))
             for (let i = 0; i < 12; i++) {
               const p = s.build({ inst, key }, c, seeded(7 + i * 104729));
-              const [lo, hi] = rangeOf(inst);
               const where = `${inst.id} ${key} ${s.id} ${JSON.stringify(c)}`;
               for (const n of writtenNotes(p)) {
-                expect(n.midi, `${where}: ${n.id}`).toBeGreaterThanOrEqual(lo);
-                expect(n.midi, `${where}: ${n.id}`).toBeLessThanOrEqual(hi);
-                expect(fingeringFor(inst.mechanism, n.id), `${where}: digitação de ${n.id}`).toBeTruthy();
+                if (n.midi < lo || n.midi > hi) problems.push(`${where}: ${n.id} fora da extensão`);
+                if (!fingeringFor(inst.mechanism, n.id)) problems.push(`${where}: sem digitação de ${n.id}`);
               }
-              expect(sum(p), where).toBe(p.measures * MEASURE);
+              if (sum(p) !== p.measures * MEASURE)
+                problems.push(`${where}: soma ${sum(p)} ≠ ${p.measures} compassos`);
+              if (p.measures > 4) problems.push(`${where}: ${p.measures} compassos`);
               let pos = 0;
               for (const e of p.events) {
-                expect(e.on, where).toBe(pos);
+                if (e.on !== pos) problems.push(`${where}: evento em ${e.on}, esperado ${pos}`);
                 // nenhuma nota atravessa a barra de compasso
-                expect(Math.floor(e.on / MEASURE), where).toBe(Math.floor((e.on + e.dur - 1) / MEASURE));
+                if (Math.floor(e.on / MEASURE) !== Math.floor((e.on + e.dur - 1) / MEASURE))
+                  problems.push(`${where}: evento em ${e.on} atravessa a barra`);
                 pos += e.dur;
               }
-              expect(p.measures, where).toBeLessThanOrEqual(4);
             }
+    }
+    expect(problems.slice(0, 20)).toEqual([]);
   });
 
   it("toda atividade varia: o sorteio dá frases diferentes em toda opção, tom e instrumento", () => {
