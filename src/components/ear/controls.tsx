@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Button } from "../ui";
+import { Button, SwapLabel } from "../ui";
 import { MetronomeIcon, PauseIcon, PlayIcon } from "../icons";
 import { CONCERT_KEYS, keyName, type ConcertKey } from "../../lib/studies/ear/transposition";
 
@@ -165,18 +165,30 @@ export function ActionBar({
         data-testid="ear-play"
       >
         {playing ? <PauseIcon /> : <PlayIcon />}
-        {playing ? "Parar" : playLabel}
+        <SwapLabel on={playing} onLabel="Parar" offLabel={playLabel} />
       </Button>
       {children}
-      {onReveal && !revealed && (
-        <Button className={big} onClick={onReveal} data-testid="ear-reveal">
-          Revelar
+      {onReveal && onNext ? (
+        // um só botão que vira "Próximo" ao revelar, com a largura do maior rótulo
+        <Button
+          className={big}
+          onClick={revealed ? onNext : onReveal}
+          data-testid={revealed ? "ear-next" : "ear-reveal"}
+        >
+          <SwapLabel on={!!revealed} onLabel={`${nextLabel} →`} offLabel="Revelar" />
         </Button>
-      )}
-      {onNext && (revealed || !onReveal) && (
-        <Button className={big} onClick={onNext} data-testid="ear-next">
-          {nextLabel} →
-        </Button>
+      ) : onReveal ? (
+        !revealed && (
+          <Button className={big} onClick={onReveal} data-testid="ear-reveal">
+            Revelar
+          </Button>
+        )
+      ) : (
+        onNext && (
+          <Button className={big} onClick={onNext} data-testid="ear-next">
+            {nextLabel} →
+          </Button>
+        )
       )}
       <span className="ml-auto hidden text-[13px] text-muted lg:block">
         Teclado: <kbd className="font-semibold">espaço</kbd> {playing ? "para" : "toca"}

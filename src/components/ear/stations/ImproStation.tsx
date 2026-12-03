@@ -1,4 +1,4 @@
-import { Button } from "../../ui";
+import { Button, SwapLabel } from "../../ui";
 import { ActionBar, KeyPicker, TempoControls } from "../controls";
 import { WrittenBoard } from "../WrittenBoard";
 import type { EarContext } from "../types";
@@ -60,7 +60,7 @@ export function ImproStation({ ctx }: { ctx: EarContext }) {
           onClick={() => (seq.playing ? seq.stop() : playScale())}
           data-testid="ear-scale"
         >
-          {seq.playing ? "Parar" : "Ouvir a pentatônica"}
+          <SwapLabel on={seq.playing} onLabel="Parar" offLabel="Ouvir a pentatônica" />
         </Button>
       </ActionBar>
       <ul className="grid gap-1.5 text-[16px] sm:grid-cols-3">

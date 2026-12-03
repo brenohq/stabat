@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Button } from "../../ui";
+import { Button, SwapLabel } from "../../ui";
 import { Field, KeyPicker } from "../controls";
 import { WrittenBoard } from "../WrittenBoard";
 import type { EarContext } from "../types";
@@ -84,10 +84,10 @@ export function DroneStation({ ctx }: { ctx: EarContext }) {
       </div>
       <div className="flex flex-wrap items-center gap-2.5">
         <Button primary className={`${big} min-w-[200px]`} onClick={toggle} data-testid="ear-play">
-          {on ? "Desligar o bordão" : "Ligar o bordão"}
+          <SwapLabel on={on} onLabel="Desligar o bordão" offLabel="Ligar o bordão" />
         </Button>
         <Button className={big} on={beatOn} onClick={demo} data-testid="ear-beating">
-          {beatOn ? "Parar o batimento" : "Ouvir o batimento"}
+          <SwapLabel on={beatOn} onLabel="Parar o batimento" offLabel="Ouvir o batimento" />
         </Button>
         <span className="ml-auto hidden text-[13px] text-muted lg:block">
           Teclado: <kbd className="font-semibold">espaço</kbd> liga e desliga

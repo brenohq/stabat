@@ -1,6 +1,31 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { btnClass } from "./btnClass";
 
+/**
+ * rótulo que troca (Tocar / Parar) sem mudar a largura do botão: os dois ocupam a mesma
+ * célula e só o da vez aparece (e conta para o leitor de tela)
+ */
+export function SwapLabel({
+  on,
+  onLabel,
+  offLabel,
+}: {
+  on: boolean;
+  onLabel: ReactNode;
+  offLabel: ReactNode;
+}) {
+  return (
+    <span className="grid">
+      <span className={`col-start-1 row-start-1 ${on ? "invisible" : ""}`} aria-hidden={on}>
+        {offLabel}
+      </span>
+      <span className={`col-start-1 row-start-1 ${on ? "" : "invisible"}`} aria-hidden={!on}>
+        {onLabel}
+      </span>
+    </span>
+  );
+}
+
 /** botão padrão; "on" = ligado (metrônomo, contagem, trecho) */
 export function Button({
   on,

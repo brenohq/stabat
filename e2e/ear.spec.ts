@@ -85,7 +85,7 @@ test.describe("percepção em grupo", () => {
     await expect.poll(async () => (await state(page)).played.length).toBe(2);
     // a nota fica soando até parar
     await expect.poll(async () => (await state(page)).holding, { timeout: 5000 }).toBe(true);
-    await expect(page.getByTestId("ear-play")).toContainText("Parar");
+    await expect(page.getByTestId("ear-play")).toHaveAccessibleName(/Parar/);
     await page.getByTestId("ear-reveal").click();
     expect((await state(page)).holding).toBe(true);
     const [sib, mib, c] = WRITTEN[pitchClass((await state(page)).concert)]!;
@@ -139,6 +139,20 @@ test.describe("percepção em grupo", () => {
     await expect.poll(async () => (await state(page)).drones).toEqual(["third"]);
   });
 
+  test("tocar, parar e revelar não mexem a largura dos botões", async ({ page }) => {
+    await open(page, "intervalos");
+    const play = page.getByTestId("ear-play");
+    const width = async () => (await play.boundingBox())!.width;
+    const before = await width();
+    const reveal = (await page.getByTestId("ear-reveal").boundingBox())!;
+    await play.click();
+    await expect(play).toHaveAccessibleName(/Parar/);
+    expect(await width()).toBe(before);
+    await page.getByTestId("ear-reveal").click();
+    const next = (await page.getByTestId("ear-next").boundingBox())!;
+    expect([next.x, next.width]).toEqual([reveal.x, reveal.width]);
+  });
+
   test("maior ou menor e intervalos: a resposta revelada confere", async ({ page }) => {
     await open(page, "maior-menor");
     await page.getByTestId("ear-play").click();
@@ -150,7 +164,7 @@ test.describe("percepção em grupo", () => {
 
     await page.locator("[data-testid=ear-station][data-station=intervalos]").click();
     // só a quinta
-    for (const name of ["Segunda maior", "Terça maior", "Quarta justa", "Oitava"])
+    for (const name of ["Terça menor", "Terça maior", "Oitava"])
       await page.getByRole("button", { name, exact: true }).click();
     await page.keyboard.press("ArrowRight");
     const iv = await state(page);

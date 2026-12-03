@@ -149,7 +149,7 @@ export const INTERVALS: Interval[] = [
   { id: "6M", semis: 9, letters: 5, name: "Sexta maior", short: "6ª M", song: "My Bonnie: “My Bon-nie”" },
   { id: "8J", semis: 12, letters: 7, name: "Oitava", short: "8ª", song: "Além do Arco-Íris: “Some-where”" },
 ];
-export const DEFAULT_INTERVALS = ["2M", "3M", "4J", "5J", "8J"];
+export const DEFAULT_INTERVALS = ["3m", "3M", "5J", "8J"];
 
 export const intervalById = (id: string) => INTERVALS.find((i) => i.id === id);
 
