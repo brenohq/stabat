@@ -155,6 +155,13 @@
     "cor": [185, 330]
   },
   {
+    "id": "segura-na-mao-de-deus",
+    "arquivo": "Segura na Mão de Deus - Banda.mscz",
+    "titulo": "Segura na Mão de Deus",
+    "subtitulo": "Canto religioso",
+    "cor": [140, 205]
+  },
+  {
     "id": "selecao-de-roupa-nova",
     "arquivo": "Seleção de Roupa Nova - Banda.mscz",
     "titulo": "Seleção de Roupa Nova",
@@ -176,5 +183,12 @@
     "titulo": "Uma Brasileira",
     "subtitulo": "Os Paralamas do Sucesso",
     "cor": [120, 55]
+  },
+  {
+    "id": "viva-a-mae-de-deus-e-nossa",
+    "arquivo": "Viva a Mãe de Deus e Nossa - Banda.mscz",
+    "titulo": "Viva a Mãe de Deus e Nossa",
+    "subtitulo": "Canto religioso",
+    "cor": [245, 320]
   }
 ]

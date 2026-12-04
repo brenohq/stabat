@@ -352,6 +352,22 @@
   "nparts": 18
  },
  {
+  "id": "segura-na-mao-de-deus",
+  "title": "Segura na Mão de Deus",
+  "subtitle": "Canto religioso",
+  "hue": [
+   140,
+   205
+  ],
+  "tempo": 90,
+  "time": "6/8",
+  "measures": 33,
+  "duration": 131.0,
+  "version": "caf2ca8a50",
+  "published": "2026-12-04",
+  "nparts": 18
+ },
+ {
   "id": "selecao-de-roupa-nova",
   "title": "Seleção de Roupa Nova",
   "subtitle": "Roupa Nova · Medley",
@@ -397,6 +413,22 @@
   "duration": 182.999,
   "version": "3187416d7e",
   "published": "2026-11-20",
+  "nparts": 18
+ },
+ {
+  "id": "viva-a-mae-de-deus-e-nossa",
+  "title": "Viva a Mãe de Deus e Nossa",
+  "subtitle": "Canto religioso",
+  "hue": [
+   245,
+   320
+  ],
+  "tempo": 100,
+  "time": "4/4",
+  "measures": 45,
+  "duration": 194.849,
+  "version": "d459accbf9",
+  "published": "2026-12-04",
   "nparts": 18
  }
 ]
