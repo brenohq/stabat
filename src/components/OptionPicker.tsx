@@ -6,6 +6,8 @@ export interface PickerOption {
   name: string;
   /** segunda linha no botão (ex.: a família) */
   sub?: string;
+  /** nome curto no botão, no celular (com `compactOnMobile`) */
+  short?: string;
   /** desenho da opção, no tamanho pedido */
   icon: (className: string) => ReactNode;
   /** fundo do quadrado no botão (cor cheia) */
@@ -34,6 +36,8 @@ interface Props {
   placeholder?: string;
   /** oferece "Limpar escolha" quando há valor */
   clearable?: boolean;
+  /** no celular, o botão mostra só o nome (o curto, se houver; sem a segunda linha), para caber ao lado de outro campo */
+  compactOnMobile?: boolean;
   className?: string;
 }
 
@@ -53,6 +57,7 @@ export function OptionPicker({
   onChange,
   placeholder = "Escolher",
   clearable,
+  compactOnMobile,
   className = "",
 }: Props) {
   const [open, setOpen] = useState(false);
@@ -152,8 +157,21 @@ export function OptionPicker({
         <span className="min-w-0 flex-1 leading-tight">
           {selected ? (
             <>
-              <span className="block truncate font-semibold">{selected.name}</span>
-              {selected.sub && <span className="block truncate text-xs text-muted">{selected.sub}</span>}
+              {compactOnMobile && selected.short ? (
+                <>
+                  <span className="block truncate font-semibold sm:hidden">{selected.short}</span>
+                  <span className="hidden truncate font-semibold sm:block">{selected.name}</span>
+                </>
+              ) : (
+                <span className="block truncate font-semibold">{selected.name}</span>
+              )}
+              {selected.sub && (
+                <span
+                  className={`${compactOnMobile ? "hidden sm:block" : "block"} truncate text-xs text-muted`}
+                >
+                  {selected.sub}
+                </span>
+              )}
             </>
           ) : (
             <span className="block text-muted">{placeholder}</span>

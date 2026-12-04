@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { PartPicker } from "../components/PartPicker";
+import { SortPicker } from "../components/SortPicker";
 import { TopBar } from "../components/TopBar";
 import { ArrowIcon, PersonIcon, SearchIcon } from "../components/icons";
 import { Card, Spinner } from "../components/ui";
@@ -13,7 +14,8 @@ import { fetchIndex, fetchMeta } from "../lib/data";
 import { fmtTime, matches } from "../lib/format";
 import { isNew } from "../lib/novelty";
 import { shortName } from "../lib/parts";
-import { myPartOf } from "../lib/storage";
+import { sortArrangements, type SortOrder } from "../lib/sorting";
+import { arrangementSort, myPartOf } from "../lib/storage";
 import type { ArrangementMeta, ArrangementSummary, Part } from "../lib/types";
 
 async function loadAll(c: Collection): Promise<{ index: ArrangementSummary[]; metas: ArrangementMeta[] }> {
@@ -120,6 +122,7 @@ export function HomePage() {
   const myPart = myPartOf(col);
   const state = useAsync(() => loadAll(col), [col.id]);
   const [query, setQuery] = useState("");
+  const [order, setOrder] = useState<SortOrder>(() => arrangementSort.get());
   const [mineId, setMineId] = useState(() => myPart.get()?.id ?? "");
 
   // todas as partes de todos os arranjos, na ordem em que aparecem
@@ -195,25 +198,36 @@ export function HomePage() {
         {!empty && (
           <div className="mb-3.5 flex flex-wrap items-center gap-3">
             <h2 className="flex-1 text-xl">Arranjos publicados</h2>
-            <label className="relative block w-full">
-              <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
-              <input
-                id="q"
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar arranjo…"
-                aria-label="Buscar arranjo"
-                autoComplete="off"
-                className="w-full rounded-[10px] border border-line bg-surface py-2 pr-3 pl-9 focus:border-accent focus:outline-2 focus:outline-accent"
+            {/* busca + ordem: juntas, a linha inteira */}
+            <div className="flex w-full gap-2">
+              <label className="relative flex min-w-0 flex-1">
+                <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
+                <input
+                  id="q"
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Buscar arranjo…"
+                  aria-label="Buscar arranjo"
+                  autoComplete="off"
+                  className="w-full rounded-[12px] border border-line bg-surface py-2 pr-3 pl-9 focus:border-accent focus:outline-2 focus:outline-accent"
+                />
+              </label>
+              <SortPicker
+                value={order}
+                onChange={(o) => {
+                  setOrder(o);
+                  arrangementSort.set(o);
+                }}
+                className="w-[150px] flex-none sm:w-[250px]"
               />
-            </label>
+            </div>
           </div>
         )}
         {state.status === "loading" && <Spinner label="Carregando repertório…" />}
         {state.status === "error" && <p className="text-muted">{state.error.message}</p>}
         {state.status === "ok" && !empty && (
-          <Cards index={state.data.index} metas={state.data.metas} query={query} mine={mine} />
+          <Cards index={state.data.index} metas={state.data.metas} query={query} order={order} mine={mine} />
         )}
       </main>
       <p className="mx-auto max-w-[1200px] px-4 pb-10 text-xs text-muted">
@@ -227,16 +241,19 @@ function Cards({
   index,
   metas,
   query,
+  order,
   mine,
 }: {
   index: ArrangementSummary[];
   metas: ArrangementMeta[];
   query: string;
+  order: SortOrder;
   mine: Part | null;
 }) {
-  const shown = index
-    .map((a, i) => ({ a, meta: metas[i]! }))
-    .filter(({ a }) => matches(query, `${a.title} ${a.subtitle}`));
+  const shown = sortArrangements(
+    index.filter((a) => matches(query, `${a.title} ${a.subtitle}`)),
+    order,
+  ).map((a) => ({ a, meta: metas[index.indexOf(a)]! }));
   if (!shown.length) return <p className="py-5 text-muted">Nenhum arranjo encontrado.</p>;
   return (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-4">

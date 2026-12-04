@@ -28,11 +28,40 @@ test.describe("página inicial", () => {
     await expect(page.getByTestId("new-badge")).toHaveCount(0);
   });
 
-  test("busca ocupa a largura toda", async ({ page }) => {
+  test("busca e ordem ocupam a largura toda, a ordem à direita da busca", async ({ page }) => {
     await page.goto("/");
-    const input = await page.getByLabel("Buscar arranjo").boundingBox();
-    const main = await page.locator("main").boundingBox();
-    expect(input!.width).toBeGreaterThan(main!.width - 40);
+    const input = (await page.getByLabel("Buscar arranjo").boundingBox())!;
+    const sort = (await page.locator("#sort").boundingBox())!;
+    const main = (await page.locator("main").boundingBox())!;
+    expect(sort.x).toBeGreaterThan(input.x + input.width - 1);
+    // mesma linha e mesma altura
+    expect(Math.abs(sort.y - input.y)).toBeLessThan(2);
+    expect(Math.abs(sort.height - input.height)).toBeLessThan(2);
+    expect(sort.x + sort.width - input.x).toBeGreaterThan(main.width - 40);
+    expect(input.width).toBeGreaterThan(sort.width);
+  });
+
+  test("ordena por novos primeiro (padrão) ou em ordem alfabética, e lembra a escolha", async ({ page }) => {
+    // "Marcha Grave" passa a ser o mais novo: novos primeiro ≠ ordem alfabética
+    await page.route("**/arranjos/index.json", async (route) => {
+      const index = (await (await route.fetch()).json()) as { id: string; published: string }[];
+      for (const a of index) if (a.id === "outro") a.published = "2026-12-01";
+      await route.fulfill({ json: index });
+    });
+    await page.goto("/");
+    const cards = page.getByTestId("arrangement-card").locator("h3");
+    const sort = page.locator("#sort");
+    await expect(sort).toHaveAttribute("data-value", "newest");
+    await expect(sort).toContainText("Novos primeiro");
+    await expect(cards).toHaveText(["Marcha Grave", "Arranjo de Teste"]);
+    await sort.click();
+    await page.getByRole("option", { name: "Ordem alfabética" }).click();
+    await expect(sort).toContainText("Ordem alfabética");
+    await expect(cards).toHaveText(["Arranjo de Teste", "Marcha Grave"]);
+    expect(await page.evaluate(() => localStorage.getItem("stabat.arrangementSort"))).toBe('"alpha"');
+    await page.reload();
+    await expect(sort).toHaveAttribute("data-value", "alpha");
+    await expect(cards).toHaveText(["Arranjo de Teste", "Marcha Grave"]);
   });
 
   test("'Qual é a sua parte?' pulsa até escolher, e a escolha fica salva", async ({ page }) => {

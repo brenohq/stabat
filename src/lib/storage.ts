@@ -1,6 +1,7 @@
 import type { Collection } from "./collections";
 import type { MyPart } from "./types";
 import { isClef, type Clef } from "./games/notes";
+import { isSortOrder, type SortOrder } from "./sorting";
 
 /** localStorage com tolerância a navegação privada / armazenamento bloqueado. */
 function read<T>(key: string, fallback: T): T {
@@ -107,4 +108,13 @@ export const tunerPrefs = {
     },
     set: (hz: number): void => write("tuner.a4", hz),
   },
+};
+
+/** ordem do repertório na home e no /quarteto (padrão: novos primeiro) */
+export const arrangementSort = {
+  get: (): SortOrder => {
+    const v = read<unknown>("arrangementSort", "newest");
+    return isSortOrder(v) ? v : "newest";
+  },
+  set: (v: SortOrder): void => write("arrangementSort", v),
 };

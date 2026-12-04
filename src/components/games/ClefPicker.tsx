@@ -26,7 +26,7 @@ const GROUPS: PickerGroup[] = [
       sub: c.detail,
       icon: (className: string) => <ClefIcon clef={c.id} className={className} />,
       iconClass: "bg-navy",
-      softClass: "bg-navy/10 text-navy",
+      softClass: "bg-ink/10 text-ink",
     })),
   },
 ];
