@@ -85,6 +85,30 @@ const pages: {
     store: { "dinamicas.naipe": "clarinete" },
   },
   {
+    name: "naipes-harmonicos",
+    path: "/dinamicas/ensaio-de-naipes?atividade=harmonicos",
+    loaded: false,
+    store: { "dinamicas.naipe": "trompete" },
+  },
+  {
+    name: "naipes-sincope",
+    path: "/dinamicas/ensaio-de-naipes?atividade=sincope",
+    loaded: false,
+    store: { "dinamicas.naipe": "sax-alto" },
+  },
+  {
+    name: "naipes-pergunta-resposta",
+    path: "/dinamicas/ensaio-de-naipes?atividade=pergunta-resposta",
+    loaded: false,
+    store: { "dinamicas.naipe": "bombardino" },
+  },
+  {
+    name: "naipes-trinado",
+    path: "/dinamicas/ensaio-de-naipes?atividade=trinado",
+    loaded: false,
+    store: { "dinamicas.naipe": "clarinete" },
+  },
+  {
     name: "naipes-tremolo",
     path: "/dinamicas/ensaio-de-naipes?atividade=tremolo",
     loaded: false,

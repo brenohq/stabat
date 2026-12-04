@@ -7,7 +7,7 @@
 import { rangeOf, type StudyInstrument } from "../../fingering/instruments";
 import type { RhythmLevel } from "../../games/rhythm/cells";
 import { LEVEL_NAMES } from "../../games/rhythm/cells";
-import { noteFrom, type WrittenNote } from "../notes";
+import { noteFrom, parseNote, type WrittenNote } from "../notes";
 import type { KeySignature } from "../scales";
 import { spellFrom, rhythmExercise } from "../ear/exercises";
 import {
@@ -214,6 +214,78 @@ const ARPEGGIOS_EIGHTHS = [
   [-3, 0, 2, 4, 2, 0, -3, 0, 2, 4, 2, 0, -3],
 ];
 
+// ---------- ligaduras de harmônicos ----------
+
+/**
+ * A série harmônica escrita (clave de sol, parciais 2, 3, 4, 5, 6 e 8) de cada combinação de pistões,
+ * da aberta à 1-2-3; no trombone, as posições da vara 1ª a 7ª.
+ */
+export const HARMONIC_SERIES: { valves: string; slide: string; notes: string[] }[] = [
+  { valves: "0", slide: "1ª pos.", notes: ["C4", "G4", "C5", "E5", "G5", "C6"] },
+  { valves: "2", slide: "2ª pos.", notes: ["B3", "F#4", "B4", "D#5", "F#5", "B5"] },
+  { valves: "1", slide: "3ª pos.", notes: ["Bb3", "F4", "Bb4", "D5", "F5", "Bb5"] },
+  { valves: "1-2", slide: "4ª pos.", notes: ["A3", "E4", "A4", "C#5", "E5", "A5"] },
+  { valves: "2-3", slide: "5ª pos.", notes: ["Ab3", "Eb4", "Ab4", "C5", "Eb5", "Ab5"] },
+  { valves: "1-3", slide: "6ª pos.", notes: ["G3", "D4", "G4", "B4", "D5", "G5"] },
+  { valves: "1-2-3", slide: "7ª pos.", notes: ["F#3", "C#4", "F#4", "A#4", "C#5", "F#5"] },
+];
+
+/**
+ * As madeiras: a mesma digitação em dois registros (a nota de baixo e a de cima, em MIDI escrito).
+ * Sax: chave de oitava (Ré4 a Sol4); clarinete: chave de registro, uma 12ª acima (Mi3 a Dó4); flauta
+ * doce: o polegar entreaberto, só onde a digitação de cima é a mesma (Mi, Sol e Lá).
+ */
+export function registerPairs(inst: StudyInstrument): [number, number][] {
+  const [, hi] = rangeOf(inst);
+  const pairs: [number, number][] =
+    inst.mechanism === "clarinet"
+      ? [52, 53, 55, 57, 58, 59, 60].map((m) => [m, m + 19])
+      : inst.mechanism === "recorder"
+        ? [64, 67, 69].map((m) => [m, m + 12])
+        : [62, 63, 64, 65, 66, 67].map((m) => [m, m + 12]);
+  return pairs.filter(([, top]) => top <= Math.min(hi, 81));
+}
+
+const isBrass = (inst: StudyInstrument) => inst.mechanism === "valves" || inst.mechanism === "slide";
+
+// ---------- síncope e contratempo ----------
+
+/** células de meio compasso (semicolcheias; negativo = pausa) */
+const OFFBEAT_CELLS = [
+  [-2, 2, -2, 2],
+  [4, -2, 2],
+  [-2, 2, 4],
+  [-2, 2, 2, 2],
+];
+const SYNCOPE_CELL = [2, 4, 2];
+const PLAIN_CELLS = [[4, 4], [2, 2, 4], [4, 2, 2], [8]];
+/** síncopes de compasso inteiro: semínima-mínima-semínima e colcheia-semínimas-colcheia */
+const LONG_SYNCOPES = [
+  [4, 8, 4],
+  [2, 4, 4, 4, 2],
+];
+
+function syncopeMeasure(kind: string, random: Random): number[] {
+  if (kind === "misturado") kind = pick(["contratempo", "sincope", "sincope-longa"], random);
+  if (kind === "sincope-longa") return pick(LONG_SYNCOPES, random);
+  const main = kind === "sincope" ? SYNCOPE_CELL : pick(OFFBEAT_CELLS, random);
+  const other = pick(
+    [...PLAIN_CELLS, kind === "sincope" ? SYNCOPE_CELL : pick(OFFBEAT_CELLS, random)],
+    random,
+  );
+  return random() < 0.5 ? [...main, ...other] : [...other, ...main];
+}
+
+/** os valores (com pausas) e a melodia de graus por cima: termina numa nota longa na tônica */
+function rhythmMelody(ctx: SectionalContext, durs: number[], level: RhythmLevel, random: Random): Item[] {
+  const deg = scale(ctx);
+  const [lo, hi] = rangeOf(ctx.inst);
+  const sounding = durs.filter((d) => d > 0).length;
+  const degrees = melodyFor(sounding, level, random, (d) => deg(d).midi >= lo && deg(d).midi <= hi);
+  let k = 0;
+  return durs.map((d) => ({ note: d < 0 ? null : deg(degrees[k++]!), dur: Math.abs(d) }));
+}
+
 export const STATIONS: SectionalStation[] = [
   {
     id: "notas-longas",
@@ -269,6 +341,80 @@ export const STATIONS: SectionalStation[] = [
     },
   },
   {
+    id: "harmonicos",
+    title: "Ligaduras de harmônicos",
+    summary: "Notas diferentes com a mesma digitação, ligadas: quem muda a nota é o lábio e o ar.",
+    howTo:
+      "Metais: a digitação (ou a posição da vara) fica escrita em cima de cada compasso e não muda dentro dele; subam e desçam só com o ar e o lábio, sem língua, sem apertar o bocal. Ar mais rápido para subir, a boca aberta (“uô–iê”) ajuda. Madeiras: a mesma ideia com a mesma digitação; muda só a chave de oitava (sax), a chave de registro (clarinete) ou o polegar entreaberto (flauta doce), e a nota de cima tem que sair sem estalo.",
+    options: [
+      {
+        id: "notas",
+        label: "Notas (metais)",
+        values: [
+          { id: "duas", label: "Duas vizinhas" },
+          { id: "tres", label: "Três" },
+        ],
+      },
+      RHYTHM_OPTION([
+        ["seminimas", "Semínimas"],
+        ["colcheias", "Colcheias"],
+      ]),
+    ],
+    usesKey: false,
+    build(ctx, choice, random) {
+      const eighths = choice.ritmo === "colcheias";
+      const unit = eighths ? 2 : 4;
+      const per = 16 / unit;
+      const items: Item[] = [];
+      const slurs: Span[] = [];
+      /** um compasso ligado, repetindo o desenho até encher */
+      const measure = (shape: WrittenNote[], label?: string) => {
+        const start = items.length;
+        for (let i = 0; i < per; i++) items.push({ note: shape[i % shape.length]!, dur: unit });
+        if (label) items[start] = { ...items[start]!, label };
+        slurs.push([start, items.length - 1]);
+      };
+      if (isBrass(ctx.inst)) {
+        const [lo, hi] = comfortOf(ctx.inst);
+        const size = choice.notas === "tres" ? 3 : 2;
+        // três combinações seguidas (descendo de meio em meio tom) e o mesmo parcial em todas
+        const options: [number, number][] = [];
+        for (let c = 0; c + 2 < HARMONIC_SERIES.length; c++)
+          for (let pt = 0; pt + size <= 6; pt++) {
+            const fits = [c, c + 1, c + 2].every((cc) =>
+              HARMONIC_SERIES[cc]!.notes.slice(pt, pt + size).every((id) => {
+                const m = parseNote(id).midi;
+                return m >= lo && m <= hi;
+              }),
+            );
+            if (fits) options.push([c, pt]);
+          }
+        const [c0, pt] = pick(options, random);
+        for (let c = c0; c < c0 + 3; c++) {
+          const h = HARMONIC_SERIES[c]!;
+          const ns = h.notes.slice(pt, pt + size).map(parseNote);
+          const shape =
+            size === 3 ? [ns[0]!, ns[1]!, ns[2]!, ns[1]!] : random() < 0.5 ? ns : [ns[1]!, ns[0]!];
+          measure(shape, ctx.inst.mechanism === "slide" ? h.slide : h.valves);
+        }
+        items.push({ note: parseNote(HARMONIC_SERIES[c0]!.notes[pt]!), dur: 16 });
+      } else {
+        // três notas diferentes, cada uma com a sua de cima (mesma digitação)
+        const pairs = [...registerPairs(ctx.inst)];
+        const chosen: [number, number][] = [];
+        while (chosen.length < 3) chosen.push(pairs.splice(Math.floor(random() * pairs.length), 1)[0]!);
+        for (const [low, high] of chosen) {
+          const a = chromaticSpell(low, true);
+          const b = chromaticSpell(high, true);
+          measure(random() < 0.5 ? [a, b] : [b, a]);
+        }
+        items.push({ note: chromaticSpell(chosen[0]![0], true), dur: 16 });
+      }
+      items[0] = { ...items[0]!, dynamic: "mf" };
+      return phrase(items, { acc: 0, steps: [] }, { slurs });
+    },
+  },
+  {
     id: "dois-compassos",
     title: "Dois compassos juntos",
     summary: "Uma frase de dois compassos, do ritmo mais simples às semicolcheias.",
@@ -298,6 +444,86 @@ export const STATIONS: SectionalStation[] = [
       const items: Item[] = ex.events.map((e) => ({ note: e.rest ? null : deg(degrees[k++]!), dur: e.dur }));
       items[0] = { ...items[0]!, dynamic: "mf" };
       return phrase(items, signatureOf(ctx));
+    },
+  },
+  {
+    id: "sincope",
+    title: "Síncope e contratempo",
+    summary: "Notas fora do tempo: depois da pausa, no “e”, e as que atravessam o tempo.",
+    howTo:
+      "Contem em voz baixa “1 e 2 e 3 e 4 e” antes de tocar e batam o pé só nos números: a nota do contratempo cai quando o pé sobe. Na síncope, a nota longa começa no “e” e passa por cima do tempo seguinte: segurem o valor inteiro, sem cortar no tempo. Ninguém adianta a nota depois da pausa.",
+    options: [
+      {
+        id: "tipo",
+        label: "Ritmo",
+        values: [
+          { id: "contratempo", label: "Contratempo" },
+          { id: "sincope", label: "Síncope (colcheia)" },
+          { id: "sincope-longa", label: "Síncope (semínima)" },
+          { id: "misturado", label: "Misturado" },
+        ],
+      },
+    ],
+    usesKey: true,
+    build(ctx, choice, random) {
+      const kind = choice.tipo ?? "contratempo";
+      const durs = [...syncopeMeasure(kind, random), ...syncopeMeasure(kind, random), 16];
+      const items = rhythmMelody(ctx, durs, 4, random);
+      items[0] = { ...items[0]!, dynamic: "mf" };
+      return phrase(items, signatureOf(ctx));
+    },
+  },
+  {
+    id: "pergunta-resposta",
+    title: "Pergunta e resposta",
+    summary: "Metade do naipe pergunta, a outra metade responde, sem parar o tempo.",
+    howTo:
+      "Dividam o naipe em dois grupos (A e B). O grupo A toca a pergunta, que termina “em aberto”; o B entra no tempo certo com a resposta, que termina na tônica. Ninguém espera o outro respirar: o metrônomo continua. Depois troquem os papéis.",
+    options: [
+      {
+        id: "tamanho",
+        label: "Tamanho",
+        values: [
+          { id: "1", label: "1 compasso cada" },
+          { id: "2", label: "2 compassos cada" },
+        ],
+      },
+      {
+        id: "nivel",
+        label: "Nível",
+        values: ([1, 2, 3, 4] as const).map((l) => ({ id: String(l), label: `${l} · ${LEVEL_NAMES[l]}` })),
+      },
+    ],
+    usesKey: true,
+    build(ctx, choice, random) {
+      const level = Number(choice.nivel ?? 1) as RhythmLevel;
+      const deg = scale(ctx);
+      const [lo, hi] = rangeOf(ctx.inst);
+      const fits = (d: number) => deg(d).midi >= lo && deg(d).midi <= hi;
+      const durs = (ex: ReturnType<typeof rhythmExercise>, from: number, to: number) =>
+        ex.events.filter((e) => e.on >= from && e.on < to).map((e) => (e.rest ? -e.dur : e.dur));
+      const one = choice.tamanho !== "2";
+      const sounds = (ds: number[]) => ds.filter((d) => d > 0).length >= 2;
+      // a pergunta e a resposta precisam de notas (o sorteio pode dar um compasso só de pausas)
+      let qDurs: number[] = [];
+      let aDurs: number[] = [];
+      for (let tries = 0; tries < 30 && !(sounds(qDurs) && sounds(aDurs)); tries++) {
+        const ex = rhythmExercise(level, random);
+        qDurs = one ? durs(ex, 0, 16) : durs(ex, 0, 32);
+        aDurs = one ? durs(ex, 16, 32) : durs(rhythmExercise(level, random), 0, 32);
+      }
+      const question = rhythmMelody(ctx, qDurs, level, random);
+      // a pergunta termina em aberto: na 2ª ou na 5ª da escala
+      const lastQ = question.findLastIndex((it) => it.note);
+      if (lastQ >= 0) question[lastQ] = { ...question[lastQ]!, note: deg(pick([1, 4].filter(fits), random)) };
+      const answer = rhythmMelody(ctx, aDurs, level, random);
+      // a resposta fecha na tônica (mesmo quando tem uma nota só)
+      const lastA = answer.findLastIndex((it) => it.note);
+      if (lastA >= 0 && answer[lastA]!.note!.midi % 12 !== deg(0).midi % 12)
+        answer[lastA] = { ...answer[lastA]!, note: deg(fits(7) && lastA > 0 ? 7 : 0) };
+      question[0] = { ...question[0]!, label: "Grupo A", dynamic: "mf" };
+      answer[0] = { ...answer[0]!, label: "Grupo B" };
+      return phrase([...question, ...answer], signatureOf(ctx));
     },
   },
   {
@@ -443,6 +669,60 @@ export const STATIONS: SectionalStation[] = [
       );
       items[0] = { ...items[0]!, dynamic: "mf" };
       return phrase(items, signatureOf(ctx));
+    },
+  },
+  {
+    id: "trinado",
+    title: "Trinado",
+    summary: "A nota principal revezando bem rápido com a nota de cima, a vizinha da escala.",
+    howTo:
+      "O trinado começa na nota escrita e reveza com a de cima (a próxima da escala) até o fim do valor, num sopro só, sem língua no meio. Primeiro devagar e medido, em semicolcheias ligadas, para os dedos aprenderem o movimento; depois o mais rápido que der, com os dedos leves e perto das chaves (ou pistões). No trombone é o lábio que faz, nas notas agudas. Todos terminam juntos na nota principal.",
+    options: [
+      {
+        id: "comeco",
+        label: "Começo",
+        values: [
+          { id: "medido", label: "Medido, depois trinado" },
+          { id: "trinado", label: "Só o trinado" },
+        ],
+      },
+      RHYTHM_OPTION([
+        ["minimas", "Mínimas"],
+        ["semibreves", "Semibreves"],
+      ]),
+    ],
+    usesKey: true,
+    build(ctx, choice, random) {
+      const deg = scale(ctx);
+      const [, hi] = rangeOf(ctx.inst);
+      // a nota de cima também precisa caber no instrumento
+      const pool = degreesIn(ctx, comfortOf(ctx.inst)).filter(
+        (d) => d >= -2 && d <= 9 && deg(d + 1).midi <= hi,
+      );
+      const long = choice.ritmo === "semibreves" ? 16 : 8;
+      const measured = choice.comeco === "medido";
+      // medido: as semicolcheias e o trinado no mesmo valor; até 3 compassos com a nota final
+      const count = measured ? (long === 16 ? 1 : 2) : long === 16 ? 2 : 3;
+      const ds = walk(random, count, pool, 2, [0, 2, 4]);
+      const end = closestChordTone(
+        ds.at(-1)!,
+        pool.filter((d) => d !== ds.at(-1)),
+      );
+      const items: Item[] = [];
+      const slurs: Span[] = [];
+      for (const d of ds) {
+        if (measured) {
+          // a nota e a de cima em semicolcheias ligadas, e o trinado logo depois
+          const start = items.length;
+          for (let i = 0; i < long; i++) items.push({ note: deg(d + (i % 2)), dur: 1 });
+          slurs.push([start, items.length - 1]);
+        }
+        items.push({ note: deg(d), dur: long, trill: deg(d + 1) });
+      }
+      // a nota final segura o último compasso inteiro
+      items.push({ note: deg(end), dur: measured ? 16 : long });
+      items[0] = { ...items[0]!, dynamic: "mf" };
+      return phrase(items, signatureOf(ctx), { slurs });
     },
   },
   {
@@ -850,6 +1130,6 @@ function repeated(ctx: SectionalContext, ns: WrittenNote[], rhythm = "minimas"):
 export const defaultChoice = (s: SectionalStation): Record<string, string> =>
   Object.fromEntries(s.options.map((o) => [o.id, o.values[0]!.id]));
 
-/** todas as notas escritas da frase (as principais, as apogiaturas e a segunda nota dos tremolos) */
+/** todas as notas escritas da frase (as principais, as apogiaturas, a segunda nota dos tremolos e a de cima dos trinados) */
 export const writtenNotes = (p: Phrase): WrittenNote[] =>
-  p.events.flatMap((e) => [e.grace, e.note, e.tremolo?.alt].filter((n): n is WrittenNote => !!n));
+  p.events.flatMap((e) => [e.grace, e.note, e.tremolo?.alt, e.trill].filter((n): n is WrittenNote => !!n));

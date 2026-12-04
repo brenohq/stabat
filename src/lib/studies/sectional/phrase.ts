@@ -1,7 +1,7 @@
 /**
  * Ensaio de naipes: a frase curta que o naipe lê e toca junto. Notas escritas (clave de sol, como na
  * parte do instrumento), ritmo em semicolcheias (semínima = 4), articulações, dinâmicas, ligaduras,
- * glissandos e apogiaturas. `perform` transforma a frase no exemplo que a caixa toca. Puro.
+ * glissandos, apogiaturas, trinados, tremolos e vibrato. `perform` transforma a frase no exemplo que a caixa toca. Puro.
  */
 import type { Accidental, WrittenNote } from "../notes";
 import type { KeySignature } from "../scales";
@@ -25,8 +25,12 @@ export interface PhraseEvent {
   grace?: WrittenNote;
   /** marca de dinâmica embaixo da nota */
   dynamic?: Dynamic;
+  /** texto em cima da pauta, a partir desta nota (digitação, posição da vara, "Grupo A") */
+  label?: string;
   /** tremolo: traços na haste (1 = colcheias, 2 = semicolcheias, 3 = o mais rápido possível) */
   tremolo?: Tremolo;
+  /** trinado ("tr" e linha ondulada em cima): a nota de cima, que reveza rápido com a principal */
+  trill?: WrittenNote;
   /** vibrato (linha ondulada em cima): ondas por tempo; 0 = livre */
   vibrato?: number;
 }
@@ -178,6 +182,9 @@ export const FREE_VIBRATO = 5.5;
 export const VIBRATO_CENTS = 22;
 
 /** repetições por tempo do tremolo: 1 traço = colcheias, 2 = semicolcheias, 3 = o mais rápido (até ~10 por segundo) */
+/** notas por tempo do trinado: perto de 8 por segundo, sempre no tempo */
+export const trillPerBeat = (bpm: number) => Math.max(4, Math.round((8 * 60) / bpm));
+
 export const tremoloPerBeat = (strokes: 1 | 2 | 3, bpm: number) =>
   strokes === 1 ? 2 : strokes === 2 ? 4 : bpm <= 75 ? 8 : 6;
 
@@ -252,6 +259,13 @@ export function perform(
     const final = group.at(-1)!;
     const start = time(first.on);
     const end = time(final.on) + lengthOf(final, sixteenth);
+    if (group.length === 1 && first.trill) {
+      out.push(
+        trillNote(first, { start, end: time(first.on + first.dur), bpm, transpose, gain: level(first.on) }),
+      );
+      k = last + 1;
+      continue;
+    }
     if (group.length === 1 && first.tremolo) {
       out.push(
         ...tremoloNotes(first, {
@@ -309,6 +323,37 @@ export function perform(
     k = last + 1;
   }
   return out;
+}
+
+/** trinado: um sopro só, começando na nota principal e revezando com a de cima até o fim */
+function trillNote(
+  e: PhraseEvent,
+  {
+    start,
+    end,
+    bpm,
+    transpose,
+    gain,
+  }: { start: number; end: number; bpm: number; transpose: number; gain: number },
+): WindNote {
+  const step = 60 / bpm / trillPerBeat(bpm);
+  const count = Math.max(2, Math.round((end - start) / step));
+  const main = e.note!.midi + transpose;
+  const upper = e.trill!.midi + transpose;
+  // termina na principal (número ímpar de notas)
+  const n = count % 2 ? count : count - 1;
+  return {
+    start,
+    end: end - step * 0.6,
+    attack: 0.03,
+    accent: 0,
+    pitch: Array.from({ length: n }, (_, i) => ({ at: start + i * step, midi: i % 2 ? upper : main })),
+    gain: [
+      { at: start, value: gain },
+      { at: end, value: gain },
+    ],
+    vibrato: null,
+  };
 }
 
 /**

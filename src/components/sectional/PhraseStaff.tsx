@@ -21,7 +21,6 @@ import {
   WHOLE,
   WHOLE_WIDTH,
 } from "../games/bravura";
-import { colorOf } from "../studies/chromaticLayout";
 import type { Accidental } from "../../lib/studies/notes";
 import {
   BEAT,
@@ -36,7 +35,7 @@ import {
 /*
  * A pauta do Ensaio de naipes: clave de sol, armadura, 4/4 e a frase com ritmo, alturas, acidentes,
  * articulações, ligaduras, dinâmicas (letras e "garfos"), glissandos, apogiaturas, tremolos (traços na
- * haste; entre duas notas, barras soltas) e vibrato (linha ondulada, uma onda por pulso). Glifos da
+ * haste; entre duas notas, barras soltas), trinado ("tr" e linha ondulada) e vibrato (linha ondulada, uma onda por pulso). Glifos da
  * Bravura (como no "Bate o ritmo"); hastes, barras, ligaduras e garfos desenhados. As notas ficam
  * espaçadas pelo tempo. Papel claro sempre (cores fixas).
  */
@@ -53,8 +52,7 @@ const LINE = 1.1;
 const LEFT = 2.6 * S;
 const PAD = 1.6 * S;
 const DYN_H = 30;
-const NAMES_H = 24;
-/** lugar em cima da pauta para o vibrato */
+/** lugar em cima da pauta para o vibrato, o trinado e os textos (digitação, grupo) */
 const VIB_H = 22;
 
 /** glifo da Bravura (eixo y para cima); `mirror` vira de cabeça para baixo (bandeirola de haste para baixo) */
@@ -62,6 +60,11 @@ const glyph = (d: string, x: number, y: number, k = K, fill = "currentColor", mi
   <path d={d} fill={fill} transform={`translate(${x} ${y}) scale(${k} ${mirror ? k : -k})`} />
 );
 const accGlyph = (a: Accidental) => (a > 0 ? SHARP : a < 0 ? FLAT : NATURAL);
+
+/** a nota curta divide o tempo com outra nota curta (fica com barra, sem bandeirola) */
+const beamed = (p: Phrase, e: PhraseEvent) =>
+  p.events.filter((x) => x.note && x.dur < BEAT && Math.floor(x.on / BEAT) === Math.floor(e.on / BEAT))
+    .length >= 2;
 
 /** largura de cada semicolcheia: cabe a nota mais apertada (com acidente e apogiatura) */
 function unitOf(p: Phrase, acc: ReturnType<typeof displayAccidentals>): number {
@@ -73,7 +76,9 @@ function unitOf(p: Phrase, acc: ReturnType<typeof displayAccidentals>): number {
       6 +
       (acc.main[i] !== null ? 1.1 * S : 0) +
       (e.grace ? 1.9 * S : 0) +
-      (e.tremolo && !e.tremolo.alt && e.dur <= BEAT ? 1.2 * S : 0);
+      (e.tremolo && !e.tremolo.alt && e.dur <= BEAT ? 1.2 * S : 0) +
+      // colcheia sozinha: a bandeirola não pode encostar no que vem depois
+      (e.dur < BEAT && !beamed(p, e) ? 1.4 * S : 0);
     unit = Math.max(unit, need / Math.min(e.dur, BEAT));
   });
   return unit;
@@ -82,14 +87,11 @@ function unitOf(p: Phrase, acc: ReturnType<typeof displayAccidentals>): number {
 export function PhraseStaff({
   phrase: p,
   perRow,
-  names = true,
   label,
 }: {
   phrase: Phrase;
   /** compassos por linha */
   perRow: number;
-  /** o nome de cada nota embaixo, nas cores do "Que nota é essa?" */
-  names?: boolean;
   label: string;
 }) {
   const acc = displayAccidentals(p);
@@ -110,13 +112,12 @@ export function PhraseStaff({
     .filter((s): s is number => s !== undefined);
   const topStep = Math.max(12, ...steps.map((s) => s + 9));
   const bottomStep = Math.min(-4, ...steps.map((s) => s - 6));
-  const vibH = p.events.some((e) => e.vibrato !== undefined) ? VIB_H : 0;
+  const vibH = p.events.some((e) => e.vibrato !== undefined || e.trill || e.label) ? VIB_H : 0;
   const staffH = (topStep - bottomStep) * HALF;
-  const sysH = vibH + staffH + DYN_H + (names ? NAMES_H : 0) + 8;
+  const sysH = vibH + staffH + DYN_H + 8;
   const height = rows * sysH;
   const yOf = (row: number, step: number) => row * sysH + vibH + 4 + (topStep - step) * HALF;
   const dynY = (row: number) => yOf(row, bottomStep) + 16;
-  const namesY = (row: number) => dynY(row) + DYN_H - 2;
 
   const rowOf = (on: number) => Math.floor(Math.floor(on / MEASURE) / perRow);
   const measureX = (m: number) => {
@@ -209,6 +210,20 @@ export function PhraseStaff({
   // notas e pausas
   p.events.forEach((e, i) => {
     const { row, x, y } = at(i);
+    if (e.label)
+      out.push(
+        <text
+          key={`label${i}`}
+          x={x - HEAD / 2}
+          y={yOf(row, topStep) - VIB_H / 2 + 6}
+          fontSize={14}
+          fontWeight={700}
+          fill={INK}
+          data-testid="phrase-label"
+        >
+          {e.label}
+        </text>,
+      );
     if (!e.note) {
       const d = e.dur >= 16 ? REST_WHOLE : e.dur >= 8 ? REST_HALF : e.dur >= 4 ? REST_QUARTER : REST_8TH;
       out.push(
@@ -327,57 +342,38 @@ export function PhraseStaff({
           })}
         </g>,
       );
-      if (names)
-        out.push(
-          <text
-            key={`altname${i}`}
-            x={x2}
-            y={namesY(row)}
-            textAnchor="middle"
-            fontSize={12.5}
-            fontWeight={700}
-            fill={colorOf(alt.letter)}
-            data-testid="phrase-name"
-          >
-            {alt.name}
-          </text>,
-        );
     }
-    if (e.vibrato !== undefined) {
+    if (e.vibrato !== undefined || e.trill) {
       const x1 = x - hw / 2;
-      const end = Math.min(xOf(e.on) + e.dur * unit, measureX(Math.floor(e.on / MEASURE)) + mw) - 0.8 * S;
+      const end = Math.min(xOf(e.on) + e.dur * unit, measureX(Math.floor(e.on / MEASURE)) + mw) - 1.6 * S;
+      const y = yOf(row, topStep) - VIB_H / 2 + 2;
       out.push(
-        <Vibrato
-          key={`vib${i}`}
-          x1={x1}
-          x2={end}
-          y={yOf(row, topStep) - VIB_H / 2 + 2}
-          waves={e.vibrato ? (e.vibrato * e.dur) / BEAT : Math.round(((end - x1) / S) * 0.9)}
-          free={!e.vibrato}
-        />,
+        e.trill ? (
+          <OrnamentLine
+            key={`tr${i}`}
+            x1={x1}
+            x2={end}
+            y={y}
+            trill
+            testid="phrase-trill"
+            data={e.trill.name}
+          />
+        ) : (
+          <OrnamentLine
+            key={`vib${i}`}
+            x1={x1}
+            x2={end}
+            y={y}
+            waves={e.vibrato ? (e.vibrato * e.dur) / BEAT : undefined}
+            testid="phrase-vibrato"
+            data={e.vibrato ? String((e.vibrato * e.dur) / BEAT) : "livre"}
+          />
+        ),
       );
     }
     if (e.grace)
       out.push(
         <Grace key={`g${i}`} e={e} acc={acc.grace[i] ?? null} x={x - hw / 2} y={(st) => yOf(row, st)} />,
-      );
-    // nota repetida no mesmo compasso: o nome só na primeira
-    const prev = p.events.slice(0, i).findLast((x) => x.note);
-    const repeat = prev?.note?.id === n.id && Math.floor(prev.on / MEASURE) === Math.floor(e.on / MEASURE);
-    if (names && !repeat)
-      out.push(
-        <text
-          key={`name${i}`}
-          x={x}
-          y={namesY(row)}
-          textAnchor="middle"
-          fontSize={12.5}
-          fontWeight={700}
-          fill={colorOf(n.letter)}
-          data-testid="phrase-name"
-        >
-          {n.name}
-        </text>,
       );
     if (e.dynamic)
       out.push(
@@ -665,36 +661,56 @@ function Strokes({ count, x, y }: { count: number; x: number; y: number }) {
   );
 }
 
-/** "vib." e a linha ondulada sobre a nota: no vibrato medido, uma onda por pulso */
-function Vibrato({
+/**
+ * "vib." ou "tr" e a linha ondulada sobre a nota: no vibrato medido, uma onda por pulso; no livre e
+ * no trinado, ondas miúdas
+ */
+function OrnamentLine({
   x1,
   x2,
   y,
   waves,
-  free,
+  trill = false,
+  testid,
+  data,
 }: {
   x1: number;
   x2: number;
   y: number;
-  waves: number;
-  free: boolean;
+  waves?: number;
+  trill?: boolean;
+  testid: string;
+  data: string;
 }) {
-  const label = 2.4 * S;
-  const start = x1 + label;
-  const n = Math.max(1, waves);
+  const start = x1 + (trill ? 1.7 * S : 2.4 * S);
+  const n = Math.max(1, waves ?? Math.round(((x2 - start) / S) * (trill ? 1.3 : 0.9)));
   const w = (x2 - start) / n;
-  const amp = 0.35 * S;
+  const amp = (trill ? 0.25 : 0.35) * S;
   let d = `M${start} ${y}`;
   for (let k = 0; k < n; k++) {
     const a = start + k * w;
     d += ` Q${a + w / 4} ${y - amp * 2} ${a + w / 2} ${y} Q${a + (3 * w) / 4} ${y + amp * 2} ${a + w} ${y}`;
   }
   return (
-    <g data-testid="phrase-vibrato" data-waves={free ? "livre" : n}>
-      <text x={x1} y={y + 4} fontSize={12} fontStyle="italic" fill={INK}>
-        vib.
-      </text>
-      <path d={d} fill="none" stroke={INK} strokeWidth={1.4} />
+    <g data-testid={testid} data-value={data}>
+      {trill ? (
+        <text
+          x={x1}
+          y={y + 5}
+          fontFamily="'Times New Roman', Times, serif"
+          fontStyle="italic"
+          fontWeight={700}
+          fontSize={17}
+          fill={INK}
+        >
+          tr
+        </text>
+      ) : (
+        <text x={x1} y={y + 4} fontSize={12} fontStyle="italic" fill={INK}>
+          vib.
+        </text>
+      )}
+      <path d={d} fill="none" stroke={INK} strokeWidth={trill ? 1.2 : 1.4} />
     </g>
   );
 }

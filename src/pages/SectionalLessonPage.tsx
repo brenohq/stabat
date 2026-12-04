@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { GroupLessonShell } from "../components/group/GroupLessonShell";
 import { useStationParam } from "../hooks/useStationParam";
-import { ActionBar, Field, Segmented, TempoControls, sheet } from "../components/ear/controls";
+import { ActionBar, Segmented, TempoControls, sheet } from "../components/ear/controls";
 import { Caption } from "../components/ear/Caption";
 import { PhraseStaff } from "../components/sectional/PhraseStaff";
 import { StudyInstrumentPicker } from "../components/studies/StudyInstrumentPicker";
-import { Button } from "../components/ui";
 import { countInClicks } from "../audio/sequence";
 import { playWind, timbreOf } from "../audio/wind";
 import { exposeDebug } from "../debug";
@@ -25,7 +24,7 @@ import {
 } from "../lib/studies/sectional/stations";
 import { prefs } from "../lib/storage";
 
-/** o que vale para o ensaio inteiro: o naipe, o tom, o andamento, o metrônomo e os nomes (lembrados) */
+/** o que vale para o ensaio inteiro: o naipe, o tom, o andamento e o metrônomo */
 function useSectionalContext() {
   const [inst, setInst] = useState<StudyInstrument>(
     () => studyInstrumentById(prefs.get<string | null>("dinamicas.naipe", null)) ?? initialStudyInstrument(),
@@ -36,7 +35,6 @@ function useSectionalContext() {
   });
   const [bpm, setBpm] = useState(() => prefs.get<number>("dinamicas.naipes.bpm", 60));
   const [metronome, setMetronome] = useState(true);
-  const [names, setNames] = useState(() => prefs.get<boolean>("dinamicas.naipes.names", true));
   return {
     inst,
     setInst: (id: string) => {
@@ -57,11 +55,6 @@ function useSectionalContext() {
     },
     metronome,
     setMetronome,
-    names,
-    setNames: (v: boolean) => {
-      setNames(v);
-      prefs.set("dinamicas.naipes.names", v);
-    },
   };
 }
 type SectionalContextState = ReturnType<typeof useSectionalContext>;
@@ -218,11 +211,6 @@ function SectionalStationView({
           metronome={ctx.metronome}
           onMetronome={ctx.setMetronome}
         />
-        <Field label="Nomes das notas">
-          <Button on={ctx.names} onClick={() => ctx.setNames(!ctx.names)} data-testid="phrase-names-toggle">
-            {ctx.names ? "Mostrando" : "Escondidos"}
-          </Button>
-        </Field>
       </div>
       <ActionBar
         playing={seq.playing}
@@ -236,10 +224,10 @@ function SectionalStationView({
       <div className={`${sheet} px-3 py-4 sm:px-5`} data-testid="phrase-sheet">
         {/* na TV, a frase inteira numa linha; no celular, um compasso por linha */}
         <div className="mx-auto hidden max-w-[1300px] lg:block">
-          <PhraseStaff phrase={phrase} perRow={phrase.measures} names={ctx.names} label={staffLabel} />
+          <PhraseStaff phrase={phrase} perRow={phrase.measures} label={staffLabel} />
         </div>
         <div className="mx-auto max-w-[520px] lg:hidden">
-          <PhraseStaff phrase={phrase} perRow={1} names={ctx.names} label={staffLabel} />
+          <PhraseStaff phrase={phrase} perRow={1} label={staffLabel} />
         </div>
       </div>
       {station.usesKey && (

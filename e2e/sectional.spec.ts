@@ -85,24 +85,31 @@ test.describe("ensaio de naipes", () => {
     await expect(staff(page).getByTestId("phrase-dynamic")).toHaveText(["p", "f"]);
     await page.getByRole("radio", { name: "ff", exact: true }).click();
     await expect(staff(page).getByTestId("phrase-dynamic")).toHaveText(["ff"]);
+    await page.locator("[data-testid=ear-station][data-station=trinado]").click();
+    // medido: semicolcheias ligadas e o trinado, duas vezes
+    await expect(staff(page).getByTestId("phrase-trill")).toHaveCount(2);
+    await expect(staff(page).getByTestId("phrase-slur")).toHaveCount(2);
+    await page.getByRole("radio", { name: "Só o trinado" }).click();
+    await expect(staff(page).getByTestId("phrase-trill")).toHaveCount(3);
+    await expect(staff(page).getByTestId("phrase-slur")).toHaveCount(0);
     await page.locator("[data-testid=ear-station][data-station=tremolo]").click();
     await expect(staff(page).locator("[data-testid=phrase-tremolo][data-strokes='1']")).toHaveCount(3);
     await page.getByRole("radio", { name: "Entre duas notas" }).click();
     await page.getByRole("radio", { name: "3 traços · rápido" }).click();
     await expect(staff(page).locator("[data-testid=phrase-tremolo][data-strokes='3']")).toHaveCount(2);
     await page.locator("[data-testid=ear-station][data-station=vibrato]").click();
-    await expect(staff(page).locator("[data-testid=phrase-vibrato][data-waves='4']")).toHaveCount(2);
+    await expect(staff(page).locator("[data-testid=phrase-vibrato][data-value='4']")).toHaveCount(2);
     await expect(staff(page).getByTestId("phrase-slur")).toHaveCount(2);
     await page.getByRole("radio", { name: "Livre" }).click();
     await page.getByRole("radio", { name: "Vibrato o tempo todo" }).click();
-    await expect(staff(page).locator("[data-testid=phrase-vibrato][data-waves=livre]")).toHaveCount(2);
+    await expect(staff(page).locator("[data-testid=phrase-vibrato][data-value=livre]")).toHaveCount(2);
     await expect(staff(page).getByTestId("phrase-slur")).toHaveCount(0);
   });
 
   test('toda atividade tem "Outro": → e o botão sorteiam outra frase', async ({ page }) => {
     await open(page);
     const ids = await page.getByTestId("ear-station").evaluateAll((bs) => bs.map((b) => b.dataset.station!));
-    expect(ids).toHaveLength(13);
+    expect(ids).toHaveLength(17);
     for (const id of ids) {
       await page.locator(`[data-testid=ear-station][data-station=${id}]`).click();
       await expect.poll(async () => (await state(page)).station).toBe(id);
@@ -115,11 +122,26 @@ test.describe("ensaio de naipes", () => {
     }
   });
 
-  test("dois compassos: dois compassos; os nomes das notas podem sumir", async ({ page }) => {
+  test("dois compassos: dois compassos, sem os nomes das notas", async ({ page }) => {
     await open(page, "dois-compassos");
     expect((await state(page)).measures).toBe(2);
-    await expect(staff(page).getByTestId("phrase-name").first()).toBeVisible();
-    await page.getByTestId("phrase-names-toggle").click();
-    await expect(staff(page).getByTestId("phrase-name")).toHaveCount(0);
+    await expect(staff(page).locator("[data-testid=phrase-note]").first()).toBeVisible();
+    await expect(page.getByTestId("phrase-names-toggle")).toHaveCount(0);
+    await expect(page.getByText("Nomes das notas")).toHaveCount(0);
+  });
+
+  test("ligaduras de harmônicos: a digitação em cima de cada compasso; grupos A e B na pergunta e resposta", async ({
+    page,
+  }) => {
+    await open(page, "harmonicos", "trombone");
+    await expect(staff(page).getByTestId("phrase-label")).toHaveCount(3);
+    await expect(staff(page).getByTestId("phrase-label").first()).toContainText("pos.");
+    await expect(staff(page).getByTestId("phrase-slur")).toHaveCount(3);
+    await page.locator("[data-testid=ear-station][data-station=pergunta-resposta]").click();
+    await expect(staff(page).getByTestId("phrase-label")).toHaveText(["Grupo A", "Grupo B"]);
+    await page.getByRole("radio", { name: "2 compassos cada" }).click();
+    await expect.poll(async () => (await state(page)).measures).toBe(4);
+    await page.locator("[data-testid=ear-station][data-station=sincope]").click();
+    await expect.poll(async () => (await state(page)).measures).toBe(3);
   });
 });

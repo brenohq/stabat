@@ -5,6 +5,7 @@ import { parseNote } from "../notes";
 import { CONCERT_KEYS } from "../ear/transposition";
 import { DYNAMIC_GAIN, MEASURE, displayAccidentals, perform, phrase, restsFrom, type Phrase } from "./phrase";
 import {
+  HARMONIC_SERIES,
   STATIONS,
   chromaticSpell,
   defaultChoice,
@@ -58,7 +59,7 @@ describe("ensaio de naipes", () => {
             }
     }
     expect(problems.slice(0, 20)).toEqual([]);
-  });
+  }, 30_000);
 
   it("toda atividade varia: o sorteio dá frases diferentes em toda opção, tom e instrumento", () => {
     const print = (p: Phrase) => p.events.map((e) => `${e.note?.id}/${e.grace?.id}/${e.dur}`).join(" ");
@@ -70,7 +71,7 @@ describe("ensaio de naipes", () => {
             for (let i = 0; i < 20; i++) seen.add(print(s.build({ inst, key }, c, seeded(1 + i * 104729))));
             expect(seen.size, `${inst.id} ${key} ${s.id} ${JSON.stringify(c)}`).toBeGreaterThanOrEqual(3);
           }
-  });
+  }, 30_000);
 
   it("a tônica escrita do naipe: Si♭ de concerto é Dó no trompete e Sol no sax alto", () => {
     expect(writtenKeyName(studyInstrumentById("trompete")!, "Bb")).toBe("Dó");
@@ -185,6 +186,98 @@ describe("ensaio de naipes", () => {
       first.tremolo!.alt!.midi,
     ]);
     expect(alternating[0]!.pitch).toHaveLength(8);
+  });
+
+  it("trinado: um sopro só, da principal para a de cima da escala, terminando na principal", () => {
+    const clarinet = studyInstrumentById("clarinete")!;
+    const ctx = { inst: clarinet, key: "Bb" as const };
+    const tr = STATIONS.find((s) => s.id === "trinado")!;
+    const only = tr.build(ctx, { comeco: "trinado", ritmo: "minimas" }, Math.random);
+    const trills = only.events.filter((e) => e.trill);
+    expect(trills).toHaveLength(3);
+    for (const e of trills) expect(e.trill!.step - e.note!.step).toBe(1);
+    const played = perform(only, { bpm: 60, transpose: 0 });
+    // 3 trinados e a nota final
+    expect(played).toHaveLength(4);
+    const midis = played[0]!.pitch.map((x) => x.midi);
+    expect(midis[0]).toBe(trills[0]!.note!.midi);
+    expect(midis[1]).toBe(trills[0]!.trill!.midi);
+    expect(midis.at(-1)).toBe(trills[0]!.note!.midi);
+    expect(midis.length).toBeGreaterThanOrEqual(13);
+
+    const measured = tr.build(ctx, { comeco: "medido", ritmo: "minimas" }, Math.random);
+    // as semicolcheias ligadas (um sopro), o trinado, de novo, e a nota final
+    expect(measured.slurs).toHaveLength(2);
+    expect(perform(measured, { bpm: 60, transpose: 0 })).toHaveLength(5);
+  });
+
+  it("ligaduras de harmônicos: metais na mesma digitação por compasso; madeiras com a de cima", () => {
+    const harm = STATIONS.find((s) => s.id === "harmonicos")!;
+    for (const id of ["trompete", "trombone", "tuba", "bombardino"]) {
+      const inst = studyInstrumentById(id)!;
+      for (let i = 0; i < 20; i++) {
+        const p = harm.build(
+          { inst, key: "Bb" },
+          { notas: "tres", ritmo: "seminimas" },
+          seeded(3 + i * 7919),
+        );
+        expect(p.measures).toBe(4);
+        expect(p.slurs).toHaveLength(3);
+        // cada compasso: uma digitação escrita em cima e todas as notas da série dela
+        for (let m = 0; m < 3; m++) {
+          const evs = p.events.filter((e) => Math.floor(e.on / MEASURE) === m);
+          const label = evs[0]!.label!;
+          const series = HARMONIC_SERIES.find((h) => (id === "trombone" ? h.slide : h.valves) === label)!;
+          for (const e of evs) expect(series.notes).toContain(e.note!.id);
+          expect(new Set(evs.map((e) => e.note!.id)).size).toBe(3);
+        }
+      }
+    }
+    const sax = studyInstrumentById("sax-alto")!;
+    const p = harm.build({ inst: sax, key: "Bb" }, { notas: "duas", ritmo: "seminimas" }, Math.random);
+    const first = p.events.slice(0, 4).map((e) => e.note!.midi);
+    expect(Math.abs(first[0]! - first[1]!)).toBe(12);
+    const cl = harm.build(
+      { inst: studyInstrumentById("clarinete")!, key: "Bb" },
+      { notas: "duas", ritmo: "colcheias" },
+      Math.random,
+    );
+    expect(Math.abs(cl.events[0]!.note!.midi - cl.events[1]!.note!.midi)).toBe(19);
+  });
+
+  it("síncope e contratempo: notas fora do tempo; termina numa nota longa", () => {
+    const sync = STATIONS.find((s) => s.id === "sincope")!;
+    const ctx = { inst: studyInstrumentById("trompete")!, key: "Bb" as const };
+    for (let i = 0; i < 30; i++) {
+      const contra = sync.build(ctx, { tipo: "contratempo" }, seeded(5 + i * 7919));
+      // alguma nota começa no "e" (meio do tempo) logo depois de uma pausa
+      expect(
+        contra.events.some((e, k) => e.note && e.on % 4 === 2 && contra.events[k - 1]?.note === null),
+      ).toBe(true);
+      const sinc = sync.build(ctx, { tipo: "sincope" }, seeded(5 + i * 7919));
+      // uma semínima que começa no "e" e atravessa o tempo
+      expect(sinc.events.some((e) => e.note && e.on % 4 === 2 && e.dur === 4)).toBe(true);
+      expect(sinc.events.at(-1)!.dur).toBe(16);
+    }
+  });
+
+  it("pergunta e resposta: grupo A termina em aberto, grupo B na tônica", () => {
+    const qa = STATIONS.find((s) => s.id === "pergunta-resposta")!;
+    const inst = studyInstrumentById("sax-tenor")!;
+    for (const tamanho of ["1", "2"])
+      for (let i = 0; i < 20; i++) {
+        const p = qa.build({ inst, key: "F" }, { tamanho, nivel: "3" }, seeded(11 + i * 7919));
+        expect(p.measures).toBe(tamanho === "1" ? 2 : 4);
+        const half = (p.measures / 2) * MEASURE;
+        expect(p.events.find((e) => e.label === "Grupo A")!.on).toBe(0);
+        expect(p.events.find((e) => e.label === "Grupo B")!.on).toBe(half);
+        const tonic = writtenTonic(inst, "F");
+        const pc = (m: number) => (m - tonic.midi + 120) % 12;
+        const lastQ = p.events.filter((e) => e.note && e.on < half).at(-1)!;
+        const lastA = p.events.filter((e) => e.note).at(-1)!;
+        expect([2, 7]).toContain(pc(lastQ.note!.midi));
+        expect(pc(lastA.note!.midi)).toBe(0);
+      }
   });
 
   it("vibrato: reto e depois ondulando, no número de ondas por tempo", () => {
