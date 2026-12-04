@@ -113,7 +113,7 @@
       </score-part>
     </part-list>
   <part id="P11">
-    <measure number="0" implicit="yes" width="160.11">
+    <measure number="0" implicit="yes" width="158.34">
       <print>
         <staff-layout number="1">
           <staff-distance>68.37</staff-distance>
@@ -176,7 +176,7 @@
         <stem>up</stem>
         </note>
       </measure>
-    <measure number="1" width="221.59">
+    <measure number="1" width="215.85">
       <barline location="left">
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
@@ -191,7 +191,7 @@
         <type>half</type>
         <stem>down</stem>
         </note>
-      <note default-x="112.93" default-y="-1112.39">
+      <note default-x="110.47" default-y="-1112.39">
         <pitch>
           <step>C</step>
           <octave>5</octave>
@@ -201,7 +201,7 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
-      <note default-x="166.36" default-y="-1107.39">
+      <note default-x="162.26" default-y="-1107.39">
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -212,18 +212,39 @@
         <stem>down</stem>
         </note>
       </measure>
-    <measure number="2" width="216.47">
-      <note default-x="13" default-y="-1102.39">
+    <measure number="2" width="242.73">
+      <note default-x="13.96" default-y="-1102.39">
         <pitch>
           <step>E</step>
           <octave>5</octave>
           </pitch>
-        <duration>4</duration>
+        <duration>2</duration>
         <voice>1</voice>
-        <type>whole</type>
+        <type>half</type>
+        <stem>down</stem>
+        </note>
+      <note default-x="111.23" default-y="-1102.39">
+        <pitch>
+          <step>E</step>
+          <octave>5</octave>
+          </pitch>
+        <duration>1</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        </note>
+      <note default-x="176.08" default-y="-1102.39">
+        <pitch>
+          <step>E</step>
+          <octave>5</octave>
+          </pitch>
+        <duration>1</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>down</stem>
         </note>
       </measure>
-    <measure number="3" width="220.92">
+    <measure number="3" width="214.62">
       <note default-x="13.96" default-y="-1097.39">
         <pitch>
           <step>F</step>
@@ -234,7 +255,7 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
-      <note default-x="65.25" default-y="-1102.39">
+      <note default-x="63.68" default-y="-1102.39">
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -244,7 +265,7 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
-      <note default-x="116.54" default-y="-1107.39">
+      <note default-x="113.39" default-y="-1107.39">
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -254,7 +275,7 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
-      <note default-x="167.83" default-y="-1112.39">
+      <note default-x="163.11" default-y="-1112.39">
         <pitch>
           <step>C</step>
           <octave>5</octave>
@@ -265,7 +286,7 @@
         <stem>down</stem>
         </note>
       </measure>
-    <measure number="4" width="217.78">
+    <measure number="4" width="211.58">
       <note default-x="13.96" default-y="-1107.39">
         <pitch>
           <step>D</step>
@@ -277,7 +298,7 @@
         <dot default-x="31.96" default-y="-1102.39" />
         <stem>down</stem>
         </note>
-      <note default-x="153.82" default-y="-1117.39">
+      <note default-x="149.53" default-y="-1117.39">
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -288,7 +309,7 @@
         <stem>down</stem>
         </note>
       </measure>
-    <measure number="5" width="218.95">
+    <measure number="5" width="212.71">
       <note default-x="13.96" default-y="-1117.39">
         <pitch>
           <step>B</step>
@@ -299,7 +320,7 @@
         <type>half</type>
         <stem>down</stem>
         </note>
-      <note default-x="101.04" default-y="-1117.39">
+      <note default-x="98.37" default-y="-1117.39">
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -309,7 +330,7 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
-      <note default-x="159.1" default-y="-1112.39">
+      <note default-x="154.64" default-y="-1112.39">
         <pitch>
           <step>C</step>
           <octave>5</octave>
@@ -320,7 +341,7 @@
         <stem>down</stem>
         </note>
       </measure>
-    <measure number="6" width="265.35">
+    <measure number="6" width="271.91">
       <print new-page="yes" page-number="2">
         <staff-layout number="1">
           <staff-distance>73.07</staff-distance>
@@ -331,13 +352,22 @@
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>3</duration>
+        <duration>2</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot default-x="98.17" default-y="-1150.27" />
         <stem>down</stem>
         </note>
-      <note default-x="207.12" default-y="-1145.27">
+      <note default-x="161.57" default-y="-1155.27">
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+          </pitch>
+        <duration>1</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>down</stem>
+        </note>
+      <note default-x="215.84" default-y="-1145.27">
         <pitch>
           <step>F</step>
           <octave>5</octave>
@@ -348,7 +378,7 @@
         <stem>down</stem>
         </note>
       </measure>
-    <measure number="7" width="217.76">
+    <measure number="7" width="210.04">
       <note default-x="13.96" default-y="-1150.27">
         <pitch>
           <step>E</step>
@@ -359,7 +389,7 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
-      <note default-x="64.46" default-y="-1155.27">
+      <note default-x="62.53" default-y="-1155.27">
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -369,7 +399,7 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
-      <note default-x="114.96" default-y="-1160.27">
+      <note default-x="111.1" default-y="-1160.27">
         <pitch>
           <step>C</step>
           <octave>5</octave>
@@ -379,7 +409,7 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
-      <note default-x="165.46" default-y="-1165.27">
+      <note default-x="159.67" default-y="-1165.27">
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -390,7 +420,7 @@
         <stem>down</stem>
         </note>
       </measure>
-    <measure number="8" width="214.73">
+    <measure number="8" width="207.13">
       <note default-x="13.96" default-y="-1160.27">
         <pitch>
           <step>C</step>
@@ -412,7 +442,7 @@
           <words relative-x="32.72" relative-y="20">Solo de clarinetes/bombardinos</words>
           </direction-type>
         </direction>
-      <note default-x="151.71" default-y="-1175.27">
+      <note default-x="146.44" default-y="-1175.27">
         <pitch>
           <step>G</step>
           <octave>4</octave>
@@ -423,7 +453,7 @@
         <stem>up</stem>
         </note>
       </measure>
-    <measure number="9" width="215.82">
+    <measure number="9" width="208.17">
       <note default-x="13.96" default-y="-1160.27">
         <pitch>
           <step>C</step>
@@ -434,7 +464,7 @@
         <type>half</type>
         <stem>down</stem>
         </note>
-      <note default-x="99.7" default-y="-1160.27">
+      <note default-x="96.42" default-y="-1160.27">
         <pitch>
           <step>C</step>
           <octave>5</octave>
@@ -444,7 +474,7 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
-      <note default-x="156.86" default-y="-1155.27">
+      <note default-x="151.4" default-y="-1155.27">
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -455,7 +485,7 @@
         <stem>down</stem>
         </note>
       </measure>
-    <measure number="10" width="213.48">
+    <measure number="10" width="237.61">
       <note default-x="13.96" default-y="-1150.27">
         <pitch>
           <step>E</step>
@@ -466,18 +496,28 @@
         <type>half</type>
         <stem>down</stem>
         </note>
-      <note default-x="112.82" default-y="-1150.27">
+      <note default-x="109.04" default-y="-1150.27">
         <pitch>
           <step>E</step>
           <octave>5</octave>
           </pitch>
-        <duration>2</duration>
+        <duration>1</duration>
         <voice>1</voice>
-        <type>half</type>
+        <type>quarter</type>
+        <stem>down</stem>
+        </note>
+      <note default-x="172.43" default-y="-1150.27">
+        <pitch>
+          <step>E</step>
+          <octave>5</octave>
+          </pitch>
+        <duration>1</duration>
+        <voice>1</voice>
+        <type>quarter</type>
         <stem>down</stem>
         </note>
       </measure>
-    <measure number="11" width="217.76">
+    <measure number="11" width="210.04">
       <note default-x="13.96" default-y="-1145.27">
         <pitch>
           <step>F</step>
@@ -488,7 +528,7 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
-      <note default-x="64.46" default-y="-1150.27">
+      <note default-x="62.53" default-y="-1150.27">
         <pitch>
           <step>E</step>
           <octave>5</octave>
@@ -498,7 +538,7 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
-      <note default-x="114.96" default-y="-1155.27">
+      <note default-x="111.1" default-y="-1155.27">
         <pitch>
           <step>D</step>
           <octave>5</octave>
@@ -508,7 +548,7 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
-      <note default-x="165.46" default-y="-1160.27">
+      <note default-x="159.67" default-y="-1160.27">
         <pitch>
           <step>C</step>
           <octave>5</octave>

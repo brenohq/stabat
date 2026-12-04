@@ -112,7 +112,7 @@
       </score-part>
     </part-list>
   <part id="P18">
-    <measure number="0" implicit="yes" width="160.11">
+    <measure number="0" implicit="yes" width="158.34">
       <print>
         <staff-layout number="1">
           <staff-distance>68.37</staff-distance>
@@ -171,7 +171,7 @@
         <type>quarter</type>
         </note>
       </measure>
-    <measure number="1" width="221.59">
+    <measure number="1" width="215.85">
       <barline location="left">
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
@@ -186,7 +186,7 @@
         <type>whole</type>
         </note>
       </measure>
-    <measure number="2" width="216.47">
+    <measure number="2" width="242.73">
       <note default-x="13" default-y="-1906">
         <pitch>
           <step>C</step>
@@ -197,7 +197,7 @@
         <type>whole</type>
         </note>
       </measure>
-    <measure number="3" width="220.92">
+    <measure number="3" width="214.62">
       <note default-x="13" default-y="-1906">
         <pitch>
           <step>C</step>
@@ -208,7 +208,7 @@
         <type>whole</type>
         </note>
       </measure>
-    <measure number="4" width="217.78">
+    <measure number="4" width="211.58">
       <note default-x="13" default-y="-1886">
         <pitch>
           <step>G</step>
@@ -219,7 +219,7 @@
         <type>whole</type>
         </note>
       </measure>
-    <measure number="5" width="218.95">
+    <measure number="5" width="212.71">
       <note default-x="13" default-y="-1886">
         <pitch>
           <step>G</step>
@@ -230,7 +230,7 @@
         <type>whole</type>
         </note>
       </measure>
-    <measure number="6" width="265.35">
+    <measure number="6" width="271.91">
       <print new-page="yes" page-number="2">
         <staff-layout number="1">
           <staff-distance>73.07</staff-distance>
@@ -246,7 +246,7 @@
         <type>whole</type>
         </note>
       </measure>
-    <measure number="7" width="217.76">
+    <measure number="7" width="210.04">
       <note default-x="13" default-y="-1966.73">
         <pitch>
           <step>G</step>
@@ -257,7 +257,7 @@
         <type>whole</type>
         </note>
       </measure>
-    <measure number="8" width="214.73">
+    <measure number="8" width="207.13">
       <note default-x="13" default-y="-1986.73">
         <pitch>
           <step>C</step>
@@ -278,7 +278,7 @@
           </direction-type>
         </direction>
       </measure>
-    <measure number="9" width="215.82">
+    <measure number="9" width="208.17">
       <note default-x="13" default-y="-1986.73">
         <pitch>
           <step>C</step>
@@ -289,7 +289,7 @@
         <type>whole</type>
         </note>
       </measure>
-    <measure number="10" width="213.48">
+    <measure number="10" width="237.61">
       <note default-x="13" default-y="-1986.73">
         <pitch>
           <step>C</step>
@@ -300,7 +300,7 @@
         <type>whole</type>
         </note>
       </measure>
-    <measure number="11" width="217.76">
+    <measure number="11" width="210.04">
       <note default-x="13" default-y="-1986.73">
         <pitch>
           <step>C</step>
