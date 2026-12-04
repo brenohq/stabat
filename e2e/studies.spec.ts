@@ -157,6 +157,8 @@ test.describe("estudos", () => {
     await page.goto("/estudos");
     await page.getByRole("link", { name: "Escala Cromática" }).click();
     await expect(page).toHaveURL(/\/estudos\/escala-cromatica$/);
+    // a URL muda antes da lição aparecer; o catálogo também tem o seletor de instrumento
+    await expect(page.getByRole("heading", { level: 1, name: "Escala Cromática" })).toBeVisible();
     await choose(page, "sax-alto");
     await expect(page.getByTestId("chromatic-range")).toHaveText("32 notas, de Lá♯/Si♭3 a Fá6");
     await expect(page.getByTestId("scale-note")).toHaveCount(32);

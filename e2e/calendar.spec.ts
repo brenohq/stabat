@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { openPlayer } from "./helpers";
 
 test.describe("calendário", () => {
   test("link no topo leva à agenda, em ordem, com dia e hora", async ({ page }) => {
@@ -33,7 +34,8 @@ test.describe("calendário", () => {
   });
 
   test("o menu aparece também na página do arranjo", async ({ page }) => {
-    await page.goto("/teste");
+    // espera o arranjo carregar: o topo da tela "Carregando arranjo…" é trocado e fecharia o menu
+    await openPlayer(page, "/teste");
     await page.getByRole("button", { name: "Menu" }).click();
     await expect(page.getByRole("link", { name: "Calendário da Banda" })).toBeVisible();
   });
