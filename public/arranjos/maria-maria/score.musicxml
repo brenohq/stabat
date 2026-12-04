@@ -10,7 +10,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-29</encoding-date>
+      <encoding-date>2026-12-04</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -1454,6 +1454,14 @@
         </note>
       </measure>
     <measure number="14" width="341.26">
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-2.96" default-y="-42.43" relative-y="-20">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="54.44" />
+        </direction>
       <note default-x="13.46" default-y="-25">
         <pitch>
           <step>A</step>
@@ -9235,6 +9243,14 @@ sem tocar</words></direction-type>
         </note>
       </measure>
     <measure number="14" width="341.26">
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-2.96" default-y="-42.43" relative-y="-20">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="54.44" />
+        </direction>
       <note default-x="13.46" default-y="-233.3">
         <pitch>
           <step>E</step>
@@ -24238,6 +24254,14 @@ sem tocar</words></direction-type>
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
         </barline>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-2.96" default-y="-42.43" relative-y="-20">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="124.44" />
+        </direction>
       <note default-x="32.32" default-y="-734.74">
         <pitch>
           <step>F</step>
@@ -24609,6 +24633,14 @@ sem tocar</words></direction-type>
         </note>
       </measure>
     <measure number="14" width="341.26">
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-3.4" default-y="-40" relative-y="-20">
+            <p />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="54.44" />
+        </direction>
       <note default-x="13.46" default-y="-724.74">
         <pitch>
           <step>A</step>
@@ -29731,6 +29763,14 @@ sem tocar</words></direction-type>
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
         </barline>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-57.16" relative-y="-20">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="124.44" />
+        </direction>
       <note default-x="32.32" default-y="-978.04">
         <pitch>
           <step>C</step>
@@ -40390,6 +40430,14 @@ sem tocar</words></direction-type>
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
         </barline>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-2.96" default-y="-64.38" relative-y="-20">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="124.44" />
+        </direction>
       <note default-x="32.32" default-y="-1419.65">
         <pitch>
           <step>F</step>

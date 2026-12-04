@@ -9,7 +9,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-12-03</encoding-date>
+      <encoding-date>2026-12-04</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -191,6 +191,14 @@
           <chromatic>-9</chromatic>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <direction placement="above" system="only-top">
         <direction-type>
           <rehearsal default-x="-20" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
@@ -319,10 +327,42 @@
         </note>
       </measure>
     <measure number="8" width="413.33">
-      <note default-x="194.66" default-y="-325">
-        <rest measure="yes" />
-        <duration>48</duration>
+      <note default-x="15.92" default-y="-330">
+        <pitch>
+          <step>C</step>
+          <alter>1</alter>
+          <octave>5</octave>
+          </pitch>
+        <duration>36</duration>
         <voice>1</voice>
+        <type>half</type>
+        <dot default-x="32.42" default-y="-330" />
+        <accidental>sharp</accidental>
+        <stem>down</stem>
+        </note>
+      <note default-x="243.06" default-y="-335">
+        <rest />
+        <duration>6</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        </note>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-3.62" default-y="-40" relative-y="-40">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
+        </direction>
+      <note default-x="322.69" default-y="-345">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>6</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
         </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
@@ -338,6 +378,14 @@
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
         </barline>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-2.46" default-y="-40" relative-y="-40">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
+        </direction>
       <direction placement="above" system="only-top">
         <direction-type>
           <rehearsal default-x="-31.82" relative-y="30" justify="center" font-weight="bold" font-size="14">B</rehearsal>
@@ -1753,6 +1801,14 @@
         <voice>1</voice>
         <type>eighth</type>
         </note>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-3.62" default-y="-40" relative-y="-40">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
+        </direction>
       <note default-x="353.25" default-y="-325">
         <pitch>
           <step>D</step>
@@ -2360,6 +2416,14 @@
           <staff-distance>65</staff-distance>
           </staff-layout>
         </print>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
+        </direction>
       <note default-x="80.57" default-y="-355">
         <pitch>
           <step>E</step>

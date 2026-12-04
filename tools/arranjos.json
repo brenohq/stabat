@@ -127,6 +127,13 @@
     "cor": [15, 175]
   },
   {
+    "id": "maezinha-do-ceu",
+    "arquivo": "Mãezinha do Céu - Banda.mscz",
+    "titulo": "Mãezinha do Céu",
+    "subtitulo": "Canto religioso",
+    "cor": [330, 80]
+  },
+  {
     "id": "maria-maria",
     "arquivo": "Maria Maria - Banda.mscz",
     "titulo": "Maria Maria",

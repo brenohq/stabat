@@ -9,7 +9,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-12-03</encoding-date>
+      <encoding-date>2026-12-04</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -208,6 +208,14 @@
             </metronome>
           </direction-type>
         <sound tempo="120" />
+        </direction>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
         </direction>
       <note default-x="100.69" default-y="-40">
         <pitch>
@@ -550,6 +558,14 @@
         <direction-type>
           <rehearsal default-x="-31.82" relative-y="30" justify="center" font-weight="bold" font-size="14">B</rehearsal>
           </direction-type>
+        </direction>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-2.46" default-y="-40" relative-y="-40">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
         </direction>
       <note default-x="101.19" default-y="-15">
         <pitch>
@@ -2583,14 +2599,6 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
-      <direction placement="below">
-        <direction-type>
-          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
-            <mf />
-            </dynamics>
-          </direction-type>
-        <sound dynamics="88.89" />
-        </direction>
       <note default-x="343.99" default-y="5">
         <pitch>
           <step>G</step>

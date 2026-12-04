@@ -9,7 +9,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-12-03</encoding-date>
+      <encoding-date>2026-12-04</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -191,6 +191,14 @@
           <chromatic>-9</chromatic>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <direction placement="above" system="only-top">
         <direction-type>
           <rehearsal default-x="-20" relative-y="30" justify="center" font-weight="bold" font-size="14">A</rehearsal>
@@ -2119,7 +2127,15 @@
           </staff-layout>
         </print>
       <barline location="left"><ending number="2" type="start" default-y="36.56">2.</ending>
-        </barline><direction placement="above" system="only-top">
+        </barline><direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
+      <direction placement="above" system="only-top">
         <direction-type>
           <rehearsal default-x="-37.72" relative-y="30" justify="center" font-weight="bold" font-size="14">C</rehearsal>
           </direction-type>

@@ -155,7 +155,7 @@
   "time": "4/4",
   "measures": 68,
   "duration": 182.998,
-  "version": "f995d922c2",
+  "version": "9aa8a9874b",
   "published": "2026-11-16",
   "nparts": 18
  },
@@ -288,6 +288,22 @@
   "nparts": 18
  },
  {
+  "id": "maezinha-do-ceu",
+  "title": "Mãezinha do Céu",
+  "subtitle": "Canto religioso",
+  "hue": [
+   330,
+   80
+  ],
+  "tempo": 120,
+  "time": "4/4",
+  "measures": 22,
+  "duration": 85.5,
+  "version": "d7adc49ba2",
+  "published": "2026-12-04",
+  "nparts": 18
+ },
+ {
   "id": "maria-maria",
   "title": "Maria Maria",
   "subtitle": "Milton Nascimento",
@@ -299,7 +315,7 @@
   "time": "4/4",
   "measures": 50,
   "duration": 131.0,
-  "version": "4569e4dba5",
+  "version": "97311c4d9d",
   "published": "2026-11-28",
   "nparts": 18
  },

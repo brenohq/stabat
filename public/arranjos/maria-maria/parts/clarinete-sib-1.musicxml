@@ -10,7 +10,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-11-29</encoding-date>
+      <encoding-date>2026-12-04</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -1192,6 +1192,14 @@
         </note>
       </measure>
     <measure number="14" width="341.26">
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-2.96" default-y="-42.43" relative-y="-20">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="54.44" />
+        </direction>
       <note default-x="13.46" default-y="-25">
         <pitch>
           <step>A</step>

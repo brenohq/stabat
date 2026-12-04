@@ -9,7 +9,7 @@
     <rights>Banda de Música Nossa Senhora das Dores</rights>
     <encoding>
       <software>MuseScore Studio 4.7.7</software>
-      <encoding-date>2026-12-03</encoding-date>
+      <encoding-date>2026-12-04</encoding-date>
       <supports element="accidental" type="yes" />
       <supports element="beam" type="yes" />
       <supports element="print" attribute="new-page" type="yes" value="yes" />
@@ -471,6 +471,14 @@
           </direction-type>
         <sound tempo="120" />
         </direction>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="100.69" default-y="-40">
         <pitch>
           <step>E</step>
@@ -812,6 +820,14 @@
         <direction-type>
           <rehearsal default-x="-31.82" relative-y="30" justify="center" font-weight="bold" font-size="14">B</rehearsal>
           </direction-type>
+        </direction>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-2.46" default-y="-40" relative-y="-40">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
         </direction>
       <note default-x="101.19" default-y="-15">
         <pitch>
@@ -2845,14 +2861,6 @@
         <type>quarter</type>
         <stem>down</stem>
         </note>
-      <direction placement="below">
-        <direction-type>
-          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
-            <mf />
-            </dynamics>
-          </direction-type>
-        <sound dynamics="88.89" />
-        </direction>
       <note default-x="343.99" default-y="5">
         <pitch>
           <step>G</step>
@@ -4338,6 +4346,14 @@
           <chromatic>-2</chromatic>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="260.44" default-y="-115">
         <rest measure="yes" />
         <duration>48</duration>
@@ -6181,6 +6197,14 @@
           <staff-distance>65</staff-distance>
           </staff-layout>
         </print>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="81.53" default-y="-140">
         <pitch>
           <step>F</step>
@@ -7163,6 +7187,14 @@
           <chromatic>-9</chromatic>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="100.69" default-y="-230">
         <pitch>
           <step>B</step>
@@ -9069,6 +9101,14 @@
           <staff-distance>65</staff-distance>
           </staff-layout>
         </print>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="81.53" default-y="-225">
         <pitch>
           <step>C</step>
@@ -9872,6 +9912,14 @@
           <chromatic>-9</chromatic>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="260.44" default-y="-325">
         <rest measure="yes" />
         <duration>48</duration>
@@ -9986,10 +10034,42 @@
         </note>
       </measure>
     <measure number="8" width="413.33">
-      <note default-x="194.66" default-y="-325">
-        <rest measure="yes" />
-        <duration>48</duration>
+      <note default-x="15.92" default-y="-330">
+        <pitch>
+          <step>C</step>
+          <alter>1</alter>
+          <octave>5</octave>
+          </pitch>
+        <duration>36</duration>
         <voice>1</voice>
+        <type>half</type>
+        <dot default-x="32.42" default-y="-330" />
+        <accidental>sharp</accidental>
+        <stem>down</stem>
+        </note>
+      <note default-x="243.06" default-y="-335">
+        <rest />
+        <duration>6</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        </note>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-3.62" default-y="-40" relative-y="-40">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
+        </direction>
+      <note default-x="322.69" default-y="-345">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+          </pitch>
+        <duration>6</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <stem>up</stem>
         </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
@@ -10005,6 +10085,14 @@
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
         </barline>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-2.46" default-y="-40" relative-y="-40">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
+        </direction>
       <note default-x="101.19" default-y="-345">
         <pitch>
           <step>G</step>
@@ -11414,6 +11502,14 @@
         <voice>1</voice>
         <type>eighth</type>
         </note>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-3.62" default-y="-40" relative-y="-40">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
+        </direction>
       <note default-x="353.25" default-y="-325">
         <pitch>
           <step>D</step>
@@ -12021,6 +12117,14 @@
           <staff-distance>65</staff-distance>
           </staff-layout>
         </print>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
+        </direction>
       <note default-x="80.57" default-y="-355">
         <pitch>
           <step>E</step>
@@ -13706,6 +13810,14 @@
           <octave-change>-1</octave-change>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="260.44" default-y="-430">
         <rest measure="yes" />
         <duration>48</duration>
@@ -13869,6 +13981,14 @@
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
         </barline>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-2.46" default-y="-40" relative-y="-40">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
+        </direction>
       <note default-x="101.19" default-y="-435">
         <pitch>
           <step>C</step>
@@ -15267,8 +15387,8 @@
         </note>
       <direction placement="below">
         <direction-type>
-          <dynamics default-x="-4.18" default-y="-40" relative-y="-40">
-            <f />
+          <dynamics default-x="-3.62" default-y="-40" relative-y="-40">
+            <ff />
             </dynamics>
           </direction-type>
         <sound dynamics="106.67" />
@@ -17286,6 +17406,14 @@
           <octave-change>-1</octave-change>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="100.69" default-y="-565">
         <pitch>
           <step>E</step>
@@ -18990,6 +19118,14 @@
           <staff-distance>65</staff-distance>
           </staff-layout>
         </print>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="81.53" default-y="-569.93">
         <pitch>
           <step>F</step>
@@ -19728,6 +19864,14 @@
           <chromatic>-2</chromatic>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="260.44" default-y="-640">
         <rest measure="yes" />
         <duration>48</duration>
@@ -21391,6 +21535,14 @@
           <staff-distance>65</staff-distance>
           </staff-layout>
         </print>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="81.53" default-y="-674.93">
         <pitch>
           <step>F</step>
@@ -22313,6 +22465,14 @@
           <chromatic>-2</chromatic>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="260.44" default-y="-745">
         <rest measure="yes" />
         <duration>48</duration>
@@ -24675,6 +24835,14 @@
           <chromatic>-9</chromatic>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="260.44" default-y="-850">
         <rest measure="yes" />
         <duration>48</duration>
@@ -24840,6 +25008,14 @@
         <bar-style>heavy-light</bar-style>
         <repeat direction="forward" />
         </barline>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-2.46" default-y="-40" relative-y="-40">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
+        </direction>
       <note default-x="101.19" default-y="-870">
         <pitch>
           <step>G</step>
@@ -26249,6 +26425,14 @@
         <voice>1</voice>
         <type>eighth</type>
         </note>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-3.62" default-y="-40" relative-y="-40">
+            <ff />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="106.67" />
+        </direction>
       <note default-x="353.25" default-y="-850">
         <pitch>
           <step>D</step>
@@ -28274,6 +28458,14 @@
           <chromatic>-9</chromatic>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="260.44" default-y="-955">
         <rest measure="yes" />
         <duration>48</duration>
@@ -29733,6 +29925,14 @@
           <octave-change>-1</octave-change>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="260.44" default-y="-1060">
         <rest measure="yes" />
         <duration>48</duration>
@@ -31931,6 +32131,14 @@
           <octave-change>-1</octave-change>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="260.44" default-y="-1165">
         <rest measure="yes" />
         <duration>48</duration>
@@ -33381,6 +33589,14 @@
           <octave-change>-1</octave-change>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-4.18" default-y="-40" relative-y="-40">
+            <f />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="100.69" default-y="-1300">
         <pitch>
           <step>E</step>
@@ -35824,6 +36040,14 @@
           <octave-change>-1</octave-change>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="99.73" default-y="-1390">
         <pitch>
           <step>A</step>
@@ -37250,6 +37474,14 @@
           <octave-change>-1</octave-change>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="99.73" default-y="-1510">
         <pitch>
           <step>E</step>
@@ -38852,6 +39084,14 @@
           <octave-change>-1</octave-change>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="99.73" default-y="-1615">
         <pitch>
           <step>E</step>
@@ -39958,6 +40198,14 @@
           <octave-change>-2</octave-change>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="99.73" default-y="-1705">
         <pitch>
           <step>A</step>
@@ -41560,6 +41808,14 @@
           <octave-change>-2</octave-change>
           </transpose>
         </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics default-x="-1.18" default-y="-40" relative-y="-40">
+            <mf />
+            </dynamics>
+          </direction-type>
+        <sound dynamics="88.89" />
+        </direction>
       <note default-x="99.73" default-y="-1810">
         <pitch>
           <step>A</step>
