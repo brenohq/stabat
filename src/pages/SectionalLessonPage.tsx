@@ -175,6 +175,7 @@ function SectionalStationView({
         inst: inst.id,
         key,
         written: writtenNotes(phrase).map((n) => n.id),
+        fingerprint: fingerprint(phrase),
         writtenMidi: writtenNotes(phrase).map((n) => n.midi),
         measures: phrase.measures,
         playing: seq.playing,

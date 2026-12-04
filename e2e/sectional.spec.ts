@@ -113,12 +113,13 @@ test.describe("ensaio de naipes", () => {
     for (const id of ids) {
       await page.locator(`[data-testid=ear-station][data-station=${id}]`).click();
       await expect.poll(async () => (await state(page)).station).toBe(id);
-      const before = JSON.stringify((await state(page)).written);
+      // a mesma sequência de notas com outro ritmo também é outra frase
+      const before = (await state(page)).fingerprint;
       await page.keyboard.press("ArrowRight");
-      await expect.poll(async () => JSON.stringify((await state(page)).written), id).not.toBe(before);
-      const again = JSON.stringify((await state(page)).written);
+      await expect.poll(async () => (await state(page)).fingerprint, id).not.toBe(before);
+      const again = (await state(page)).fingerprint;
       await page.getByTestId("ear-next").click();
-      await expect.poll(async () => JSON.stringify((await state(page)).written), id).not.toBe(again);
+      await expect.poll(async () => (await state(page)).fingerprint, id).not.toBe(again);
     }
   });
 
