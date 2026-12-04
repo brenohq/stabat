@@ -1947,7 +1947,7 @@
         <type>quarter</type>
         </note>
       </measure>
-    <measure number="45" width="493.88">
+    <measure number="45" width="485.7">
       <print new-page="yes" page-number="12">
         <staff-layout number="1">
           <staff-distance>65</staff-distance>
@@ -1964,7 +1964,7 @@
         <dot default-x="95.07" default-y="-140" />
         <stem>up</stem>
         </note>
-      <note default-x="233.63" default-y="-120">
+      <note default-x="230.57" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
@@ -1972,10 +1972,10 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="250.13" default-y="-120" />
+        <dot default-x="247.07" default-y="-120" />
         <stem>down</stem>
         </note>
-      <note default-x="388.7" default-y="-125">
+      <note default-x="382.57" default-y="-125">
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -1986,7 +1986,7 @@
         <stem>down</stem>
         </note>
       </measure>
-    <measure number="46" width="434.48">
+    <measure number="46" width="426.18">
       <note default-x="12" default-y="-145">
         <pitch>
           <step>E</step>
@@ -1997,7 +1997,7 @@
         <type>whole</type>
         </note>
       </measure>
-    <measure number="47" width="434.35">
+    <measure number="47" width="426.03">
       <note default-x="12" default-y="-135">
         <pitch>
           <step>G</step>
@@ -2009,7 +2009,7 @@
         <dot default-x="28.5" default-y="-130" />
         <stem>up</stem>
         </note>
-      <note default-x="169.71" default-y="-130">
+      <note default-x="166.59" default-y="-130">
         <pitch>
           <step>A</step>
           <octave>4</octave>
@@ -2017,10 +2017,10 @@
         <duration>18</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot default-x="186.21" default-y="-130" />
+        <dot default-x="183.09" default-y="-130" />
         <stem>up</stem>
         </note>
-      <note default-x="327.41" default-y="-125">
+      <note default-x="321.17" default-y="-125">
         <pitch>
           <step>B</step>
           <octave>4</octave>
@@ -2031,7 +2031,7 @@
         <stem>down</stem>
         </note>
       </measure>
-    <measure number="48" width="435.48">
+    <measure number="48" width="460.28">
       <note default-x="15.92" default-y="-140">
         <pitch>
           <step>F</step>
@@ -2045,7 +2045,7 @@
         <accidental>sharp</accidental>
         <stem>up</stem>
         </note>
-      <note default-x="316.45" default-y="-125">
+      <note default-x="310.5" default-y="-125">
         <rest />
         <duration>12</duration>
         <voice>1</voice>
@@ -2057,7 +2057,7 @@
         <repeat direction="backward" />
         </barline>
       </measure>
-    <measure number="49" width="373.56">
+    <measure number="49" width="417.4">
       <print new-page="yes" page-number="13">
         <staff-layout number="1">
           <staff-distance>65</staff-distance>
@@ -2090,544 +2090,512 @@
         <accidental>sharp</accidental>
         <stem>up</stem>
         </note>
-      <note default-x="282.94" default-y="-125">
+      <note default-x="313.37" default-y="-125">
         <rest />
         <duration>12</duration>
         <voice>1</voice>
         <type>quarter</type>
         </note>
       </measure>
-    <measure number="50" width="356.16">
-      <note default-x="12.96" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="55.64" default-y="-120">
+    <measure number="50" width="327.59">
+      <note default-x="12.96" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="98.31" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="140.99" default-y="-120">
+      <note default-x="91.17" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="183.66" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="226.34" default-y="-120">
+      <note default-x="169.37" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="269.01" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="311.69" default-y="-120">
+      <note default-x="247.58" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
       </measure>
-    <measure number="51" width="356.22">
-      <note default-x="12" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="54.8" default-y="-120">
+    <measure number="51" width="356.32">
+      <note default-x="12" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="97.61" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="140.41" default-y="-120">
+      <note default-x="90.44" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="183.21" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="226.02" default-y="-120">
+      <note default-x="168.88" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="268.82" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="311.62" default-y="-120">
+      <note default-x="261.7" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
       </measure>
-    <measure number="52" width="356.12">
-      <note default-x="14.96" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="57.38" default-y="-115">
+    <measure number="52" width="340.67">
+      <note default-x="14.96" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="99.8" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="142.22" default-y="-115">
+      <note default-x="92.7" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="184.64" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="227.06" default-y="-115">
+      <note default-x="183.39" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="269.48" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="311.9" default-y="-115">
+      <note default-x="261.13" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
       </measure>
-    <measure number="53" width="356.12">
-      <note default-x="14.96" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="57.38" default-y="-115">
+    <measure number="53" width="356.21">
+      <note default-x="14.96" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="99.8" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="142.22" default-y="-115">
+      <note default-x="92.7" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="184.64" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="227.06" default-y="-115">
+      <note default-x="170.44" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="269.48" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="311.9" default-y="-115">
+      <note default-x="262.42" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
       </measure>
-    <measure number="54" width="497.89">
+    <measure number="54" width="467.95">
       <print new-page="yes" page-number="14">
         <staff-layout number="1">
           <staff-distance>65</staff-distance>
           </staff-layout>
         </print>
-      <note default-x="78.56" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="130.75" default-y="-120">
+      <note default-x="78.56" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="182.94" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="235.13" default-y="-120">
+      <note default-x="175.46" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="287.32" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="339.52" default-y="-120">
+      <note default-x="272.36" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="391.71" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="443.9" default-y="-120">
+      <note default-x="369.25" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
       </measure>
-    <measure number="55" width="433.83">
-      <note default-x="12" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="64.5" default-y="-120">
+    <measure number="55" width="475.17">
+      <note default-x="12" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="117.01" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="169.51" default-y="-120">
+      <note default-x="127.34" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="222.01" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="274.52" default-y="-120">
+      <note default-x="242.68" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="327.02" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="379.52" default-y="-120">
+      <note default-x="358.03" default-y="-120">
         <pitch>
           <step>C</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="-6.56" />
+            </articulations>
+          </notations>
         </note>
       </measure>
-    <measure number="56" width="433.45">
-      <note default-x="14.96" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="67.05" default-y="-115">
+    <measure number="56" width="419.69">
+      <note default-x="14.96" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="119.13" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="171.22" default-y="-115">
+      <note default-x="111.66" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="223.3" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="275.39" default-y="-115">
+      <note default-x="224.48" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="327.48" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="379.56" default-y="-115">
+      <note default-x="321.18" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
       </measure>
-    <measure number="57" width="433.03">
-      <note default-x="14.96" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="66.99" default-y="-115">
+    <measure number="57" width="435.38">
+      <note default-x="14.96" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="119.03" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="171.06" default-y="-115">
+      <note default-x="111.57" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="223.1" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="275.13" default-y="-115">
+      <note default-x="208.17" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
-      <note default-x="327.16" default-y="-125">
-        <rest />
-        <duration>6</duration>
-        <voice>1</voice>
-        <type>eighth</type>
-        </note>
-      <note default-x="379.2" default-y="-115">
+      <note default-x="304.78" default-y="-115">
         <pitch>
           <step>D</step>
           <octave>5</octave>
           </pitch>
-        <duration>6</duration>
+        <duration>12</duration>
         <voice>1</voice>
-        <type>eighth</type>
+        <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <articulations>
+            <staccato default-x="4.93" default-y="3.44" />
+            </articulations>
+          </notations>
         </note>
       <barline location="right"><ending number="2" type="discontinue" />
         </barline></measure>
