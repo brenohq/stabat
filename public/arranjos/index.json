@@ -32,6 +32,22 @@
   "nparts": 18
  },
  {
+  "id": "anima-christi",
+  "title": "Anima Christi",
+  "subtitle": "Canto religioso",
+  "hue": [
+   280,
+   40
+  ],
+  "tempo": 62,
+  "time": "4/4",
+  "measures": 60,
+  "duration": 239.129,
+  "version": "48002ea01b",
+  "published": "2026-12-04",
+  "nparts": 18
+ },
+ {
   "id": "apt",
   "title": "APT.",
   "subtitle": "Rosé & Bruno Mars",

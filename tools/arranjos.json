@@ -15,6 +15,13 @@
     "cor": [95, 25]
   },
   {
+    "id": "anima-christi",
+    "arquivo": "Anima Christi - Banda.mscz",
+    "titulo": "Anima Christi",
+    "subtitulo": "Canto religioso",
+    "cor": [280, 40]
+  },
+  {
     "id": "apt",
     "arquivo": "APT - Banda.mscz",
     "titulo": "APT.",
