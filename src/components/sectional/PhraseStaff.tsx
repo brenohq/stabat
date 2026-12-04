@@ -35,7 +35,8 @@ import {
 
 /*
  * A pauta do Ensaio de naipes: clave de sol, armadura, 4/4 e a frase com ritmo, alturas, acidentes,
- * articulações, ligaduras, dinâmicas (letras e "garfos"), glissandos e apogiaturas. Glifos da
+ * articulações, ligaduras, dinâmicas (letras e "garfos"), glissandos, apogiaturas, tremolos (traços na
+ * haste; entre duas notas, barras soltas) e vibrato (linha ondulada, uma onda por pulso). Glifos da
  * Bravura (como no "Bate o ritmo"); hastes, barras, ligaduras e garfos desenhados. As notas ficam
  * espaçadas pelo tempo. Papel claro sempre (cores fixas).
  */
@@ -53,6 +54,8 @@ const LEFT = 2.6 * S;
 const PAD = 1.6 * S;
 const DYN_H = 30;
 const NAMES_H = 24;
+/** lugar em cima da pauta para o vibrato */
+const VIB_H = 22;
 
 /** glifo da Bravura (eixo y para cima); `mirror` vira de cabeça para baixo (bandeirola de haste para baixo) */
 const glyph = (d: string, x: number, y: number, k = K, fill = "currentColor", mirror = false) => (
@@ -65,7 +68,12 @@ function unitOf(p: Phrase, acc: ReturnType<typeof displayAccidentals>): number {
   let unit = 13;
   p.events.forEach((e, i) => {
     if (!e.note) return;
-    const need = HEAD + 6 + (acc.main[i] !== null ? 1.1 * S : 0) + (e.grace ? 1.9 * S : 0);
+    const need =
+      HEAD +
+      6 +
+      (acc.main[i] !== null ? 1.1 * S : 0) +
+      (e.grace ? 1.9 * S : 0) +
+      (e.tremolo && !e.tremolo.alt && e.dur <= BEAT ? 1.2 * S : 0);
     unit = Math.max(unit, need / Math.min(e.dur, BEAT));
   });
   return unit;
@@ -98,14 +106,15 @@ export function PhraseStaff({
 
   // altura de cada linha: as notas mais altas/baixas com haste e marcas, e as linhas de dinâmica/nomes
   const steps = p.events
-    .flatMap((e) => [e.note?.step, e.grace?.step])
+    .flatMap((e) => [e.note?.step, e.grace?.step, e.tremolo?.alt?.step])
     .filter((s): s is number => s !== undefined);
   const topStep = Math.max(12, ...steps.map((s) => s + 9));
   const bottomStep = Math.min(-4, ...steps.map((s) => s - 6));
+  const vibH = p.events.some((e) => e.vibrato !== undefined) ? VIB_H : 0;
   const staffH = (topStep - bottomStep) * HALF;
-  const sysH = staffH + DYN_H + (names ? NAMES_H : 0) + 8;
+  const sysH = vibH + staffH + DYN_H + (names ? NAMES_H : 0) + 8;
   const height = rows * sysH;
-  const yOf = (row: number, step: number) => row * sysH + 4 + (topStep - step) * HALF;
+  const yOf = (row: number, step: number) => row * sysH + vibH + 4 + (topStep - step) * HALF;
   const dynY = (row: number) => yOf(row, bottomStep) + 16;
   const namesY = (row: number) => dynY(row) + DYN_H - 2;
 
@@ -141,7 +150,9 @@ export function PhraseStaff({
   const avg = (is: number[]) => is.reduce((a, i) => a + p.events[i]!.note!.step, 0) / is.length;
   const stemUp = (i: number) => {
     const g = inGroup.get(i);
-    return (g !== undefined ? avg(beamGroups[g]!) : p.events[i]!.note!.step) < 4;
+    const e = p.events[i]!;
+    const alt = e.tremolo?.alt;
+    return (g !== undefined ? avg(beamGroups[g]!) : alt ? (e.note!.step + alt.step) / 2 : e.note!.step) < 4;
   };
   const stemX = (i: number) => (stemUp(i) ? at(i).x + HEAD / 2 - STEM_W : at(i).x - HEAD / 2);
   /** ponta da haste (sem barra): chega pelo menos à linha do meio */
@@ -208,7 +219,9 @@ export function PhraseStaff({
       return;
     }
     const n = e.note;
-    const whole = e.dur >= 16;
+    const alt = e.tremolo?.alt;
+    // tremolo entre duas notas: cada uma escrita com metade do valor
+    const whole = e.dur >= 16 && !alt;
     const hw = whole ? WHOLE_WIDTH * K : HEAD;
     const ledgers: number[] = [];
     for (let st = -2; st >= n.step; st -= 2) ledgers.push(st);
@@ -238,8 +251,9 @@ export function PhraseStaff({
           />
         ))}
         {a !== null && a !== undefined && glyph(accGlyph(a), x - hw / 2 - 1.05 * S, y)}
-        {glyph(whole ? WHOLE : e.dur >= 8 ? HEAD_HALF : HEAD_BLACK, x - hw / 2, y)}
+        {glyph(whole ? WHOLE : e.dur >= (alt ? 16 : 8) ? HEAD_HALF : HEAD_BLACK, x - hw / 2, y)}
         {!whole &&
+          !alt &&
           (up ? (
             <rect x={sx} y={tip} width={STEM_W} height={y - tip - 0.2 * S} fill="currentColor" />
           ) : (
@@ -251,9 +265,98 @@ export function PhraseStaff({
           (up
             ? glyph(e.dur === 1 ? FLAG_16TH : FLAG_8TH, sx, tip)
             : glyph(e.dur === 1 ? FLAG_16TH : FLAG_8TH, sx, tip, K, "currentColor", true))}
+        {e.tremolo && !alt && (
+          <Strokes
+            count={e.tremolo.strokes}
+            x={sx + STEM_W / 2}
+            y={up ? (y + tip) / 2 - 0.3 * S : (y + tip) / 2 + 0.3 * S}
+          />
+        )}
         {e.art && <ArticulationMark art={e.art} x={x} step={n.step} up={up} y={(st) => yOf(row, st)} />}
       </g>,
     );
+    if (alt) {
+      const x2 = xOf(e.on + e.dur / 2);
+      const y2 = yOf(row, alt.step);
+      const sx2 = up ? x2 + HEAD / 2 - STEM_W : x2 - HEAD / 2;
+      const tip2 = up ? Math.min(y2 - STEM, yOf(row, 4)) : Math.max(y2 + STEM, yOf(row, 4));
+      // as duas hastes chegam juntas na altura das barras
+      const reach = up ? Math.min(tip, tip2) : Math.max(tip, tip2);
+      const altLedgers: number[] = [];
+      for (let st = -2; st >= alt.step; st -= 2) altLedgers.push(st);
+      for (let st = 10; st <= alt.step; st += 2) altLedgers.push(st);
+      const a2 = acc.alt[i];
+      out.push(
+        <g
+          key={`alt${i}`}
+          color={INK}
+          fill={INK}
+          data-testid="phrase-tremolo"
+          data-strokes={e.tremolo!.strokes}
+          data-alt={alt.name}
+        >
+          {altLedgers.map((st) => (
+            <line
+              key={st}
+              x1={x2 - HEAD / 2 - 0.4 * S}
+              x2={x2 + HEAD / 2 + 0.4 * S}
+              y1={yOf(row, st)}
+              y2={yOf(row, st)}
+              stroke={INK}
+              strokeWidth={LINE}
+            />
+          ))}
+          {a2 !== null && a2 !== undefined && glyph(accGlyph(a2), x2 - HEAD / 2 - 1.05 * S, y2)}
+          {glyph(HEAD_HALF, x2 - HEAD / 2, y2)}
+          {/* as hastes das duas notas até a altura das barras */}
+          {up ? (
+            <>
+              <rect x={sx} y={reach} width={STEM_W} height={y - reach - 0.2 * S} />
+              <rect x={sx2} y={reach} width={STEM_W} height={y2 - reach - 0.2 * S} />
+            </>
+          ) : (
+            <>
+              <rect x={sx} y={y + 0.2 * S} width={STEM_W} height={reach - y - 0.2 * S} />
+              <rect x={sx2} y={y2 + 0.2 * S} width={STEM_W} height={reach - y2 - 0.2 * S} />
+            </>
+          )}
+          {/* barras soltas entre as hastes (sem encostar nelas) */}
+          {Array.from({ length: e.tremolo!.strokes }, (_, k) => {
+            const by = up ? reach + 0.6 * S + k * BEAM * 1.5 : reach - 0.6 * S - BEAM - k * BEAM * 1.5;
+            return <rect key={k} x={sx + 0.9 * S} y={by} width={sx2 - sx - 1.8 * S + STEM_W} height={BEAM} />;
+          })}
+        </g>,
+      );
+      if (names)
+        out.push(
+          <text
+            key={`altname${i}`}
+            x={x2}
+            y={namesY(row)}
+            textAnchor="middle"
+            fontSize={12.5}
+            fontWeight={700}
+            fill={colorOf(alt.letter)}
+            data-testid="phrase-name"
+          >
+            {alt.name}
+          </text>,
+        );
+    }
+    if (e.vibrato !== undefined) {
+      const x1 = x - hw / 2;
+      const end = Math.min(xOf(e.on) + e.dur * unit, measureX(Math.floor(e.on / MEASURE)) + mw) - 0.8 * S;
+      out.push(
+        <Vibrato
+          key={`vib${i}`}
+          x1={x1}
+          x2={end}
+          y={yOf(row, topStep) - VIB_H / 2 + 2}
+          waves={e.vibrato ? (e.vibrato * e.dur) / BEAT : Math.round(((end - x1) / S) * 0.9)}
+          free={!e.vibrato}
+        />,
+      );
+    }
     if (e.grace)
       out.push(
         <Grace key={`g${i}`} e={e} acc={acc.grace[i] ?? null} x={x - hw / 2} y={(st) => yOf(row, st)} />,
@@ -536,6 +639,62 @@ function Grace({
         stroke={INK}
         strokeWidth={1}
       />
+    </g>
+  );
+}
+
+/** os traços do tremolo atravessando a haste, inclinados como uma barra */
+function Strokes({ count, x, y }: { count: number; x: number; y: number }) {
+  const w = 1.5 * S;
+  const h = 0.4 * S;
+  const tilt = 0.35 * S;
+  const gap = 0.75 * S;
+  const top = y - ((count - 1) * gap) / 2;
+  return (
+    <g fill={INK} data-testid="phrase-tremolo" data-strokes={count}>
+      {Array.from({ length: count }, (_, k) => {
+        const cy = top + k * gap;
+        return (
+          <path
+            key={k}
+            d={`M${x - w / 2} ${cy + tilt / 2} L${x + w / 2} ${cy - tilt / 2} L${x + w / 2} ${cy - tilt / 2 + h} L${x - w / 2} ${cy + tilt / 2 + h}Z`}
+          />
+        );
+      })}
+    </g>
+  );
+}
+
+/** "vib." e a linha ondulada sobre a nota: no vibrato medido, uma onda por pulso */
+function Vibrato({
+  x1,
+  x2,
+  y,
+  waves,
+  free,
+}: {
+  x1: number;
+  x2: number;
+  y: number;
+  waves: number;
+  free: boolean;
+}) {
+  const label = 2.4 * S;
+  const start = x1 + label;
+  const n = Math.max(1, waves);
+  const w = (x2 - start) / n;
+  const amp = 0.35 * S;
+  let d = `M${start} ${y}`;
+  for (let k = 0; k < n; k++) {
+    const a = start + k * w;
+    d += ` Q${a + w / 4} ${y - amp * 2} ${a + w / 2} ${y} Q${a + (3 * w) / 4} ${y + amp * 2} ${a + w} ${y}`;
+  }
+  return (
+    <g data-testid="phrase-vibrato" data-waves={free ? "livre" : n}>
+      <text x={x1} y={y + 4} fontSize={12} fontStyle="italic" fill={INK}>
+        vib.
+      </text>
+      <path d={d} fill="none" stroke={INK} strokeWidth={1.4} />
     </g>
   );
 }

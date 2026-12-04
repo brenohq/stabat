@@ -85,6 +85,18 @@ const pages: {
     store: { "dinamicas.naipe": "clarinete" },
   },
   {
+    name: "naipes-tremolo",
+    path: "/dinamicas/ensaio-de-naipes?atividade=tremolo",
+    loaded: false,
+    store: { "dinamicas.naipe": "sax-alto" },
+  },
+  {
+    name: "naipes-vibrato",
+    path: "/dinamicas/ensaio-de-naipes?atividade=vibrato",
+    loaded: false,
+    store: { "dinamicas.naipe": "trompete" },
+  },
+  {
     name: "naipes-dinamicas",
     path: "/dinamicas/ensaio-de-naipes?atividade=dinamicas",
     loaded: false,

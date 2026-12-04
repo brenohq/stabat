@@ -25,6 +25,16 @@ export interface PhraseEvent {
   grace?: WrittenNote;
   /** marca de dinâmica embaixo da nota */
   dynamic?: Dynamic;
+  /** tremolo: traços na haste (1 = colcheias, 2 = semicolcheias, 3 = o mais rápido possível) */
+  tremolo?: Tremolo;
+  /** vibrato (linha ondulada em cima): ondas por tempo; 0 = livre */
+  vibrato?: number;
+}
+
+export interface Tremolo {
+  strokes: 1 | 2 | 3;
+  /** tremolo entre duas notas: a segunda, que reveza com a principal (cada uma escrita com metade do valor) */
+  alt?: WrittenNote;
 }
 
 /** de uma nota a outra (índices em `events`, inclusive) */
@@ -104,9 +114,14 @@ export function signatureAcc(sig: KeySignature, letter: number): Accidental {
  * O acidente a desenhar em cada nota (e em cada apogiatura): só quando a nota foge da armadura ou do
  * que já valeu antes no mesmo compasso; 0 = bequadro, null = nada.
  */
-export function displayAccidentals(p: Phrase): { main: (Accidental | null)[]; grace: (Accidental | null)[] } {
+export function displayAccidentals(p: Phrase): {
+  main: (Accidental | null)[];
+  grace: (Accidental | null)[];
+  alt: (Accidental | null)[];
+} {
   const main: (Accidental | null)[] = [];
   const grace: (Accidental | null)[] = [];
+  const alt: (Accidental | null)[] = [];
   let measure = -1;
   let seen = new Map<number, Accidental>();
   const check = (n: WrittenNote): Accidental | null => {
@@ -122,8 +137,9 @@ export function displayAccidentals(p: Phrase): { main: (Accidental | null)[]; gr
     }
     grace.push(e.grace ? check(e.grace) : null);
     main.push(e.note ? check(e.note) : null);
+    alt.push(e.tremolo?.alt ? check(e.tremolo.alt) : null);
   }
-  return { main, grace };
+  return { main, grace, alt };
 }
 
 // ---------- o exemplo tocado ----------
@@ -150,7 +166,20 @@ export interface WindNote {
   pitch: WindPoint[];
   /** volume ao longo da nota (rampas entre os pontos) */
   gain: { at: number; value: number }[];
+  /**
+   * vibrato pedido na frase (a partir de `start`, em segundos); null = reto de propósito (a frase
+   * pratica o vibrato e esta nota não tem); ausente = o jeito natural do timbre
+   */
+  vibrato?: { start: number; rate: number; cents: number } | null;
 }
+
+/** ondas por segundo do vibrato "livre" e a largura (cents para cada lado) do exemplo */
+export const FREE_VIBRATO = 5.5;
+export const VIBRATO_CENTS = 22;
+
+/** repetições por tempo do tremolo: 1 traço = colcheias, 2 = semicolcheias, 3 = o mais rápido (até ~10 por segundo) */
+export const tremoloPerBeat = (strokes: 1 | 2 | 3, bpm: number) =>
+  strokes === 1 ? 2 : strokes === 2 ? 4 : bpm <= 75 ? 8 : 6;
 
 /** quanto do valor a nota soa, pela articulação */
 function lengthOf(e: PhraseEvent, sixteenth: number): number {
@@ -213,6 +242,7 @@ export function perform(
     slides.add(indexOf.get(b)!);
   }
 
+  const practicesVibrato = p.events.some((e) => e.vibrato !== undefined);
   const out: WindNote[] = [];
   for (let k = 0; k < notes.length;) {
     let last = k;
@@ -222,6 +252,20 @@ export function perform(
     const final = group.at(-1)!;
     const start = time(first.on);
     const end = time(final.on) + lengthOf(final, sixteenth);
+    if (group.length === 1 && first.tremolo) {
+      out.push(
+        ...tremoloNotes(first, {
+          start,
+          end: time(first.on + first.dur),
+          bpm,
+          transpose,
+          gain: level(first.on),
+        }),
+      );
+      k = last + 1;
+      continue;
+    }
+    const vib = group.find((e) => e.vibrato !== undefined);
     const pitch: WindPoint[] = [];
     if (first.grace) pitch.push({ at: start - GRACE, midi: first.grace.midi + transpose });
     group.forEach((e, j) => {
@@ -250,10 +294,74 @@ export function perform(
       accent: first.art === "marcato" ? 1 : first.art === "accent" ? 0.7 : 0,
       pitch,
       gain,
+      ...(vib
+        ? {
+            vibrato: {
+              start: time(vib.on),
+              rate: vib.vibrato ? (vib.vibrato * bpm) / 60 : FREE_VIBRATO,
+              cents: VIBRATO_CENTS,
+            },
+          }
+        : practicesVibrato
+          ? { vibrato: null }
+          : {}),
     });
     k = last + 1;
   }
   return out;
+}
+
+/**
+ * Tremolo: na mesma nota, uma língua para cada repetição (notas curtas uma atrás da outra); entre
+ * duas notas, um sopro só revezando as alturas.
+ */
+function tremoloNotes(
+  e: PhraseEvent,
+  {
+    start,
+    end,
+    bpm,
+    transpose,
+    gain,
+  }: { start: number; end: number; bpm: number; transpose: number; gain: number },
+): WindNote[] {
+  const t = e.tremolo!;
+  const step = 60 / bpm / tremoloPerBeat(t.strokes, bpm);
+  const count = Math.max(1, Math.round((end - start) / step));
+  const main = e.note!.midi + transpose;
+  if (t.alt) {
+    const alt = t.alt.midi + transpose;
+    return [
+      {
+        start,
+        end: end - step * 0.2,
+        attack: 0.03,
+        accent: 0,
+        pitch: Array.from({ length: count }, (_, i) => ({ at: start + i * step, midi: i % 2 ? alt : main })),
+        gain: [
+          { at: start, value: gain },
+          { at: end, value: gain },
+        ],
+        vibrato: null,
+      },
+    ];
+  }
+  return Array.from({ length: count }, (_, i) => {
+    const s = start + i * step;
+    const len = step * 0.8;
+    return {
+      start: s,
+      end: s + len,
+      attack: 0.008,
+      accent: 0,
+      pitch: [{ at: s, midi: main }],
+      gain: [
+        { at: s, value: gain },
+        { at: s + len, value: gain },
+      ],
+      vibrato: null,
+    };
+  });
 }
 
 /** quanto dura a frase, em tempos */

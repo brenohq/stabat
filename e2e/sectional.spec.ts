@@ -85,12 +85,24 @@ test.describe("ensaio de naipes", () => {
     await expect(staff(page).getByTestId("phrase-dynamic")).toHaveText(["p", "f"]);
     await page.getByRole("radio", { name: "ff", exact: true }).click();
     await expect(staff(page).getByTestId("phrase-dynamic")).toHaveText(["ff"]);
+    await page.locator("[data-testid=ear-station][data-station=tremolo]").click();
+    await expect(staff(page).locator("[data-testid=phrase-tremolo][data-strokes='1']")).toHaveCount(3);
+    await page.getByRole("radio", { name: "Entre duas notas" }).click();
+    await page.getByRole("radio", { name: "3 traços · rápido" }).click();
+    await expect(staff(page).locator("[data-testid=phrase-tremolo][data-strokes='3']")).toHaveCount(2);
+    await page.locator("[data-testid=ear-station][data-station=vibrato]").click();
+    await expect(staff(page).locator("[data-testid=phrase-vibrato][data-waves='4']")).toHaveCount(2);
+    await expect(staff(page).getByTestId("phrase-slur")).toHaveCount(2);
+    await page.getByRole("radio", { name: "Livre" }).click();
+    await page.getByRole("radio", { name: "Vibrato o tempo todo" }).click();
+    await expect(staff(page).locator("[data-testid=phrase-vibrato][data-waves=livre]")).toHaveCount(2);
+    await expect(staff(page).getByTestId("phrase-slur")).toHaveCount(0);
   });
 
   test('toda atividade tem "Outro": → e o botão sorteiam outra frase', async ({ page }) => {
     await open(page);
     const ids = await page.getByTestId("ear-station").evaluateAll((bs) => bs.map((b) => b.dataset.station!));
-    expect(ids).toHaveLength(11);
+    expect(ids).toHaveLength(13);
     for (const id of ids) {
       await page.locator(`[data-testid=ear-station][data-station=${id}]`).click();
       await expect.poll(async () => (await state(page)).station).toBe(id);

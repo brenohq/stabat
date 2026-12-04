@@ -158,4 +158,58 @@ describe("ensaio de naipes", () => {
     expect(grace[0]!.start).toBeLessThan(4);
     expect(grace[0]!.pitch[1]!.at).toBe(4);
   });
+
+  it("tremolo: uma língua por repetição na mesma nota; entre duas notas, um sopro só revezando", () => {
+    const trumpet = studyInstrumentById("trompete")!;
+    const ctx = { inst: trumpet, key: "Bb" as const };
+    const trem = STATIONS.find((s) => s.id === "tremolo")!;
+    const same = trem.build(ctx, { tipo: "mesma", tracos: "2" }, Math.random);
+    expect(same.events.filter((e) => e.tremolo)).toHaveLength(3);
+    const played = perform(same, { bpm: 60, transpose: 0 });
+    // 3 mínimas com semicolcheias (8 cada) e a última mínima sem tremolo
+    expect(played).toHaveLength(3 * 8 + 1);
+    expect(played[1]!.start).toBeCloseTo(0.25);
+    expect(played[0]!.end - played[0]!.start).toBeLessThan(0.25);
+    expect(new Set(played.slice(0, 8).map((n) => n.pitch[0]!.midi)).size).toBe(1);
+
+    const two = trem.build(ctx, { tipo: "duas", tracos: "1" }, Math.random);
+    const first = two.events[0]!;
+    expect(first.tremolo!.alt!.step - first.note!.step).toBe(2);
+    const alternating = perform(two, { bpm: 60, transpose: 0 });
+    // dois compassos de tremolo (um sopro cada) e a nota final
+    expect(alternating).toHaveLength(3);
+    expect(alternating[0]!.pitch.map((x) => x.midi).slice(0, 4)).toEqual([
+      first.note!.midi,
+      first.tremolo!.alt!.midi,
+      first.note!.midi,
+      first.tremolo!.alt!.midi,
+    ]);
+    expect(alternating[0]!.pitch).toHaveLength(8);
+  });
+
+  it("vibrato: reto e depois ondulando, no número de ondas por tempo", () => {
+    const sax = studyInstrumentById("sax-alto")!;
+    const vib = STATIONS.find((s) => s.id === "vibrato")!;
+    const p = vib.build({ inst: sax, key: "Bb" }, { ondas: "3", entrada: "reto" }, Math.random);
+    const played = perform(p, { bpm: 80, transpose: 0 });
+    // meio compasso reto ligado ao meio compasso com vibrato: uma emissão por compasso
+    expect(played).toHaveLength(2);
+    expect(played[0]!.vibrato).toEqual({ start: 1.5, rate: 4, cents: expect.any(Number) });
+    const free = perform(
+      vib.build({ inst: sax, key: "Bb" }, { ondas: "livre", entrada: "sempre" }, Math.random),
+      {
+        bpm: 80,
+        transpose: 0,
+      },
+    );
+    expect(free[0]!.vibrato!.start).toBe(0);
+    expect(free[0]!.vibrato!.rate).toBeGreaterThan(4);
+    // fora da atividade de vibrato, o timbre decide
+    const art = STATIONS.find((s) => s.id === "articulacoes")!.build(
+      { inst: sax, key: "Bb" },
+      { articulacao: "legato", ritmo: "seminimas" },
+      Math.random,
+    );
+    expect(perform(art, { bpm: 60, transpose: 0 })[0]).not.toHaveProperty("vibrato");
+  });
 });

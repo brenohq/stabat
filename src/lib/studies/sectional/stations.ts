@@ -446,6 +446,118 @@ export const STATIONS: SectionalStation[] = [
     },
   },
   {
+    id: "tremolo",
+    title: "Tremolo",
+    summary: "Uma nota repetida bem rápido, ou duas notas revezando, pelo valor inteiro da figura.",
+    howTo:
+      "Os traços na haste dizem a velocidade: um traço = colcheias, dois = semicolcheias, três = o mais rápido que der. Na mesma nota é a língua que repete (leve, perto dos dentes, o ar sempre ligado). Entre duas notas é um sopro só, com os dedos (ou o lábio, no trombone) revezando as notas. Comecem medido, contando, e só depois acelerem.",
+    options: [
+      {
+        id: "tipo",
+        label: "Tremolo",
+        values: [
+          { id: "mesma", label: "Na mesma nota" },
+          { id: "duas", label: "Entre duas notas" },
+        ],
+      },
+      {
+        id: "tracos",
+        label: "Velocidade",
+        values: [
+          { id: "1", label: "1 traço · colcheias" },
+          { id: "2", label: "2 traços · semicolcheias" },
+          { id: "3", label: "3 traços · rápido" },
+        ],
+      },
+    ],
+    usesKey: true,
+    build(ctx, choice, random) {
+      const deg = scale(ctx);
+      const strokes = Number(choice.tracos ?? 2) as 1 | 2 | 3;
+      const pool = degreesIn(ctx, comfortOf(ctx.inst)).filter((d) => d >= -2 && d <= 9);
+      let items: Item[];
+      if (choice.tipo === "duas") {
+        // duas notas a uma terça (um compasso cada par) e, no fim, uma nota longa do acorde
+        const lows = pool.filter((d) => pool.includes(d + 2));
+        const ds = walk(random, 2, lows, 2, [0, 2, 4]);
+        const end = closestChordTone(ds[1]!, pool);
+        items = [
+          ...ds.map((d) => ({ note: deg(d), dur: 16, tremolo: { strokes, alt: deg(d + 2) } })),
+          { note: deg(end), dur: 16 },
+        ];
+      } else {
+        // mínimas com tremolo andando pela escala; a última, sem tremolo, fecha no acorde
+        const ds = walk(random, 4, pool, 2, [0, 2, 4]);
+        ds[3] = closestChordTone(
+          ds[2]!,
+          pool.filter((d) => d !== ds[2]),
+        );
+        items = ds.map((d, i) => ({ note: deg(d), dur: 8, ...(i < 3 ? { tremolo: { strokes } } : {}) }));
+      }
+      items[0] = { ...items[0]!, dynamic: "mf" };
+      return phrase(items, signatureOf(ctx));
+    },
+  },
+  {
+    id: "vibrato",
+    title: "Vibrato",
+    summary: "A nota longa ondulando de leve, com as ondas contadas no tempo.",
+    howTo:
+      "Comecem medindo: tantas ondas por tempo, junto com o metrônomo, e só depois deixem livre. Sax: o queixo sobe e desce de leve, como dizendo “iá-iá”. Metais: o lábio (ou a mão direita balançando de leve, no trompete) e, no trombone, a vara indo e voltando um pouquinho. Flauta doce: o ar pulsando, da barriga. Clarinete: na banda costuma tocar reto; experimente com o lábio, bem pouco. A nota não pode sair da afinação: a onda vai para os dois lados.",
+    options: [
+      {
+        id: "ondas",
+        label: "Ondas",
+        values: [
+          { id: "2", label: "2 por tempo" },
+          { id: "3", label: "3 por tempo" },
+          { id: "4", label: "4 por tempo" },
+          { id: "livre", label: "Livre" },
+        ],
+      },
+      {
+        id: "entrada",
+        label: "Começo",
+        values: [
+          { id: "reto", label: "Reto, depois vibrato" },
+          { id: "sempre", label: "Vibrato o tempo todo" },
+        ],
+      },
+    ],
+    usesKey: true,
+    build(ctx, choice, random) {
+      const deg = scale(ctx);
+      const waves = choice.ondas === "livre" ? 0 : Number(choice.ondas ?? 2);
+      const pool = degreesIn(ctx, comfortOf(ctx.inst)).filter((d) => d >= -2 && d <= 9);
+      // duas notas longas: uma da escala e, no fim, uma do acorde da tônica
+      const first = pick(pool, random);
+      const ds = [
+        first,
+        closestChordTone(
+          first,
+          pool.filter((d) => d !== first),
+        ),
+      ];
+      if (choice.entrada === "sempre") {
+        const items: Item[] = ds.map((d) => ({ note: deg(d), dur: 16, vibrato: waves }));
+        items[0] = { ...items[0]!, dynamic: "mf" };
+        return phrase(items, signatureOf(ctx));
+      }
+      // cada compasso: meio reto, meio com vibrato, ligados (a mesma nota, sem nova língua)
+      const items: Item[] = ds.flatMap((d) => [
+        { note: deg(d), dur: 8 },
+        { note: deg(d), dur: 8, vibrato: waves },
+      ]);
+      items[0] = { ...items[0]!, dynamic: "mf" };
+      return phrase(items, signatureOf(ctx), {
+        slurs: [
+          [0, 1],
+          [2, 3],
+        ],
+      });
+    },
+  },
+  {
     id: "dinamicas",
     title: "Dinâmicas",
     summary: "Do pianíssimo ao fortíssimo, crescendo e diminuendo, todos no mesmo volume.",
@@ -738,6 +850,6 @@ function repeated(ctx: SectionalContext, ns: WrittenNote[], rhythm = "minimas"):
 export const defaultChoice = (s: SectionalStation): Record<string, string> =>
   Object.fromEntries(s.options.map((o) => [o.id, o.values[0]!.id]));
 
-/** todas as notas escritas da frase (as principais e as apogiaturas) */
+/** todas as notas escritas da frase (as principais, as apogiaturas e a segunda nota dos tremolos) */
 export const writtenNotes = (p: Phrase): WrittenNote[] =>
-  p.events.flatMap((e) => [e.grace, e.note].filter((n): n is WrittenNote => !!n));
+  p.events.flatMap((e) => [e.grace, e.note, e.tremolo?.alt].filter((n): n is WrittenNote => !!n));

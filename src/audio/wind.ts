@@ -2,7 +2,7 @@
  * O exemplo do Ensaio de naipes: um sopro sintetizado no Web Audio (nada para baixar), na altura de
  * concerto do instrumento. Diferente do piano, ele segura o som, liga notas sem novo ataque (legato),
  * escorrega entre alturas (glissando) e cresce ou diminui no meio da nota (dinâmicas): o timbre abre
- * com o volume, como num instrumento de sopro de verdade.
+ * com o volume, como num instrumento de sopro de verdade. Também faz tremolo e vibrato.
  */
 import type { Mechanism } from "../lib/fingering/tables";
 import type { WindNote } from "../lib/studies/sectional/phrase";
@@ -42,14 +42,24 @@ export function playWind(notes: WindNote[], clicks: SeqClick[], timbre: Timbre):
     const f0 = frequency(n.pitch[0]!.midi);
     const osc = a.createOscillator();
     osc.type = WAVE[timbre];
-    // um pouco de vibrato só na flauta e no sax (os metais da banda tocam retos)
-    if (timbre === "flute" || timbre === "sax") {
+    // vibrato: o pedido na frase; sem pedido, um pouco só na flauta e no sax (os metais da banda tocam retos)
+    const vib =
+      n.vibrato !== undefined
+        ? n.vibrato
+        : timbre === "flute" || timbre === "sax"
+          ? { start: n.start + 0.25, rate: 5, cents: 7 }
+          : null;
+    if (vib) {
       const lfo = a.createOscillator();
       const depth = a.createGain();
-      lfo.frequency.value = 5;
-      depth.gain.value = f0 * 0.004;
-      lfo.connect(depth).connect(osc.frequency);
-      lfo.start(start + 0.25);
+      const from = t0 + Math.max(0, vib.start);
+      lfo.frequency.value = vib.rate;
+      // a onda entra aos poucos, como no instrumento
+      depth.gain.setValueAtTime(0, start);
+      depth.gain.setValueAtTime(0, from);
+      depth.gain.linearRampToValueAtTime(vib.cents, from + 0.3);
+      lfo.connect(depth).connect(osc.detune);
+      lfo.start(start);
       lfo.stop(end + RELEASE + 0.05);
       oscs.push(lfo);
     }
