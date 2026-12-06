@@ -384,6 +384,22 @@
   "nparts": 18
  },
  {
+  "id": "rockin-around-the-christmas-tree",
+  "title": "Rockin' Around the Christmas Tree",
+  "subtitle": "Brenda Lee",
+  "hue": [
+   5,
+   160
+  ],
+  "tempo": 142,
+  "time": "4/4",
+  "measures": 65,
+  "duration": 154.266,
+  "version": "ed3d846c6d",
+  "published": "2026-12-06",
+  "nparts": 18
+ },
+ {
   "id": "segura-na-mao-de-deus",
   "title": "Segura na Mão de Deus",
   "subtitle": "Canto religioso",
